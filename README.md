@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 5 (coletor da Gupy).
+> 🚧 Em desenvolvimento — Etapa 6 (todas as fontes rodando juntas).
 
 ## Como rodar localmente
 
@@ -13,6 +13,28 @@ py -3.13 -m venv .venv
 pip install -r requirements-dev.txt
 pytest
 ```
+
+## Rodar a busca
+
+```powershell
+python -m buscador            # roda todas as fontes e mostra o resumo
+python -m buscador --listar   # mostra também cada vaga
+python -m buscador -v         # mostra o log de cada requisição
+```
+
+```
+Resumo da coleta:
+  ✅ gupy       41 vaga(s)    22.6 s
+  ✅ github      2 vaga(s)     1.5 s
+  Total: 43 vaga(s) de 2 fonte(s)
+```
+
+Os termos de busca saem do perfil (cargos + `desenvolvedor` + um termo por nível: `estágio`, `júnior`,
+`trainee`) e as vagas híbridas/presenciais são buscadas no `estado` do perfil.
+
+Cada fonte roda isolada: se uma cair (rede, site mudou, erro no código), as outras continuam e o
+resumo mostra qual falhou. O programa só sai com código 1 se **nenhuma** fonte funcionar, e com 2 se o
+perfil estiver inválido.
 
 ## Perfil de busca
 

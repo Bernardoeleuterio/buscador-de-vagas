@@ -1,0 +1,141 @@
+"""Roda todas as fontes de vagas e mostra o resumo: `python -m buscador`."""
+
+import argparse
+import logging
+import sys
+import time
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+
+from buscador.coletores.base import Coletor
+from buscador.coletores.github import ColetorGitHub
+from buscador.coletores.gupy import ColetorGupy
+from buscador.modelos import Vaga
+from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
+
+log = logging.getLogger("buscador")
+
+# Termos amplos somados aos cargos do perfil. A busca da Gupy é literal e casa pedaço
+# de palavra; é melhor buscar amplo e deixar o filtro de cargo (Etapa 9) limpar.
+TERMOS_GERAIS = ("desenvolvedor",)
+TERMOS_POR_NIVEL = {"estagio": "estágio", "junior": "júnior", "trainee": "trainee"}
+
+
+@dataclass
+class ResultadoFonte:
+    nome: str
+    vagas: list[Vaga] = field(default_factory=list)
+    erro: str | None = None
+    segundos: float = 0.0
+
+    @property
+    def ok(self) -> bool:
+        return self.erro is None
+
+
+@dataclass
+class ResultadoColeta:
+    fontes: list[ResultadoFonte]
+
+    @property
+    def vagas(self) -> list[Vaga]:
+        return [v for f in self.fontes for v in f.vagas]
+
+    @property
+    def falhas(self) -> list[ResultadoFonte]:
+        return [f for f in self.fontes if not f.ok]
+
+    @property
+    def tudo_falhou(self) -> bool:
+        return bool(self.fontes) and len(self.falhas) == len(self.fontes)
+
+
+def termos_de_busca(perfil: Perfil) -> list[str]:
+    """Cargos do perfil + termos gerais + um termo por nível (estágio, júnior, trainee)."""
+    termos = [*perfil.cargos, *TERMOS_GERAIS]
+    termos += [TERMOS_POR_NIVEL[n] for n in perfil.niveis if n in TERMOS_POR_NIVEL]
+    # Sem repetir, ignorando maiúsculas: "Desenvolvedor" e "desenvolvedor" são a mesma busca.
+    vistos: dict[str, str] = {}
+    for termo in termos:
+        vistos.setdefault(termo.casefold(), termo)
+    return list(vistos.values())
+
+
+def montar_coletores(perfil: Perfil) -> list[Coletor]:
+    """As fontes configuradas a partir do perfil."""
+    estados = [perfil.filtros.estado] if perfil.filtros.estado else []
+    return [
+        ColetorGupy(termos=termos_de_busca(perfil), estados=estados),
+        ColetorGitHub(),
+    ]
+
+
+def coletar(
+    coletores: Sequence[Coletor], relogio: Callable[[], float] = time.perf_counter
+) -> ResultadoColeta:
+    """Roda cada fonte isolada: se uma quebrar, por qualquer motivo, as outras continuam."""
+    fontes = []
+    for coletor in coletores:
+        inicio = relogio()
+        try:
+            vagas = coletor.buscar()
+            resultado = ResultadoFonte(coletor.nome, vagas=vagas)
+        except Exception as erro:  # noqa: BLE001 — isolar a fonte é o objetivo aqui
+            # Qualquer erro (rede, site mudou, bug no coletor) fica só nesta fonte.
+            log.exception("fonte %s falhou", coletor.nome)
+            resultado = ResultadoFonte(coletor.nome, erro=f"{type(erro).__name__}: {erro}")
+        resultado.segundos = relogio() - inicio
+        log.info("%s: %d vaga(s) em %.1f s", coletor.nome, len(resultado.vagas), resultado.segundos)
+        fontes.append(resultado)
+    return ResultadoColeta(fontes)
+
+
+def resumo(resultado: ResultadoColeta) -> str:
+    linhas = ["Resumo da coleta:"]
+    for f in resultado.fontes:
+        if f.ok:
+            linhas.append(f"  ✅ {f.nome:<8} {len(f.vagas):>4} vaga(s)   {f.segundos:5.1f} s")
+        else:
+            linhas.append(f"  ❌ {f.nome:<8}  falhou    {f.segundos:5.1f} s — {f.erro}")
+    total = len(resultado.vagas)
+    linhas.append(f"  Total: {total} vaga(s) de {len(resultado.fontes)} fonte(s)")
+    if resultado.falhas:
+        nomes = ", ".join(f.nome for f in resultado.falhas)
+        linhas.append(f"  ⚠️  Fonte(s) com falha: {nomes}")
+    return "\n".join(linhas)
+
+
+def _listar(vagas: list[Vaga]) -> str:
+    linhas = []
+    for v in vagas:
+        onde = v.modalidade if not v.cidade else f"{v.modalidade} · {v.cidade}/{v.uf or '?'}"
+        linhas.append(f"- {v.titulo} — {v.empresa} [{onde}] ({v.fonte})\n  {v.link}")
+    return "\n".join(linhas)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m buscador", description=__doc__)
+    parser.add_argument("--listar", action="store_true", help="mostra cada vaga, não só o resumo")
+    parser.add_argument("--perfil", default=CAMINHO_PADRAO, help="caminho do perfil.yaml")
+    parser.add_argument("-v", "--verboso", action="store_true", help="mostra o log de cada fonte")
+    args = parser.parse_args(argv)
+
+    sys.stdout.reconfigure(errors="replace")  # títulos com emoji em terminais antigos
+    logging.basicConfig(
+        level=logging.INFO if args.verboso else logging.WARNING,
+        format="%(levelname)s %(name)s: %(message)s",
+    )
+
+    try:
+        perfil = carregar_perfil(args.perfil)
+    except PerfilInvalido as erro:
+        print(f"Erro no perfil: {erro}", file=sys.stderr)
+        return 2
+
+    resultado = coletar(montar_coletores(perfil))
+    if args.listar and resultado.vagas:
+        print(_listar(resultado.vagas) + "\n")
+    print(resumo(resultado))
+    # Código de saída 1 só se nenhuma fonte funcionou: o GitHub Actions marca a execução
+    # como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.
+    return 1 if resultado.tudo_falhou else 0

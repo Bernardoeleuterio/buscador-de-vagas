@@ -11,8 +11,11 @@ from pydantic import (
     PositiveInt,
     StringConstraints,
     ValidationError,
+    field_validator,
     model_validator,
 )
+
+from buscador.normalizar import ESTADOS, normalizar_texto
 
 CAMINHO_PADRAO = Path(__file__).resolve().parent.parent / "perfil.yaml"
 
@@ -37,6 +40,16 @@ class Filtros(_Modelo):
     cidades: list[Texto] = []
     incluir_regiao: bool = False
     regiao: list[Texto] = []
+    # Estado das cidades, por extenso ("Santa Catarina"): é onde as fontes buscam
+    # as vagas híbridas e presenciais (a Gupy filtra por estado, não por cidade).
+    estado: Texto | None = None
+
+    @field_validator("estado")
+    @classmethod
+    def _estado_conhecido(cls, valor: str | None) -> str | None:
+        if valor is not None and normalizar_texto(valor) not in ESTADOS:
+            raise ValueError(f"estado desconhecido: {valor!r} (escreva por extenso, ex.: Santa Catarina)")
+        return valor
 
     @model_validator(mode="after")
     def _cidades_coerentes(self):
@@ -44,6 +57,10 @@ class Filtros(_Modelo):
         if aceita_local and not self.cidades:
             raise ValueError(
                 "modalidade inclui hibrido/presencial, mas nenhuma cidade foi informada"
+            )
+        if aceita_local and not self.estado:
+            raise ValueError(
+                "modalidade inclui hibrido/presencial, mas o estado das cidades não foi informado"
             )
         if self.incluir_regiao and not self.regiao:
             raise ValueError("incluir_regiao é true, mas a lista regiao está vazia")

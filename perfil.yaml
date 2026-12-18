@@ -69,3 +69,5 @@ filtros:
     - Navegantes
     - Camboriú
     - Brusque
+  # Estado das cidades, por extenso: as buscas de vagas híbridas/presenciais são feitas nele.
+  estado: Santa Catarina

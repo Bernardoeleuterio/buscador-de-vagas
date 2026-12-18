@@ -15,6 +15,7 @@ PERFIL_VALIDO = {
         "cidades": ["Itajaí"],
         "incluir_regiao": True,
         "regiao": ["Navegantes"],
+        "estado": "Santa Catarina",
     },
 }
 
@@ -90,6 +91,24 @@ def test_presencial_sem_cidade_e_rejeitado(escrever_perfil):
     caminho = escrever_perfil(_com(lambda d: d["filtros"].update(cidades=[])))
     with pytest.raises(PerfilInvalido, match="nenhuma cidade"):
         carregar_perfil(caminho)
+
+
+def test_presencial_sem_estado_e_rejeitado(escrever_perfil):
+    caminho = escrever_perfil(_com(lambda d: d["filtros"].pop("estado")))
+    with pytest.raises(PerfilInvalido, match="estado das cidades"):
+        carregar_perfil(caminho)
+
+
+@pytest.mark.parametrize("estado", ["SC", "Santa Catarna", "Itajaí"])
+def test_estado_desconhecido_e_rejeitado(escrever_perfil, estado):
+    caminho = escrever_perfil(_com(lambda d: d["filtros"].update(estado=estado)))
+    with pytest.raises(PerfilInvalido, match="estado desconhecido"):
+        carregar_perfil(caminho)
+
+
+def test_estado_aceita_maiusculas_e_sem_acento():
+    perfil = Perfil.model_validate(_com(lambda d: d["filtros"].update(estado="SAO PAULO")))
+    assert perfil.filtros.estado == "SAO PAULO"
 
 
 def test_so_remoto_nao_precisa_de_cidade():
