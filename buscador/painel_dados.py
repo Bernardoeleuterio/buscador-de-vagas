@@ -145,7 +145,9 @@ def coletores_ao_vivo(perfil: Perfil, termos: Sequence[str], fontes: set[str], h
     """Os coletores do dia a dia, mas com os termos e a janela escolhidos na tela."""
     from buscador.coletores.github import ColetorGitHub
     from buscador.coletores.gupy import ColetorGupy
+    from buscador.coletores.empresas import ColetorGreenhouse, ColetorInhire, ColetorLever
     from buscador.coletores.remotar import ColetorRemotar
+    from buscador.coletores.solides import ColetorSolides
 
     termos = [t.strip() for t in termos if t.strip()]
     coletores: list[Coletor] = []
@@ -157,6 +159,14 @@ def coletores_ao_vivo(perfil: Perfil, termos: Sequence[str], fontes: set[str], h
         coletores.append(ColetorRemotar(categorias=categorias, horas=horas))
     if "github" in fontes:
         coletores.append(ColetorGitHub(horas=horas))
+    if "solides" in fontes and termos:
+        coletores.append(ColetorSolides(termos=termos, horas=horas))
+    if "inhire" in fontes:
+        coletores.append(ColetorInhire(horas=horas))
+    if "greenhouse" in fontes:
+        coletores.append(ColetorGreenhouse(horas=horas))
+    if "lever" in fontes:
+        coletores.append(ColetorLever(horas=horas))
     return coletores
 
 

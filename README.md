@@ -79,9 +79,17 @@ flowchart LR
 | **Gupy** | **Servidor MCP oficial da Gupy para candidatos** (`search_jobs`), com a página pública de busca como reserva | Cada termo é buscado duas vezes: remoto (Brasil todo) e no estado do perfil; 100 vagas por chamada |
 | **Remotar** | API JSON do site, categorias Programação e Data Science (conforme os cargos do perfil) | ~200 vagas remotas por semana; as republicadas da Gupy são ignoradas |
 | **GitHub** | API do GitHub, issues abertas de `backend-br`, `frontendbr` e `react-brasil` | Lê `[Local] Cargo na Empresa` e as etiquetas de nível e contrato |
+| **Sólides** | API JSON do portal `vagas.solides.com.br` (a mesma do site), por termo | Muitas empresas pequenas e médias; nível, contrato e habilidades viram etiquetas |
+| **InHire** | API pública da página de carreira de cada empresa (`<empresa>.inhire.app`) | Lista inicial de empresas + as que aparecem em links de vagas já coletadas; só abre o detalhe de vagas com cara de TI |
+| **Greenhouse** | API pública de quadros de vagas: iFood, QuintoAndar, XP e Stone | Uma requisição por empresa |
+| **Lever** | API pública de quadros de vagas: CI&T | Vagas fora do Brasil são ignoradas |
 
 Antes de escolher, pesquisei: a Programathor bloqueia automação já no primeiro acesso (HTTP 429), e
 o bloqueio foi respeitado; a Remotive e a Trampos têm pouca vaga relevante para dev júnior no Brasil.
+
+Sólides, InHire e as empresas de Greenhouse/Lever vieram do catálogo de fontes do
+[Q.U.A.T.I.](https://github.com/obscvraa/quati-buscador-de-vagas-BR) (licença MIT); nenhum código foi
+copiado, só a lista de onde procurar.
 
 ## Decisões técnicas
 

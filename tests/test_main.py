@@ -70,7 +70,8 @@ def test_termos_de_busca_nao_repetem_ignorando_maiusculas():
 
 
 def test_montar_coletores_usa_termos_e_estado_do_perfil():
-    gupy, remotar, github = montar_coletores(PERFIL)
+    gupy, remotar, github, *novas = montar_coletores(PERFIL)
+    assert [c.nome for c in novas] == ["solides", "inhire", "greenhouse", "lever"]
     assert isinstance(gupy, ColetorGupy) and isinstance(github, ColetorGitHub)
     assert isinstance(remotar, ColetorRemotar)
     assert remotar.categorias == (13, 4)  # "Desenvolvedor..." -> Programação; "Analista de dados" -> Dados
@@ -80,10 +81,10 @@ def test_montar_coletores_usa_termos_e_estado_do_perfil():
 
 def test_remotar_so_com_as_categorias_dos_cargos_do_perfil():
     so_dados = PERFIL.model_copy(update={"cargos": ["Analista de dados"]})
-    assert [c.nome for c in montar_coletores(so_dados)] == ["gupy", "remotar", "github"]
+    assert [c.nome for c in montar_coletores(so_dados)][:3] == ["gupy", "remotar", "github"]
     assert montar_coletores(so_dados)[1].categorias == (4,)
     outro = PERFIL.model_copy(update={"cargos": ["Designer de produto"]})
-    assert [c.nome for c in montar_coletores(outro)] == ["gupy", "github"]  # sem categoria na Remotar
+    assert [c.nome for c in montar_coletores(outro)][:2] == ["gupy", "github"]  # sem categoria na Remotar
 
 
 def test_perfil_so_remoto_nao_busca_por_estado():
@@ -185,7 +186,7 @@ def perfil_de_teste(tmp_path, monkeypatch):
 @pytest.fixture
 def fontes_falsas(monkeypatch, banco, perfil_de_teste):
     def usar(*coletores):
-        monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil: list(coletores))
+        monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil, empresas=(): list(coletores))
 
     return usar
 
@@ -214,7 +215,7 @@ def test_main_rodando_duas_vezes_nao_traz_nada_novo(fontes_falsas, capsys):
 def test_main_sem_tabelas_avisa_para_rodar_o_alembic(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'vazio.db').as_posix()}")
     coletor = ColetorFalso("gupy", 1)
-    monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil: [coletor])
+    monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil, empresas=(): [coletor])
     assert main([]) == 2
     assert "alembic upgrade head" in capsys.readouterr().err
     assert not coletor.chamado  # o banco é conferido antes de gastar tempo coletando

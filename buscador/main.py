@@ -9,14 +9,22 @@ from datetime import UTC, datetime, timedelta, timezone
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
-from sqlalchemy import inspect
+from sqlalchemy import inspect, select
 from sqlalchemy.orm import Session
 
 from buscador.banco import criar_engine, fabrica_de_sessoes
 from buscador.coletores.base import Coletor
+from buscador.coletores.empresas import (
+    EMPRESAS_INHIRE,
+    ColetorGreenhouse,
+    ColetorInhire,
+    ColetorLever,
+    empresas_inhire_dos_links,
+)
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
 from buscador.coletores.remotar import CATEGORIAS_POR_FAMILIA, ColetorRemotar
+from buscador.coletores.solides import ColetorSolides
 from buscador.bot import montar_respostas, salvar_respostas
 from buscador.resumo import montar_resumo_semanal
 from buscador.config import carregar_config
@@ -83,19 +91,32 @@ def categorias_da_remotar(perfil: Perfil) -> list[int]:
     return [cat for familia, cat in CATEGORIAS_POR_FAMILIA.items() if familia in familias]
 
 
-def montar_coletores(perfil: Perfil) -> list[Coletor]:
+def montar_coletores(perfil: Perfil, empresas_inhire: Sequence[str] = ()) -> list[Coletor]:
     """As fontes configuradas a partir do perfil.
 
     A ordem importa: quando a mesma vaga vem de duas fontes, fica a primeira (Etapa 8).
-    A Gupy vem antes porque traz cidade e modalidade estruturadas.
+    A Gupy vem antes porque traz cidade e modalidade estruturadas; as fontes da Etapa 23
+    (Sólides e páginas de empresas) vêm depois das que já existiam.
+    `empresas_inhire`: empresas achadas em links de vagas antigas, somadas à lista inicial.
     """
     estados = [perfil.filtros.estado] if perfil.filtros.estado else []
-    coletores: list[Coletor] = [ColetorGupy(termos=termos_de_busca(perfil), estados=estados)]
+    termos = termos_de_busca(perfil)
+    coletores: list[Coletor] = [ColetorGupy(termos=termos, estados=estados)]
     categorias = categorias_da_remotar(perfil)
     if categorias:
         coletores.append(ColetorRemotar(categorias=categorias))
     coletores.append(ColetorGitHub())
+    coletores.append(ColetorSolides(termos=termos))
+    coletores.append(ColetorInhire(empresas=[*EMPRESAS_INHIRE, *empresas_inhire]))
+    coletores.append(ColetorGreenhouse())
+    coletores.append(ColetorLever())
     return coletores
+
+
+def empresas_inhire_conhecidas(sessao: Session) -> list[str]:
+    """Empresas da InHire que já apareceram em links de vagas (pela Remotar, por exemplo)."""
+    links = sessao.scalars(select(VagaDB.link).where(VagaDB.link.like("%.inhire.app/%"))).all()
+    return empresas_inhire_dos_links(links)
 
 
 def coletar(
@@ -293,7 +314,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     codigo = 0
     with sessao:
-        resultado = coletar(montar_coletores(perfil))
+        resultado = coletar(montar_coletores(perfil, empresas_inhire_conhecidas(sessao)))
         gravacao = salvar_novas(sessao, resultado.vagas)
         # O banco guarda tudo o que foi coletado; o filtro roda sobre a fila de envio.
         # Assim, mudar o perfil vale também para as vagas que já estavam guardadas.
