@@ -1,0 +1,2 @@
+# Dependências de produção, com versão fixada em ==.
+# Cada pacote entra na etapa que realmente usa ele.

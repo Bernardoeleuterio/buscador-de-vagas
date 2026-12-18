@@ -1,0 +1,11 @@
+[project]
+name = "buscador-de-vagas"
+version = "0.1.0"
+description = "Busca vagas de emprego todo dia, filtra pelo meu perfil e manda só as novas."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+# Warning vira falha de teste: depreciação de dependência aparece na hora.
+filterwarnings = ["error"]
