@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 8 (histórico e deduplicação).
+> 🚧 Em desenvolvimento — Etapa 9 (filtro por regras).
 
 ## Como rodar localmente
 
@@ -19,7 +19,8 @@ pytest
 ```powershell
 alembic upgrade head          # uma vez: cria as tabelas do banco
 python -m buscador            # roda todas as fontes, guarda as vagas novas e mostra o resumo
-python -m buscador --listar   # mostra também cada vaga nova
+python -m buscador --listar   # mostra as vagas que passaram no filtro
+python -m buscador --eliminadas  # mostra as eliminadas e o motivo de cada uma
 python -m buscador -v         # mostra o log de cada requisição
 ```
 
@@ -31,7 +32,8 @@ Resumo da coleta:
   ✅ github      2 vaga(s)     1.7 s
   Total: 43 vaga(s) de 2 fonte(s)
   Novas: 40 · já vistas antes: 0 · repetidas entre fontes: 3
-  Aguardando envio: 40
+  Fila de envio: 40 vaga(s) → 8 passam no filtro
+  Eliminadas: palavra proibida: 18 · cargo fora do perfil: 13 · nível: 1
 
   ...
   Novas: 0 · já vistas antes: 40 · repetidas entre fontes: 3
@@ -48,6 +50,23 @@ Os termos de busca saem do perfil (cargos + `desenvolvedor` + um termo por níve
 Cada fonte roda isolada: se uma cair (rede, site mudou, erro no código), as outras continuam e o
 resumo mostra qual falhou. O programa só sai com código 1 se **nenhuma** fonte funcionar, e com 2 se o
 perfil estiver inválido ou o banco não tiver as tabelas.
+
+## Filtro por regras
+
+[`buscador/filtros.py`](buscador/filtros.py) elimina o que obviamente não serve, sempre com o motivo,
+sem LLM. As regras, na ordem:
+
+1. **Empresa ignorada** (`empresas_ignoradas` do perfil).
+2. **Palavra proibida no título**, por palavra inteira e sem diferenciar acento: `sr` elimina
+   "Desenvolvedor Sr." mas não "SRV"; `pl` elimina "Desenvolvedor PL" mas não "PL/SQL".
+3. **Nível pelas etiquetas da fonte** (`Pleno`, `Especialista`...) fora dos `niveis` do perfil.
+4. **Contrato pelas etiquetas** (`Autônomo`, `Banco de talentos`...) fora dos `contratos` do perfil.
+5. **Cargo**: cada cargo do perfil ativa uma família de títulos ("Desenvolvedor back-end" reconhece
+   `developer`, `programador`, `software engineer`, `full stack`, `estágio em TI`...). Títulos de outra
+   área que parecem do cargo ("Programador de Produção", "Desenvolvedor de Negócios") são barrados.
+
+O filtro roda sobre a fila de envio, não na hora de guardar: mudar o perfil vale também para as
+vagas já guardadas.
 
 ## Banco de dados
 

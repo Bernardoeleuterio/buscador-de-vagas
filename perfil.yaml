@@ -43,6 +43,7 @@ palavras_proibidas:
   - senior
   - sr
   - pleno
+  - pl  # seguro: o filtro junta "PL/SQL" antes de comparar
   # Liderança
   - tech lead
   - lead

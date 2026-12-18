@@ -1,6 +1,7 @@
 import logging
 
 import pytest
+import yaml
 
 from buscador import main as modulo_main
 from buscador.banco import Base, criar_engine
@@ -12,22 +13,23 @@ from buscador.modelos import Vaga
 from buscador.perfil import Perfil
 
 
-def _vaga(n: int, fonte: str) -> Vaga:
-    return Vaga(titulo=f"Vaga {n}", empresa="X", link=f"https://x.com/{fonte}/{n}", fonte=fonte)
+def _vaga(n: int, fonte: str, titulo: str = "Desenvolvedor Python") -> Vaga:
+    return Vaga(titulo=f"{titulo} {n}", empresa="X", link=f"https://x.com/{fonte}/{n}", fonte=fonte)
 
 
 class ColetorFalso(Coletor):
-    def __init__(self, nome: str, quantas: int = 0, erro: Exception | None = None):
+    def __init__(self, nome: str, quantas: int = 0, erro: Exception | None = None, titulo: str = "Desenvolvedor Python"):
         self.nome = nome
         self.quantas = quantas
         self.erro = erro
+        self.titulo = titulo
         self.chamado = False
 
     def buscar(self) -> list[Vaga]:
         self.chamado = True
         if self.erro:
             raise self.erro
-        return [_vaga(n, self.nome) for n in range(self.quantas)]
+        return [_vaga(n, self.nome, self.titulo) for n in range(self.quantas)]
 
 
 def _relogio(*tempos):
@@ -143,7 +145,18 @@ def banco(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def fontes_falsas(monkeypatch, banco):
+def perfil_de_teste(tmp_path, monkeypatch):
+    """Perfil fixo para os testes do main não dependerem do perfil.yaml de verdade."""
+    caminho = tmp_path / "perfil.yaml"
+    dados = PERFIL.model_dump()
+    dados["palavras_proibidas"] = ["sênior"]
+    caminho.write_text(yaml.safe_dump(dados, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setattr(modulo_main, "CAMINHO_PADRAO", caminho)
+    return caminho
+
+
+@pytest.fixture
+def fontes_falsas(monkeypatch, banco, perfil_de_teste):
     def usar(*coletores):
         monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil: list(coletores))
 
@@ -156,8 +169,8 @@ def test_main_mostra_o_resumo_e_sai_com_zero(fontes_falsas, capsys):
     saida = capsys.readouterr().out
     assert "Total: 2 vaga(s)" in saida
     assert "Novas: 2 · já vistas antes: 0" in saida
-    assert "Aguardando envio: 2" in saida
-    assert "Vaga 0" not in saida  # sem --listar, só o resumo
+    assert "Fila de envio: 2 vaga(s) → 2 passam no filtro" in saida
+    assert "Desenvolvedor Python 0" not in saida  # sem --listar, só o resumo
 
 
 def test_main_rodando_duas_vezes_nao_traz_nada_novo(fontes_falsas, capsys):
@@ -167,7 +180,7 @@ def test_main_rodando_duas_vezes_nao_traz_nada_novo(fontes_falsas, capsys):
     main([])
     saida = capsys.readouterr().out
     assert "Novas: 0 · já vistas antes: 3" in saida
-    assert "Aguardando envio: 3" in saida  # nada foi enviado ainda: continuam na fila
+    assert "Fila de envio: 3 vaga(s)" in saida  # nada foi enviado ainda: continuam na fila
 
 
 def test_main_sem_tabelas_avisa_para_rodar_o_alembic(tmp_path, monkeypatch, capsys):
@@ -179,14 +192,33 @@ def test_main_sem_tabelas_avisa_para_rodar_o_alembic(tmp_path, monkeypatch, caps
     assert not coletor.chamado  # o banco é conferido antes de gastar tempo coletando
 
 
-def test_main_com_listar_mostra_so_as_vagas_novas(fontes_falsas, capsys):
-    fontes_falsas(ColetorFalso("gupy", 2))
+def test_main_com_listar_mostra_as_vagas_que_passaram(fontes_falsas, capsys):
+    fontes_falsas(ColetorFalso("gupy", 2), ColetorFalso("github", 1, titulo="Desenvolvedor Sênior"))
     main(["--listar"])
     saida = capsys.readouterr().out
-    assert "- Vaga 0 — X [nao_informado] (gupy)" in saida
+    assert "- Desenvolvedor Python 0 — X [nao_informado] (gupy)" in saida
     assert "https://x.com/gupy/1" in saida
-    main(["--listar"])
-    assert "- Vaga 0" not in capsys.readouterr().out
+    assert "Desenvolvedor Sênior" not in saida
+
+
+def test_main_mostra_quantas_sairam_em_cada_regra(fontes_falsas, capsys):
+    fontes_falsas(
+        ColetorFalso("gupy", 2),
+        ColetorFalso("outra", 3, titulo="Estágio em Música"),
+        ColetorFalso("mais", 1, titulo="Desenvolvedor Sênior"),
+    )
+    main([])
+    saida = capsys.readouterr().out
+    assert "Fila de envio: 6 vaga(s) → 2 passam no filtro" in saida
+    assert "Eliminadas: cargo fora do perfil: 3 · palavra proibida: 1" in saida
+
+
+def test_main_com_eliminadas_mostra_o_motivo(fontes_falsas, capsys):
+    fontes_falsas(ColetorFalso("gupy", 1, titulo="Desenvolvedor Sênior"))
+    main(["--eliminadas"])
+    saida = capsys.readouterr().out
+    assert "- Desenvolvedor Sênior 0 — X" in saida
+    assert "✗ palavra proibida: sênior" in saida
 
 
 def test_main_sai_com_um_quando_todas_as_fontes_falham(fontes_falsas, capsys):

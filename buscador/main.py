@@ -15,6 +15,7 @@ from buscador.coletores.base import Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
 from buscador.config import carregar_config
+from buscador.filtros import FiltroDeRegras, ResultadoFiltro
 from buscador.historico import ResultadoGravacao, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
@@ -111,10 +112,19 @@ def abrir_sessao(url: str) -> Session:
     return fabrica_de_sessoes(engine)()
 
 
+_NOMES_DAS_REGRAS = {
+    "palavra": "palavra proibida",
+    "cargo": "cargo fora do perfil",
+    "nivel": "nível",
+    "contrato": "contrato",
+    "empresa": "empresa ignorada",
+}
+
+
 def resumo(
     resultado: ResultadoColeta,
     gravacao: ResultadoGravacao | None = None,
-    aguardando_envio: int | None = None,
+    filtro: ResultadoFiltro | None = None,
 ) -> str:
     linhas = ["Resumo da coleta:"]
     for f in resultado.fontes:
@@ -129,8 +139,15 @@ def resumo(
         if gravacao.repetidas:
             partes.append(f"repetidas entre fontes: {gravacao.repetidas}")
         linhas.append("  " + " · ".join(partes))
-    if aguardando_envio is not None:
-        linhas.append(f"  Aguardando envio: {aguardando_envio}")
+    if filtro is not None:
+        na_fila = len(filtro.aprovadas) + len(filtro.eliminadas)
+        linhas.append(f"  Fila de envio: {na_fila} vaga(s) → {len(filtro.aprovadas)} passam no filtro")
+        if filtro.eliminadas:
+            motivos = " · ".join(
+                f"{_NOMES_DAS_REGRAS.get(regra, regra)}: {n}"
+                for regra, n in filtro.por_regra().most_common()
+            )
+            linhas.append(f"  Eliminadas: {motivos}")
     if resultado.falhas:
         nomes = ", ".join(f.nome for f in resultado.falhas)
         linhas.append(f"  ⚠️  Fonte(s) com falha: {nomes}")
@@ -147,7 +164,12 @@ def _listar(vagas: list[Vaga] | list[VagaDB]) -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m buscador", description=__doc__)
-    parser.add_argument("--listar", action="store_true", help="mostra cada vaga nova, não só o resumo")
+    parser.add_argument(
+        "--listar", action="store_true", help="mostra as vagas que passaram no filtro e aguardam envio"
+    )
+    parser.add_argument(
+        "--eliminadas", action="store_true", help="mostra as vagas eliminadas e o motivo de cada uma"
+    )
     parser.add_argument("--perfil", default=CAMINHO_PADRAO, help="caminho do perfil.yaml")
     parser.add_argument("-v", "--verboso", action="store_true", help="mostra o log de cada fonte")
     args = parser.parse_args(argv)
@@ -175,10 +197,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     with sessao:
         resultado = coletar(montar_coletores(perfil))
         gravacao = salvar_novas(sessao, resultado.vagas)
-        aguardando = len(vagas_nao_enviadas(sessao))
-        if args.listar and gravacao.novas:
-            print(_listar(gravacao.novas) + "\n")
-        print(resumo(resultado, gravacao, aguardando))
+        # O banco guarda tudo o que foi coletado; o filtro roda sobre a fila de envio.
+        # Assim, mudar o perfil vale também para as vagas que já estavam guardadas.
+        filtro = FiltroDeRegras(perfil).aplicar(vagas_nao_enviadas(sessao))
+        if args.listar and filtro.aprovadas:
+            print(_listar(filtro.aprovadas) + "\n")
+        if args.eliminadas and filtro.eliminadas:
+            print("\n".join(f"- {e.vaga.titulo} — {e.vaga.empresa}\n  ✗ {e.motivo}" for e in filtro.eliminadas) + "\n")
+        print(resumo(resultado, gravacao, filtro))
     sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco
     # Código de saída 1 só se nenhuma fonte funcionou: o GitHub Actions marca a execução
     # como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.
