@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 2 (perfil de busca).
+> 🚧 Em desenvolvimento — Etapa 3 (modelo de vaga e normalização).
 
 ## Como rodar localmente
 
@@ -26,6 +26,21 @@ param o app com uma mensagem clara, em vez de ele rodar filtrando errado em sil�
 ```powershell
 python -m buscador.perfil   # mostra o perfil carregado ou os erros encontrados
 ```
+
+## Formato único de vaga
+
+Toda fonte vira um `Vaga` ([`buscador/modelos.py`](buscador/modelos.py)). Como cada site escreve
+o local e a modalidade de um jeito, [`buscador/normalizar.py`](buscador/normalizar.py) padroniza:
+
+| Anúncio | `modalidade` | `cidade` | `uf` |
+| :--- | :--- | :--- | :--- |
+| `Desenvolvedor Python Júnior (Remoto)` | `remoto` | — | — |
+| `Híbrido - Itajaí/SC` | `hibrido` | `itajai` | `SC` |
+| `ITAJAÍ, Santa Catarina` | `nao_informado` | `itajai` | `SC` |
+| `On-site - Brusque, SC` | `presencial` | `brusque` | `SC` |
+
+A cidade fica sem acento e em minúsculas, então "Itajaí", "ITAJAI" e "itajai" contam igual nos filtros.
+Datas são guardadas em UTC.
 
 ## Stack
 
