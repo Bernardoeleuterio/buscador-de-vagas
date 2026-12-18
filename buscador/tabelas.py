@@ -55,3 +55,18 @@ class Envio(Base):
     enviada_em: Mapped[datetime] = mapped_column(DataUTC, server_default=func.now())
 
     vaga: Mapped[VagaDB] = relationship(back_populates="envios")
+
+
+class RespostaBot(Base):
+    """Resposta pronta de cada comando do bot ("/remoto", "/itajai"...).
+
+    O Python monta o texto (filtros + nota) na execução diária e guarda aqui; a função
+    do Supabase que recebe as mensagens do Telegram só lê e devolve. Assim a lógica
+    dos filtros existe num lugar só, e a resposta é imediata.
+    """
+
+    __tablename__ = "respostas_bot"
+
+    comando: Mapped[str] = mapped_column(String(50), primary_key=True)
+    texto: Mapped[str] = mapped_column(Text)
+    atualizada_em: Mapped[datetime] = mapped_column(DataUTC, server_default=func.now())

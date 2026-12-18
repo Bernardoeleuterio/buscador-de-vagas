@@ -346,6 +346,22 @@ def test_enviar_sem_telegram_configurado_para_antes_de_coletar(fontes_falsas, ca
     assert not coletor.chamado
 
 
+def test_main_guarda_as_respostas_dos_comandos(fontes_falsas, banco, capsys):
+    from sqlalchemy import select
+
+    from buscador.banco import fabrica_de_sessoes
+    from buscador.tabelas import RespostaBot
+
+    fontes_falsas(ColetorFalso("gupy", 2))
+    main([])
+    engine = criar_engine(banco)
+    with fabrica_de_sessoes(engine)() as sessao:
+        respostas = {r.comando: r.texto for r in sessao.scalars(select(RespostaBot))}
+    engine.dispose()
+    assert "/remoto" in respostas and "/ajuda" in respostas
+    assert respostas["/todas"].count("<a href") == 2
+
+
 def test_sem_enviar_nada_vai_para_o_telegram(fontes_falsas, telegram_falso, capsys):
     falso = telegram_falso()
     fontes_falsas(ColetorFalso("gupy", 2))

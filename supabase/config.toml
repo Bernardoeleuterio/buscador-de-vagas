@@ -1,0 +1,6 @@
+# Configuração das funções do Supabase deste projeto.
+
+[functions.telegram-bot]
+# O Telegram não manda JWT do Supabase: a função confere o segredo do webhook
+# (cabeçalho X-Telegram-Bot-Api-Secret-Token) e o chat por conta própria.
+verify_jwt = false

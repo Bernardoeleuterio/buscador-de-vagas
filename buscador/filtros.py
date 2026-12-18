@@ -192,7 +192,7 @@ class VagaComLocal(VagaFiltravel, Protocol):
 _LOCAIS = frozenset({"hibrido", "presencial"})
 
 
-def _slug(texto: str) -> str:
+def slug_de(texto: str) -> str:
     return "-".join(limpar(texto).split())
 
 
@@ -267,7 +267,7 @@ def filtros_de_local(perfil: Perfil) -> dict[str, FiltroDeLocal]:
         "todas": FiltroDeLocal("todas", todas=True),
     }
     if f.cidades:
-        cidade = _slug(f.cidades[0])
+        cidade = slug_de(f.cidades[0])
         variantes = {cidade: cidades}
         if f.regiao:
             variantes[f"{cidade}-regiao"] = com_regiao

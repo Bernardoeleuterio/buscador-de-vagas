@@ -8,7 +8,15 @@ import pytest
 
 from buscador.modelos import Vaga
 from buscador.nota import Nota, VagaComNota
-from buscador.telegram import LIMITE_DA_MENSAGEM, ErroTelegram, Telegram, formatar_vaga, montar_mensagens
+from buscador import telegram as modulo_telegram
+from buscador.telegram import (
+    LIMITE_DA_MENSAGEM,
+    ErroTelegram,
+    Telegram,
+    formatar_vaga,
+    montar_mensagens,
+    montar_resposta,
+)
 
 DIA = date(2026, 12, 18)
 TOKEN = "123456:TOKEN-SECRETO"
@@ -131,6 +139,51 @@ def test_resposta_que_nao_e_json_vira_erro():
     bot = Telegram(TOKEN, "42", cliente=_api(httpx.Response(502, text="Bad Gateway")))
     with pytest.raises(ErroTelegram, match="502"):
         bot.enviar("oi")
+
+
+def test_resposta_de_comando_cabe_numa_mensagem_so():
+    itens = [_item(titulo="Desenvolvedor " + "X" * 900, link=f"https://x.com/{n}") for n in range(10)]
+    texto = montar_resposta("/remoto — Só vagas home office", itens, 10)
+    assert len(texto) <= LIMITE_DA_MENSAGEM
+    assert texto.count("<a href") == texto.count("</a>")
+
+
+def test_resposta_de_comando_sem_vagas():
+    assert montar_resposta("/itajai — Só vagas em Itajaí", [], 0) == (
+        "🔎 <b>/itajai — Só vagas em Itajaí</b>\nNenhuma vaga nos últimos 7 dias."
+    )
+
+
+def test_registrar_webhook_com_segredo_e_so_mensagens():
+    pedidos: list[httpx.Request] = []
+    bot = Telegram(TOKEN, "42", cliente=_api(httpx.Response(200, json={"ok": True, "result": True}), pedidos))
+    bot.registrar_webhook("https://abc.supabase.co/functions/v1/telegram-bot", "segredo")
+    corpo = json.loads(pedidos[0].content)
+    assert pedidos[0].url.path.endswith("/setWebhook")
+    assert corpo["secret_token"] == "segredo"
+    assert corpo["allowed_updates"] == ["message"]
+
+
+def test_registrar_comandos_sem_a_barra():
+    pedidos: list[httpx.Request] = []
+    bot = Telegram(TOKEN, "42", cliente=_api(httpx.Response(200, json={"ok": True, "result": True}), pedidos))
+    bot.registrar_comandos([("/remoto", "Só vagas home office")])
+    assert json.loads(pedidos[0].content) == {"commands": [{"command": "remoto", "description": "Só vagas home office"}]}
+
+
+def test_cli_webhook_sem_segredo_pede_para_configurar(monkeypatch, tmp_path, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("TELEGRAM_TOKEN", TOKEN)
+    monkeypatch.delenv("TELEGRAM_WEBHOOK_SECRET", raising=False)
+    assert modulo_telegram.main(["webhook", "https://abc.supabase.co/functions/v1/telegram-bot"]) == 2
+    assert "TELEGRAM_WEBHOOK_SECRET" in capsys.readouterr().err
+
+
+def test_cli_sem_token_pede_para_configurar(monkeypatch, tmp_path, capsys):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("TELEGRAM_TOKEN", raising=False)
+    assert modulo_telegram.main([]) == 2
+    assert "TELEGRAM_TOKEN" in capsys.readouterr().err
 
 
 def test_chats_recentes_para_descobrir_o_chat_id():

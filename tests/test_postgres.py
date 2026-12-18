@@ -95,6 +95,26 @@ def test_deduplicacao_e_fila_no_postgres(sessao_pg):
     assert len(vagas_nao_enviadas(sessao_pg, coletadas_desde=desde)) == 1
 
 
+def test_rls_ligado_em_todas_as_tabelas(pg):
+    """Sem RLS, a API REST do Supabase (chave pública) leria vagas e histórico de envios."""
+    with pg.connect() as conexao:
+        linhas = conexao.execute(
+            text("select relname, relrowsecurity from pg_class where relname in ('vagas', 'envios', 'respostas_bot')")
+        ).all()
+    assert dict(linhas) == {"vagas": True, "envios": True, "respostas_bot": True}
+
+
+def test_respostas_do_bot_no_postgres(sessao_pg):
+    from buscador.bot import salvar_respostas
+    from buscador.tabelas import RespostaBot
+
+    salvar_respostas(sessao_pg, {"/remoto": "texto"})
+    salvar_respostas(sessao_pg, {"/remoto": "novo", "/ajuda": "ajuda"})
+    resposta = sessao_pg.get(RespostaBot, "/remoto")
+    assert resposta.texto == "novo"
+    assert resposta.atualizada_em.tzinfo is UTC
+
+
 def test_apagar_vaga_apaga_envios_no_postgres(sessao_pg):
     [vaga] = salvar_novas(sessao_pg, [_vaga()]).novas
     registrar_envio(sessao_pg, [vaga])

@@ -62,6 +62,24 @@ def montar_mensagens(
     return mensagens
 
 
+def montar_resposta(titulo: str, top: Sequence[VagaComNota], total: int) -> str:
+    """Resposta de um comando do bot: uma mensagem só (as vagas que não couberem ficam de fora)."""
+    cabecalho = f"🔎 <b>{html.escape(titulo)}</b>"
+    if not top:
+        return f"{cabecalho}\nNenhuma vaga nos últimos 7 dias."
+    if total > len(top):
+        cabecalho += f"\n{total} vagas nos últimos 7 dias · as {len(top)} melhores:"
+    else:
+        cabecalho += f"\n{total} vaga{'s' if total != 1 else ''} nos últimos 7 dias:"
+    texto = cabecalho
+    for item in top:
+        bloco = "\n\n" + formatar_vaga(item)
+        if len(texto) + len(bloco) > LIMITE_DA_MENSAGEM:
+            break
+        texto += bloco
+    return texto
+
+
 class Telegram:
     def __init__(self, token: str, chat_id: str, cliente: httpx.Client | None = None):
         self._token = token
@@ -96,6 +114,20 @@ class Telegram:
             },
         )
 
+    def registrar_webhook(self, url: str, segredo: str) -> None:
+        """Faz o Telegram mandar as mensagens do bot para a função do Supabase."""
+        self._chamar(
+            "setWebhook",
+            {"url": url, "secret_token": segredo, "allowed_updates": ["message"], "drop_pending_updates": True},
+        )
+
+    def registrar_comandos(self, comandos: Sequence[tuple[str, str]]) -> None:
+        """Menu de comandos que aparece ao digitar "/" na conversa com o bot."""
+        self._chamar(
+            "setMyCommands",
+            {"commands": [{"command": nome.lstrip("/"), "description": desc} for nome, desc in comandos]},
+        )
+
     def chats_recentes(self) -> list[tuple[str, str]]:
         """(chat_id, nome) de quem mandou mensagem para o bot — para descobrir o seu chat_id."""
         chats: dict[str, str] = {}
@@ -107,19 +139,54 @@ class Telegram:
         return list(chats.items())
 
 
-if __name__ == "__main__":
+def main(argv: Sequence[str] | None = None) -> int:
+    import argparse
     import sys
 
     from buscador.config import carregar_config
 
+    parser = argparse.ArgumentParser(prog="python -m buscador.telegram")
+    sub = parser.add_subparsers(dest="acao")
+    sub.add_parser("chat", help="mostra o TELEGRAM_CHAT_ID de quem mandou mensagem para o bot (padrão)")
+    webhook = sub.add_parser("webhook", help="liga o bot à função do Supabase e registra o menu de comandos")
+    webhook.add_argument("url", help="URL da função: https://<projeto>.supabase.co/functions/v1/telegram-bot")
+    args = parser.parse_args(argv)
+
     config = carregar_config()
     if not config.telegram_token or not config.telegram_token.get_secret_value():
         print("Defina TELEGRAM_TOKEN no arquivo .env primeiro.", file=sys.stderr)
-        sys.exit(2)
+        return 2
     bot = Telegram(config.telegram_token.get_secret_value(), config.telegram_chat_id or "")
-    chats = bot.chats_recentes()
+
+    try:
+        if args.acao == "webhook":
+            if not config.telegram_webhook_secret:
+                print(
+                    "Defina TELEGRAM_WEBHOOK_SECRET no .env (e o mesmo valor nos segredos da função no "
+                    'Supabase). Para gerar: python -c "import secrets; print(secrets.token_urlsafe(32))"',
+                    file=sys.stderr,
+                )
+                return 2
+            from buscador.bot import comandos
+            from buscador.perfil import carregar_perfil
+
+            bot.registrar_webhook(args.url, config.telegram_webhook_secret.get_secret_value())
+            lista = comandos(carregar_perfil())
+            bot.registrar_comandos([(c.nome, c.descricao) for c in lista])
+            print(f"Webhook registrado e {len(lista)} comandos no menu: " + ", ".join(c.nome for c in lista))
+            return 0
+
+        chats = bot.chats_recentes()
+    except ErroTelegram as erro:
+        print(f"Telegram: {erro}", file=sys.stderr)
+        return 1
     if not chats:
         print("Nenhuma mensagem recebida ainda. Mande um 'oi' para o seu bot no Telegram e rode de novo.")
-        sys.exit(1)
+        return 1
     for chat_id, nome in chats:
         print(f"{nome}: TELEGRAM_CHAT_ID={chat_id}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

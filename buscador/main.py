@@ -15,6 +15,7 @@ from buscador.banco import criar_engine, fabrica_de_sessoes
 from buscador.coletores.base import Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
+from buscador.bot import montar_respostas, salvar_respostas
 from buscador.config import carregar_config
 from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, juntar
 from buscador.historico import ResultadoGravacao, registrar_envio, salvar_novas, vagas_nao_enviadas
@@ -290,6 +291,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 registrar_envio(sessao, [c.vaga for c in top])
                 print(f"\n📨 Enviado no Telegram: {len(top)} vaga(s)")
+
+        # Respostas prontas dos comandos do bot (/remoto, /itajai...), lidas pela função
+        # do Supabase quando você manda um comando. Atualizadas a cada execução.
+        salvar_respostas(sessao, montar_respostas(sessao, perfil, datetime.now(UTC)))
     sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco (depois de fechar a sessão)
     # Código de saída 1 se nenhuma fonte funcionou ou se o Telegram falhou: o GitHub Actions
     # marca a execução como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.

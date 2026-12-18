@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 13 (rodar todo dia no GitHub Actions).
+> 🚧 Em desenvolvimento — Etapa 14 (comandos do bot no Telegram).
 
 [![Buscar vagas](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml/badge.svg)](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml)
 
@@ -135,6 +135,41 @@ Configuração (uma vez):
 3. Coloque `TELEGRAM_CHAT_ID=...` no `.env`.
 
 O token nunca aparece em log ou mensagem de erro (nem quando a rede falha).
+
+## Comandos do bot
+
+| Comando | Responde com |
+| :--- | :--- |
+| `/vagas` | As melhores vagas da semana, com o filtro do perfil |
+| `/remoto` | Só home office |
+| `/itajai` | Só Itajaí (o nome segue a 1ª cidade do perfil) |
+| `/regiao` | Itajaí e região |
+| `/todas` | Todas, sem filtro de local |
+| `/ajuda` | A lista de comandos (qualquer mensagem que não é comando também) |
+
+Cada comando mostra as 10 melhores vagas dos últimos 7 dias, enviadas ou não.
+
+**Como funciona:** toda a lógica (filtros e nota) fica no Python. A cada execução, o app monta o
+texto de cada comando e guarda na tabela `respostas_bot`. Uma Edge Function do Supabase
+([`supabase/functions/telegram-bot`](supabase/functions/telegram-bot/index.ts)) recebe as mensagens
+do Telegram por webhook, procura o comando nessa tabela e responde na hora. Ela só responde se o
+pedido trouxer o segredo do webhook **e** vier do seu chat; o bot não fala com estranhos.
+
+No Postgres, as tabelas têm RLS ligado e nenhuma política: a API REST pública do Supabase não lê
+nada. O app (conexão direta) e a função (chave secreta) continuam com acesso.
+
+Configuração (uma vez, depois do projeto no Supabase):
+
+1. Gere um segredo e coloque em `TELEGRAM_WEBHOOK_SECRET` no `.env`:
+   ```powershell
+   python -c "import secrets; print(secrets.token_urlsafe(32))"
+   ```
+2. Publique a função (`supabase functions deploy telegram-bot`) e cadastre nos segredos dela
+   (*Edge Functions → Secrets*): `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID` e `TELEGRAM_WEBHOOK_SECRET`.
+3. Ligue o bot à função e registre o menu de comandos:
+   ```powershell
+   python -m buscador.telegram webhook https://<projeto>.supabase.co/functions/v1/telegram-bot
+   ```
 
 ## Nota de aderência
 

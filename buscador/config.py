@@ -19,6 +19,9 @@ class Config(BaseSettings):
     # Vazio no .env conta como "não configurado".
     telegram_token: SecretStr | None = None
     telegram_chat_id: str | None = None
+    # Segredo que o Telegram manda em cada chamada do webhook (Etapa 14): a função do
+    # Supabase só responde quem conhece. Gerar com: python -c "import secrets; print(secrets.token_urlsafe(32))"
+    telegram_webhook_secret: SecretStr | None = None
 
     @property
     def telegram_configurado(self) -> bool:
