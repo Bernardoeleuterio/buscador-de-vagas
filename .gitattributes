@@ -1,1 +1,4 @@
 * text=auto eol=lf
+# Scripts do Windows precisam de CRLF (o resto do projeto fica com LF).
+*.cmd text eol=crlf
+*.bat text eol=crlf
