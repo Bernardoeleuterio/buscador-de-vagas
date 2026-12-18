@@ -61,30 +61,33 @@ def test_caracteres_especiais_sao_escapados():
 # --- mensagens --------------------------------------------------------------------
 
 
-def test_mensagem_do_dia_tem_titulo_e_uma_vaga_por_bloco():
-    [texto] = montar_mensagens([_item(82), _item(52, titulo="Front-end React")], DIA)
-    assert texto.startswith("🔎 <b>Vagas do dia — 18/12</b>\n2 vagas novas:")
-    assert texto.count("\n\n<b>") == 2
-    assert texto.index("Desenvolvedor Python") < texto.index("Front-end React")
+def test_mensagem_do_dia_tem_titulo_e_uma_vaga_numerada_por_bloco():
+    [m] = montar_mensagens([_item(82), _item(52, titulo="Front-end React")], DIA)
+    assert m.texto.startswith("🔎 <b>Vagas do dia — 18/12</b>\n2 vagas novas:")
+    assert "\n\n1. <b>82</b>" in m.texto and "\n\n2. <b>52</b>" in m.texto
+    assert m.texto.index("Desenvolvedor Python") < m.texto.index("Front-end React")
+    assert m.teclado is None  # vaga sem id (fora do banco) não tem botões
 
 
 def test_mensagem_diz_quando_mostra_so_as_melhores():
-    [texto] = montar_mensagens([_item()] * 10, DIA, total_aprovadas=25)
-    assert "25 vagas passaram no filtro · as 10 melhores:" in texto
+    [m] = montar_mensagens([_item()] * 10, DIA, total_aprovadas=25)
+    assert "25 vagas passaram no filtro · as 10 melhores:" in m.texto
 
 
 def test_uma_vaga_no_singular():
-    [texto] = montar_mensagens([_item()], DIA)
-    assert "1 vaga nova:" in texto
+    [m] = montar_mensagens([_item()], DIA)
+    assert "1 vaga nova:" in m.texto
 
 
 def test_sem_vagas_manda_aviso_curto():
-    assert montar_mensagens([], DIA) == ["🔎 <b>Vagas do dia — 18/12</b>\nNenhuma vaga nova hoje."]
+    [m] = montar_mensagens([], DIA)
+    assert m.texto == "🔎 <b>Vagas do dia — 18/12</b>\nNenhuma vaga nova hoje."
+    assert m.teclado is None
 
 
 def test_mensagem_grande_e_dividida_sem_quebrar_vaga():
     itens = [_item(titulo="Desenvolvedor " + "X" * 300, link=f"https://x.com/{n}") for n in range(40)]
-    mensagens = montar_mensagens(itens, DIA)
+    mensagens = [m.texto for m in montar_mensagens(itens, DIA)]
     assert len(mensagens) > 1
     assert all(len(m) <= LIMITE_DA_MENSAGEM for m in mensagens)
     assert sum(m.count("<b>") for m in mensagens) == 40 + 1  # 40 notas + o título
@@ -161,7 +164,7 @@ def test_registrar_webhook_com_segredo_e_so_mensagens():
     corpo = json.loads(pedidos[0].content)
     assert pedidos[0].url.path.endswith("/setWebhook")
     assert corpo["secret_token"] == "segredo"
-    assert corpo["allowed_updates"] == ["message"]
+    assert corpo["allowed_updates"] == ["message", "callback_query"]
 
 
 def test_registrar_comandos_sem_a_barra():
@@ -184,6 +187,67 @@ def test_cli_sem_token_pede_para_configurar(monkeypatch, tmp_path, capsys):
     monkeypatch.delenv("TELEGRAM_TOKEN", raising=False)
     assert modulo_telegram.main([]) == 2
     assert "TELEGRAM_TOKEN" in capsys.readouterr().err
+
+
+# --- botões de status (Etapa 17) ----------------------------------------------------
+
+
+def _item_do_banco(id_, nota=82, status="nova"):
+    item = _item(nota, link=f"https://x.com/{id_}")
+    return VagaComNota(VagaFalsaDoBanco(id_, item.vaga, status), item.nota)
+
+
+class VagaFalsaDoBanco:
+    """Imita o VagaDB: os campos do Vaga mais id e status."""
+
+    def __init__(self, id_, vaga, status):
+        self.__dict__.update(vaga.model_dump())
+        self.id = id_
+        self.status = status
+
+
+def test_cada_vaga_ganha_uma_linha_de_botoes_com_o_mesmo_numero():
+    [m] = montar_mensagens([_item_do_banco(7), _item_do_banco(9, 52)], DIA)
+    assert m.teclado == [
+        [
+            {"text": "✅ 1", "callback_data": "st:7:candidatada"},
+            {"text": "👀 1", "callback_data": "st:7:vista"},
+            {"text": "❌ 1", "callback_data": "st:7:descartada"},
+        ],
+        [
+            {"text": "✅ 2", "callback_data": "st:9:candidatada"},
+            {"text": "👀 2", "callback_data": "st:9:vista"},
+            {"text": "❌ 2", "callback_data": "st:9:descartada"},
+        ],
+    ]
+    assert all(len(b["callback_data"]) <= 64 for linha in m.teclado for b in linha)  # limite do Telegram
+
+
+def test_botoes_ficam_na_mensagem_em_que_a_vaga_esta():
+    itens = [_item_do_banco(n) for n in range(1, 41)]
+    for item in itens:
+        item.vaga.titulo = "Desenvolvedor " + "X" * 300
+    mensagens = montar_mensagens(itens, DIA)
+    assert len(mensagens) > 1
+    for m in mensagens:
+        numeros_no_texto = {int(l.split(".")[0]) for l in m.texto.split("\n\n") if l[:1].isdigit()}
+        numeros_nos_botoes = {int(linha[0]["text"].split()[1]) for linha in m.teclado}
+        assert numeros_no_texto == numeros_nos_botoes
+
+
+def test_status_aparece_na_linha_da_vaga():
+    assert formatar_vaga(_item_do_banco(1, status="candidatada")).endswith("· ✅ candidatei")
+    assert formatar_vaga(_item_do_banco(1, status="vista")).endswith("· 👀 vista")
+    assert formatar_vaga(_item_do_banco(1, status="nova")).endswith("🏠 remoto")
+
+
+def test_enviar_com_teclado():
+    pedidos: list[httpx.Request] = []
+    bot = Telegram(TOKEN, "42", cliente=_api(httpx.Response(200, json={"ok": True, "result": {}}), pedidos))
+    bot.enviar("oi", [[{"text": "✅ 1", "callback_data": "st:1:candidatada"}]])
+    assert json.loads(pedidos[0].content)["reply_markup"] == {
+        "inline_keyboard": [[{"text": "✅ 1", "callback_data": "st:1:candidatada"}]]
+    }
 
 
 def test_chats_recentes_para_descobrir_o_chat_id():

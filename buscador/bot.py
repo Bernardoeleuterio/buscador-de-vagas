@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from buscador.filtros import FiltroDeRegras, filtros_de_local, slug_de
 from buscador.nota import CalculadoraDeNota
 from buscador.perfil import Perfil
+from buscador.resumo import montar_resumo_semanal
 from buscador.tabelas import RespostaBot, VagaDB
 from buscador.telegram import montar_resposta
 
@@ -45,18 +46,30 @@ def comandos(perfil: Perfil) -> list[Comando]:
     return lista
 
 
-def texto_de_ajuda(lista: Sequence[Comando]) -> str:
+SEMANA = ("/semana", "Resumo da semana: candidaturas e tecnologias mais pedidas")
+
+
+def itens_do_menu(perfil: Perfil) -> list[tuple[str, str]]:
+    """(comando, descrição) de tudo o que o bot responde, para o menu do Telegram."""
+    return [(c.nome, c.descricao) for c in comandos(perfil)] + [SEMANA]
+
+
+def texto_de_ajuda(itens: Sequence[tuple[str, str]]) -> str:
     linhas = ["🤖 <b>Buscador de Vagas</b>", "Comandos:"]
-    linhas += [f"{c.nome} — {c.descricao}" for c in lista]
-    linhas.append("\nAs listas são atualizadas todo dia às 8h, junto com a mensagem diária.")
+    linhas += [f"{nome} — {descricao}" for nome, descricao in itens]
+    linhas.append("\nNa mensagem diária, use ✅ (me candidatei), 👀 (vi) ou ❌ (descartar) em cada vaga;")
+    linhas.append("clicar de novo desfaz. As listas são atualizadas todo dia às 8h.")
     return "\n".join(linhas)
 
 
 def vagas_recentes(sessao: Session, desde: datetime) -> list[VagaDB]:
-    """Vagas coletadas desde a data, enviadas ou não, as mais recentes primeiro."""
+    """Vagas coletadas desde a data, enviadas ou não, as mais recentes primeiro.
+
+    As descartadas (❌ no Telegram) ficam de fora: você já disse que não quer.
+    """
     consulta = (
         select(VagaDB)
-        .where(VagaDB.coletada_em >= desde)
+        .where(VagaDB.coletada_em >= desde, VagaDB.status != "descartada")
         .order_by(VagaDB.publicada_em.desc().nulls_last(), VagaDB.id.desc())
     )
     return list(sessao.scalars(consulta))
@@ -76,7 +89,8 @@ def montar_respostas(sessao: Session, perfil: Perfil, agora: datetime) -> dict[s
         respostas[comando.nome] = montar_resposta(
             f"{comando.nome} — {comando.descricao}", ordenadas[:TOP], len(ordenadas)
         )
-    ajuda = texto_de_ajuda(lista)
+    respostas[SEMANA[0]] = montar_resumo_semanal(sessao, perfil, agora)
+    ajuda = texto_de_ajuda(itens_do_menu(perfil))
     respostas["/ajuda"] = ajuda
     respostas["/start"] = ajuda  # primeira mensagem de quem abre o bot
     return respostas

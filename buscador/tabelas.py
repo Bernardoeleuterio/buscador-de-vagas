@@ -8,6 +8,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from buscador.banco import Base, DataUTC
 
 MODALIDADES = ("remoto", "hibrido", "presencial", "nao_informado")
+# Status de candidatura (Etapa 17), marcado pelos botões do Telegram.
+STATUS = ("nova", "vista", "candidatada", "descartada")
 
 
 class VagaDB(Base):
@@ -18,6 +20,10 @@ class VagaDB(Base):
         CheckConstraint(
             "modalidade IN (" + ", ".join(f"'{m}'" for m in MODALIDADES) + ")",
             name="ck_vagas_modalidade",
+        ),
+        CheckConstraint(
+            "status IN (" + ", ".join(f"'{s}'" for s in STATUS) + ")",
+            name="ck_vagas_status",
         ),
     )
 
@@ -37,6 +43,8 @@ class VagaDB(Base):
     publicada_em: Mapped[datetime | None] = mapped_column(DataUTC)
     tags: Mapped[list[str]] = mapped_column(JSON, default=list)
     coletada_em: Mapped[datetime] = mapped_column(DataUTC, server_default=func.now())
+    status: Mapped[str] = mapped_column(String(20), server_default="nova")
+    status_em: Mapped[datetime | None] = mapped_column(DataUTC)  # quando o status mudou
 
     envios: Mapped[list["Envio"]] = relationship(
         back_populates="vaga", cascade="all, delete-orphan", passive_deletes=True

@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 15 (nota diária no Obsidian).
+> 🚧 Em desenvolvimento — Etapa 17 (status de candidatura).
 
 [![Buscar vagas](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml/badge.svg)](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml)
 
@@ -162,6 +162,7 @@ O plugin Obsidian Git do PC puxa sozinho. Sem esse segredo, a busca roda normalm
 | `/itajai` | Só Itajaí (o nome segue a 1ª cidade do perfil) |
 | `/regiao` | Itajaí e região |
 | `/todas` | Todas, sem filtro de local |
+| `/semana` | Resumo da semana: vagas encontradas, candidaturas e tecnologias mais pedidas |
 | `/ajuda` | A lista de comandos (qualquer mensagem que não é comando também) |
 
 Cada comando mostra as 10 melhores vagas dos últimos 7 dias, enviadas ou não.
@@ -187,6 +188,18 @@ Configuração (uma vez, depois do projeto no Supabase):
    ```powershell
    python -m buscador.telegram webhook https://<projeto>.supabase.co/functions/v1/telegram-bot
    ```
+
+## Status de candidatura
+
+Na mensagem diária, cada vaga tem um número e uma linha de botões com o mesmo número:
+**✅ me candidatei · 👀 vi · ❌ descartar**. O clique vai para a função do Supabase, que grava o
+status da vaga (`vagas.status`) e marca o botão escolhido com "•". Clicar de novo desfaz.
+
+- Vaga **descartada** sai dos comandos (`/vagas`, `/remoto`...) na próxima atualização.
+- Vaga **candidatada** aparece com "✅ candidatei" nos comandos.
+- Toda **segunda-feira** o resumo da semana vai junto com a mensagem do dia (e está sempre
+  em `/semana`): vagas encontradas, quantas passaram, candidaturas com link, vistas,
+  descartadas e as tecnologias mais pedidas nas vagas que passaram no filtro.
 
 ## Nota de aderência
 

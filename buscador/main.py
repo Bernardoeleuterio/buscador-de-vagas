@@ -17,6 +17,7 @@ from buscador.coletores.base import Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
 from buscador.bot import montar_respostas, salvar_respostas
+from buscador.resumo import montar_resumo_semanal
 from buscador.config import carregar_config
 from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, juntar
 from buscador.historico import ResultadoGravacao, registrar_envio, salvar_novas, vagas_nao_enviadas
@@ -220,6 +221,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--enviar", action="store_true", help="manda o top do dia no Telegram e marca as vagas como enviadas"
     )
     parser.add_argument(
+        "--resumo",
+        action="store_true",
+        help="com --enviar, manda também o resumo da semana (sem isso, ele vai só às segundas)",
+    )
+    parser.add_argument(
         "--obsidian",
         metavar="PASTA_DO_COFRE",
         help="grava a nota do dia em PASTA_DO_COFRE/Vagas/AAAA-MM-DD.md com as vagas novas que passaram no filtro",
@@ -294,7 +300,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             dia = datetime.now(BRASILIA).date()
             try:
                 for mensagem in montar_mensagens(top, dia, total_aprovadas=len(ordenadas)):
-                    telegram.enviar(mensagem)
+                    telegram.enviar(mensagem.texto, mensagem.teclado)
             except ErroTelegram as erro:
                 # Nada é marcado como enviado: as vagas continuam na fila para amanhã.
                 print(f"\n❌ Telegram: {erro}", file=sys.stderr)
@@ -302,6 +308,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 registrar_envio(sessao, [c.vaga for c in top])
                 print(f"\n📨 Enviado no Telegram: {len(top)} vaga(s)")
+                # Segunda-feira (ou --resumo): o resumo da semana vai junto.
+                if args.resumo or dia.weekday() == 0:
+                    try:
+                        telegram.enviar(montar_resumo_semanal(sessao, perfil, datetime.now(UTC)))
+                        print("📊 Resumo da semana enviado")
+                    except ErroTelegram as erro:
+                        print(f"\n❌ Telegram (resumo): {erro}", file=sys.stderr)
+                        codigo = 1
 
         if args.obsidian:
             # Só as vagas NOVAS desta execução: cada vaga aparece em uma nota só, no dia

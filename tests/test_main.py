@@ -145,6 +145,21 @@ def banco(tmp_path, monkeypatch):
     return url
 
 
+class _Terca(modulo_main.datetime):
+    """Relógio parado numa terça (22/12/2026, 8h em Brasília)."""
+
+    @classmethod
+    def now(cls, tz=None):
+        return modulo_main.datetime(2026, 12, 22, 11, 0, tzinfo=modulo_main.UTC).astimezone(tz)
+
+
+@pytest.fixture(autouse=True)
+def dia_util_fixo(monkeypatch):
+    """Sem isto, numa segunda-feira de verdade o resumo semanal entraria como mensagem extra
+    e os testes que contam as mensagens enviadas falhariam só naquele dia."""
+    monkeypatch.setattr(modulo_main, "datetime", _Terca)
+
+
 @pytest.fixture
 def perfil_de_teste(tmp_path, monkeypatch):
     """Perfil fixo para os testes do main não dependerem do perfil.yaml de verdade."""
@@ -279,12 +294,14 @@ def test_main_sem_vagas_aprovadas_avisa(fontes_falsas, capsys):
 class TelegramFalso:
     def __init__(self, falhar: bool = False):
         self.mensagens: list[str] = []
+        self.teclados: list = []
         self.falhar = falhar
 
-    def enviar(self, texto: str) -> None:
+    def enviar(self, texto: str, teclado=None) -> None:
         if self.falhar:
             raise modulo_main.ErroTelegram("o Telegram respondeu 400: chat not found")
         self.mensagens.append(texto)
+        self.teclados.append(teclado)
 
 
 @pytest.fixture
@@ -304,6 +321,7 @@ def test_enviar_manda_o_top_e_tira_da_fila(fontes_falsas, telegram_falso, capsys
     fontes_falsas(ColetorFalso("gupy", 3))
     assert main(["--enviar"]) == 0
     assert len(falso.mensagens) == 1 and falso.mensagens[0].count("Desenvolvedor Python") == 3
+    assert len(falso.teclados[0]) == 3  # uma linha de botões por vaga
     assert "📨 Enviado no Telegram: 3 vaga(s)" in capsys.readouterr().out
     # No dia seguinte, as mesmas vagas não voltam: só o aviso de que não há nada novo.
     assert main(["--enviar"]) == 0
@@ -319,6 +337,21 @@ def test_enviar_manda_no_maximo_o_top_10(fontes_falsas, telegram_falso, capsys):
     falso.mensagens.clear()
     main(["--enviar"])  # as 3 que sobraram vão no dia seguinte
     assert falso.mensagens[0].count("<a href") == 3
+
+
+def test_resumo_da_semana_vai_com_resumo(fontes_falsas, telegram_falso, capsys):
+    falso = telegram_falso()
+    fontes_falsas(ColetorFalso("gupy", 2))
+    assert main(["--enviar", "--resumo"]) == 0
+    assert falso.mensagens[-1].startswith("📊 <b>Resumo da semana")
+    assert "📊 Resumo da semana enviado" in capsys.readouterr().out
+
+
+def test_sem_resumo_fora_de_segunda_so_vai_a_mensagem_do_dia(fontes_falsas, telegram_falso, capsys):
+    falso = telegram_falso()
+    fontes_falsas(ColetorFalso("gupy", 2))
+    main(["--enviar"])
+    assert len(falso.mensagens) == 1
 
 
 def test_falha_no_telegram_nao_marca_nada_como_enviado(fontes_falsas, telegram_falso, capsys):

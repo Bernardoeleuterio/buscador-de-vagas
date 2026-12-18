@@ -2,7 +2,14 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 
-from buscador.bot import comandos, montar_respostas, salvar_respostas, texto_de_ajuda, vagas_recentes
+from buscador.bot import (
+    comandos,
+    itens_do_menu,
+    montar_respostas,
+    salvar_respostas,
+    texto_de_ajuda,
+    vagas_recentes,
+)
 from buscador.historico import registrar_envio, salvar_novas
 from buscador.modelos import Vaga
 from buscador.perfil import Perfil
@@ -59,9 +66,10 @@ def test_perfil_so_remoto_nao_tem_comando_de_cidade():
 
 
 def test_ajuda_lista_todos_os_comandos():
-    ajuda = texto_de_ajuda(comandos(PERFIL))
-    for nome in ("/vagas", "/remoto", "/itajai", "/regiao", "/todas"):
+    ajuda = texto_de_ajuda(itens_do_menu(PERFIL))
+    for nome in ("/vagas", "/remoto", "/itajai", "/regiao", "/todas", "/semana"):
         assert nome in ajuda
+    assert "✅" in ajuda and "desfaz" in ajuda  # explica os botões de status
 
 
 # --- respostas --------------------------------------------------------------------
@@ -79,7 +87,8 @@ def test_cada_comando_tem_a_resposta_do_seu_filtro(sessao):
         ],
     )
     r = montar_respostas(sessao, PERFIL, AGORA)
-    assert set(r) == {"/vagas", "/remoto", "/itajai", "/regiao", "/todas", "/ajuda", "/start"}
+    assert set(r) == {"/vagas", "/remoto", "/itajai", "/regiao", "/todas", "/semana", "/ajuda", "/start"}
+    assert r["/semana"].startswith("📊 <b>Resumo da semana")
     assert "Remoto" in r["/remoto"] and "Itajaí</a>" not in r["/remoto"]
     assert "Python Itajaí" in r["/itajai"] and "Remoto" not in r["/itajai"]
     assert "Navegantes" in r["/regiao"] and "Navegantes" not in r["/itajai"]
@@ -105,6 +114,24 @@ def test_vagas_de_mais_de_7_dias_saem_dos_comandos(sessao):
     antiga.coletada_em = AGORA - timedelta(days=8)
     sessao.commit()
     assert vagas_recentes(sessao, AGORA - timedelta(days=7)) == []
+
+
+def test_vaga_descartada_sai_dos_comandos(sessao):
+    [vaga] = salvar_novas(sessao, [_vaga("Desenvolvedor Python")]).novas
+    vaga.status = "descartada"
+    sessao.commit()
+    assert "Desenvolvedor Python" not in montar_respostas(sessao, PERFIL, AGORA)["/remoto"]
+
+
+def test_vaga_candidatada_aparece_marcada_nos_comandos(sessao):
+    [vaga] = salvar_novas(sessao, [_vaga("Desenvolvedor Python")]).novas
+    vaga.status = "candidatada"
+    sessao.commit()
+    assert "✅ candidatei" in montar_respostas(sessao, PERFIL, AGORA)["/remoto"]
+
+
+def test_menu_tem_os_comandos_de_filtro_e_o_semana():
+    assert [n for n, _ in itens_do_menu(PERFIL)] == ["/vagas", "/remoto", "/itajai", "/regiao", "/todas", "/semana"]
 
 
 def test_comando_mostra_no_maximo_10(sessao):

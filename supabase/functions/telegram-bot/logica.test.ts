@@ -46,3 +46,59 @@ test("segredo do webhook", () => {
   assert.equal(segredoConfere("abc123", undefined), false); // sem segredo configurado, recusa tudo
   assert.equal(segredoConfere("", ""), false);
 });
+
+// --- botões de status --------------------------------------------------------------
+
+import { aplicarClique, avisoDoStatus, decidirClique } from "./logica.ts";
+
+const clique = (data: string, chat: number | string = 42) => ({
+  update_id: 3,
+  callback_query: { id: "cb1", data, message: { message_id: 77, chat: { id: chat } } },
+});
+const teclado = () => [
+  [
+    { text: "✅ 1", callback_data: "st:7:candidatada" },
+    { text: "👀 1", callback_data: "st:7:vista" },
+    { text: "❌ 1", callback_data: "st:7:descartada" },
+  ],
+  [{ text: "✅ 2", callback_data: "st:9:candidatada" }],
+];
+
+test("clique do dono vira pedido de status", () => {
+  assert.deepEqual(decidirClique(clique("st:7:candidatada"), DONO), {
+    callbackId: "cb1", chatId: "42", messageId: 77, vagaId: 7, status: "candidatada",
+  });
+});
+
+test("clique de estranho, status inventado ou dado malformado é ignorado", () => {
+  assert.equal(decidirClique(clique("st:7:candidatada", 999), DONO), null);
+  assert.equal(decidirClique(clique("st:7:contratado"), DONO), null);
+  assert.equal(decidirClique(clique("st:abc:vista"), DONO), null);
+  assert.equal(decidirClique(clique("st:7:vista; drop table"), DONO), null);
+  assert.equal(decidirClique(mensagem("/vagas"), DONO), null); // mensagem não é clique
+});
+
+test("clique marca só o botão escolhido da vaga certa", () => {
+  const r = aplicarClique(teclado(), 7, "candidatada");
+  assert.equal(r.status, "candidatada");
+  assert.deepEqual(r.teclado[0].map((b) => b.text), ["• ✅ 1", "👀 1", "❌ 1"]);
+  assert.deepEqual(r.teclado[1].map((b) => b.text), ["✅ 2"]); // outra vaga intacta
+});
+
+test("trocar de status move a marca", () => {
+  const primeiro = aplicarClique(teclado(), 7, "candidatada");
+  const segundo = aplicarClique(primeiro.teclado, 7, "descartada");
+  assert.equal(segundo.status, "descartada");
+  assert.deepEqual(segundo.teclado[0].map((b) => b.text), ["✅ 1", "👀 1", "• ❌ 1"]);
+});
+
+test("clicar de novo no mesmo botão desfaz", () => {
+  const marcado = aplicarClique(teclado(), 7, "vista");
+  const desfeito = aplicarClique(marcado.teclado, 7, "vista");
+  assert.equal(desfeito.status, "nova");
+  assert.deepEqual(desfeito.teclado, teclado());
+});
+
+test("cada status tem um aviso", () => {
+  for (const s of ["candidatada", "vista", "descartada", "nova"] as const) assert.ok(avisoDoStatus(s).length > 0);
+});

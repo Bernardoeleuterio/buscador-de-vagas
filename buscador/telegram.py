@@ -1,7 +1,8 @@
-"""Mensagem diária no Telegram: o top do dia, uma vaga por bloco."""
+"""Mensagem diária no Telegram: o top do dia, uma vaga por bloco, com botões de status."""
 
 import html
 from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import date
 
 import httpx
@@ -25,23 +26,52 @@ def _onde(vaga) -> str:
     return f"⚠️ modalidade não informada{' · ' + lugar if lugar else ''}"
 
 
-def formatar_vaga(item: VagaComNota) -> str:
+# Botões de status (Etapa 17). O texto do callback ("st:<id>:<status>") é lido pela
+# função do Supabase, que grava o status e marca o botão escolhido.
+BOTOES_DE_STATUS = (("✅", "candidatada"), ("👀", "vista"), ("❌", "descartada"))
+_MARCAS_DE_STATUS = {"candidatada": " · ✅ candidatei", "vista": " · 👀 vista"}
+
+
+@dataclass
+class Mensagem:
+    texto: str
+    teclado: list[list[dict]] | None = None  # inline_keyboard do Telegram
+
+
+def formatar_vaga(item: VagaComNota, numero: int | None = None) -> str:
     v = item.vaga
     titulo = html.escape(v.titulo)
     link = html.escape(v.link, quote=True)
+    prefixo = f"{numero}. " if numero is not None else ""
+    marca = _MARCAS_DE_STATUS.get(getattr(v, "status", "nova"), "")
     return (
-        f'<b>{item.nota.total}</b> · <a href="{link}">{titulo}</a>\n'
-        f"{html.escape(v.empresa)} · {_onde(v)}"
+        f'{prefixo}<b>{item.nota.total}</b> · <a href="{link}">{titulo}</a>\n'
+        f"{html.escape(v.empresa)} · {_onde(v)}{marca}"
     )
+
+
+def botoes_da_vaga(item: VagaComNota, numero: int) -> list[dict] | None:
+    """Uma linha de botões "✅ 1  👀 1  ❌ 1"; vaga sem id (fora do banco) não tem botões."""
+    vaga_id = getattr(item.vaga, "id", None)
+    if vaga_id is None:
+        return None
+    return [
+        {"text": f"{emoji} {numero}", "callback_data": f"st:{vaga_id}:{status}"}
+        for emoji, status in BOTOES_DE_STATUS
+    ]
 
 
 def montar_mensagens(
     top: Sequence[VagaComNota], dia: date, total_aprovadas: int | None = None
-) -> list[str]:
-    """Texto(s) da mensagem do dia, em HTML do Telegram, divididos no limite de tamanho."""
+) -> list[Mensagem]:
+    """Mensagem(ns) do dia, em HTML do Telegram, divididas no limite de tamanho.
+
+    Cada vaga ganha um número e uma linha de botões com o mesmo número, presos à
+    mensagem em que a vaga está.
+    """
     titulo = f"🔎 <b>Vagas do dia — {dia:%d/%m}</b>"
     if not top:
-        return [f"{titulo}\nNenhuma vaga nova hoje."]
+        return [Mensagem(f"{titulo}\nNenhuma vaga nova hoje.")]
 
     total = total_aprovadas if total_aprovadas is not None else len(top)
     if total > len(top):
@@ -49,16 +79,22 @@ def montar_mensagens(
     else:
         subtitulo = f"{total} vaga{'s' if total != 1 else ''} nova{'s' if total != 1 else ''}:"
 
-    mensagens: list[str] = []
-    atual = f"{titulo}\n{subtitulo}"
-    for item in top:
-        bloco = "\n\n" + formatar_vaga(item)
-        if len(atual) + len(bloco) > LIMITE_DA_MENSAGEM:
+    mensagens: list[Mensagem] = []
+    atual = Mensagem(f"{titulo}\n{subtitulo}", [])
+    for numero, item in enumerate(top, start=1):
+        bloco = "\n\n" + formatar_vaga(item, numero)
+        if len(atual.texto) + len(bloco) > LIMITE_DA_MENSAGEM:
             mensagens.append(atual)
-            atual = bloco.lstrip("\n")
+            atual = Mensagem(bloco.lstrip("\n"), [])
         else:
-            atual += bloco
+            atual.texto += bloco
+        linha = botoes_da_vaga(item, numero)
+        if linha:
+            atual.teclado.append(linha)
     mensagens.append(atual)
+    for m in mensagens:
+        if not m.teclado:
+            m.teclado = None
     return mensagens
 
 
@@ -102,23 +138,29 @@ class Telegram:
             raise ErroTelegram(f"o Telegram respondeu {resposta.status_code}: {descricao}")
         return corpo["result"]
 
-    def enviar(self, texto: str) -> None:
-        self._chamar(
-            "sendMessage",
-            {
-                "chat_id": self.chat_id,
-                "text": texto,
-                "parse_mode": "HTML",
-                # Sem prévia do link: com 10 vagas, as prévias tomariam a tela inteira.
-                "link_preview_options": {"is_disabled": True},
-            },
-        )
+    def enviar(self, texto: str, teclado: list[list[dict]] | None = None) -> None:
+        dados = {
+            "chat_id": self.chat_id,
+            "text": texto,
+            "parse_mode": "HTML",
+            # Sem prévia do link: com 10 vagas, as prévias tomariam a tela inteira.
+            "link_preview_options": {"is_disabled": True},
+        }
+        if teclado:
+            dados["reply_markup"] = {"inline_keyboard": teclado}
+        self._chamar("sendMessage", dados)
 
     def registrar_webhook(self, url: str, segredo: str) -> None:
         """Faz o Telegram mandar as mensagens do bot para a função do Supabase."""
         self._chamar(
             "setWebhook",
-            {"url": url, "secret_token": segredo, "allowed_updates": ["message"], "drop_pending_updates": True},
+            {
+                "url": url,
+                "secret_token": segredo,
+                # callback_query: os cliques nos botões de status (Etapa 17).
+                "allowed_updates": ["message", "callback_query"],
+                "drop_pending_updates": True,
+            },
         )
 
     def registrar_comandos(self, comandos: Sequence[tuple[str, str]]) -> None:
@@ -167,13 +209,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                     file=sys.stderr,
                 )
                 return 2
-            from buscador.bot import comandos
+            from buscador.bot import itens_do_menu
             from buscador.perfil import carregar_perfil
 
             bot.registrar_webhook(args.url, config.telegram_webhook_secret.get_secret_value())
-            lista = comandos(carregar_perfil())
-            bot.registrar_comandos([(c.nome, c.descricao) for c in lista])
-            print(f"Webhook registrado e {len(lista)} comandos no menu: " + ", ".join(c.nome for c in lista))
+            itens = itens_do_menu(carregar_perfil())
+            bot.registrar_comandos(itens)
+            print(f"Webhook registrado e {len(itens)} comandos no menu: " + ", ".join(n for n, _ in itens))
             return 0
 
         chats = bot.chats_recentes()

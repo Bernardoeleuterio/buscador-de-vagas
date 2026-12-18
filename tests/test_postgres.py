@@ -118,6 +118,15 @@ def test_respostas_do_bot_no_postgres(sessao_pg):
     assert resposta.atualizada_em.tzinfo is UTC
 
 
+def test_status_de_candidatura_no_postgres(sessao_pg):
+    [vaga] = salvar_novas(sessao_pg, [_vaga()]).novas
+    sessao_pg.expire_all()
+    assert sessao_pg.get(VagaDB, vaga.id).status == "nova"  # server_default
+    vaga.status = "contratado"
+    with pytest.raises(IntegrityError, match="ck_vagas_status"):
+        sessao_pg.commit()
+
+
 def test_apagar_vaga_apaga_envios_no_postgres(sessao_pg):
     [vaga] = salvar_novas(sessao_pg, [_vaga()]).novas
     registrar_envio(sessao_pg, [vaga])

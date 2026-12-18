@@ -126,6 +126,17 @@ def test_id_hash_repetido_e_recusado(sessao):
         sessao.commit()
 
 
+def test_status_comeca_como_nova_e_so_aceita_os_da_lista(sessao):
+    sessao.add(_vaga())
+    sessao.commit()
+    sessao.expunge_all()
+    vaga = sessao.scalars(select(VagaDB)).one()
+    assert vaga.status == "nova" and vaga.status_em is None
+    vaga.status = "contratado"
+    with pytest.raises(IntegrityError, match="ck_vagas_status"):
+        sessao.commit()
+
+
 def test_modalidade_fora_da_lista_e_recusada_pelo_banco(sessao):
     sessao.add(_vaga(modalidade="semi-remoto"))
     with pytest.raises(IntegrityError, match="ck_vagas_modalidade"):
