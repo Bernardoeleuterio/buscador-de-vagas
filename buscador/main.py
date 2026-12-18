@@ -2,6 +2,7 @@
 
 import argparse
 import logging
+from pathlib import Path
 import sys
 import time
 from datetime import UTC, datetime, timedelta, timezone
@@ -21,6 +22,7 @@ from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, 
 from buscador.historico import ResultadoGravacao, registrar_envio, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
 from buscador.nota import CalculadoraDeNota, VagaComNota
+from buscador.obsidian import salvar_nota
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
 from buscador.tabelas import VagaDB
 from buscador.telegram import ErroTelegram, Telegram, montar_mensagens
@@ -217,6 +219,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--enviar", action="store_true", help="manda o top do dia no Telegram e marca as vagas como enviadas"
     )
+    parser.add_argument(
+        "--obsidian",
+        metavar="PASTA_DO_COFRE",
+        help="grava a nota do dia em PASTA_DO_COFRE/Vagas/AAAA-MM-DD.md com as vagas novas que passaram no filtro",
+    )
     parser.add_argument("-v", "--verboso", action="store_true", help="mostra o log de cada fonte")
     args = parser.parse_args(argv)
 
@@ -239,6 +246,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"Filtro desconhecido: {args.filtro!r}. Opções: {', '.join(filtros)}",
             file=sys.stderr,
         )
+        return 2
+
+    if args.obsidian and not Path(args.obsidian).is_dir():
+        print(f"Pasta do cofre não encontrada: {args.obsidian}", file=sys.stderr)
         return 2
 
     config = carregar_config()
@@ -291,6 +302,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 registrar_envio(sessao, [c.vaga for c in top])
                 print(f"\n📨 Enviado no Telegram: {len(top)} vaga(s)")
+
+        if args.obsidian:
+            # Só as vagas NOVAS desta execução: cada vaga aparece em uma nota só, no dia
+            # em que foi encontrada (a fila do Telegram pode repetir sobras de outros dias).
+            calculadora = CalculadoraDeNota(perfil)
+            regras_novas = FiltroDeRegras(perfil).aplicar(gravacao.novas)
+            do_dia = calculadora.ordenar(filtro_local.aplicar(regras_novas.aprovadas).aprovadas)
+            caminho, escritas = salvar_nota(args.obsidian, datetime.now(BRASILIA).date(), do_dia)
+            print(f"\n📝 Obsidian: {escritas} vaga(s) em {caminho}")
 
         # Respostas prontas dos comandos do bot (/remoto, /itajai...), lidas pela função
         # do Supabase quando você manda um comando. Atualizadas a cada execução.

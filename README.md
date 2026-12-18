@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 14 (comandos do bot no Telegram).
+> 🚧 Em desenvolvimento — Etapa 15 (nota diária no Obsidian).
 
 [![Buscar vagas](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml/badge.svg)](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml)
 
@@ -26,6 +26,7 @@ python -m buscador --eliminadas  # mostra as eliminadas e o motivo de cada uma
 python -m buscador --filtro remoto        # só home office
 python -m buscador --filtro itajai        # só vagas presenciais/híbridas em Itajaí
 python -m buscador --enviar   # manda o top 10 do dia no Telegram
+python -m buscador --obsidian "C:\caminho\do\cofre"   # grava Vagas/AAAA-MM-DD.md no cofre
 python -m buscador -v         # mostra o log de cada requisição
 ```
 
@@ -135,6 +136,22 @@ Configuração (uma vez):
 3. Coloque `TELEGRAM_CHAT_ID=...` no `.env`.
 
 O token nunca aparece em log ou mensagem de erro (nem quando a rede falha).
+
+## Nota diária no Obsidian
+
+Com `--obsidian PASTA_DO_COFRE`, as vagas **novas** do dia que passaram no filtro vão para
+`Vagas/AAAA-MM-DD.md`, em checklist (marque `[x]` ao se candidatar), com nota, link, empresa,
+local e a explicação da nota. A nota tem propriedades YAML e links para o diário do dia e para
+a nota do projeto.
+
+- Só cria arquivos dentro de `Vagas/`: nunca edita o diário nem outras notas.
+- Rodou duas vezes no mesmo dia? Só as vagas que faltavam são acrescentadas; as caixas já
+  marcadas ficam como estão.
+- `#palavra` em nome de empresa é escapado, para não virar tag no Obsidian.
+
+No GitHub Actions, com o segredo `VAULT_TOKEN` (token com acesso **só** ao repositório do cofre,
+permissão *Contents: Read and write*), o workflow baixa o cofre, grava a nota e faz o commit.
+O plugin Obsidian Git do PC puxa sozinho. Sem esse segredo, a busca roda normalmente, sem a nota.
 
 ## Comandos do bot
 

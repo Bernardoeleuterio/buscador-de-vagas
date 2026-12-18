@@ -355,6 +355,29 @@ def test_main_guarda_as_respostas_dos_comandos(fontes_falsas, banco, capsys):
     assert respostas["/todas"].count("<a href") == 2
 
 
+def test_obsidian_grava_so_as_vagas_novas_que_passaram(fontes_falsas, tmp_path, capsys):
+    cofre = tmp_path / "cofre"
+    cofre.mkdir()
+    fontes_falsas(ColetorFalso("gupy", 2), ColetorFalso("outra", 1, titulo="Estágio em Música"))
+    assert main(["--obsidian", str(cofre)]) == 0
+    [nota] = (cofre / "Vagas").iterdir()
+    texto = nota.read_text(encoding="utf-8")
+    assert texto.count("- [ ] **") == 2 and "Música" not in texto
+    assert "📝 Obsidian: 2 vaga(s)" in capsys.readouterr().out
+    # Segunda execução: nada novo, nota intacta.
+    main(["--obsidian", str(cofre)])
+    assert "📝 Obsidian: 0 vaga(s)" in capsys.readouterr().out
+    assert nota.read_text(encoding="utf-8") == texto
+
+
+def test_obsidian_com_pasta_inexistente_para_antes_de_coletar(fontes_falsas, tmp_path, capsys):
+    coletor = ColetorFalso("gupy", 1)
+    fontes_falsas(coletor)
+    assert main(["--obsidian", str(tmp_path / "nao-existe")]) == 2
+    assert "Pasta do cofre não encontrada" in capsys.readouterr().err
+    assert not coletor.chamado
+
+
 def test_sem_enviar_nada_vai_para_o_telegram(fontes_falsas, telegram_falso, capsys):
     falso = telegram_falso()
     fontes_falsas(ColetorFalso("gupy", 2))
