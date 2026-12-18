@@ -29,6 +29,9 @@ class Vaga(BaseModel):
     local: str = ""  # texto original do anúncio, para exibir: "Itajaí - SC"
     descricao: str = ""
     publicada_em: AwareDatetime | None = None
+    # Etiquetas da fonte como vieram ("Júnior", "CLT", "Python"): nível, contrato e
+    # tecnologias para os filtros e a nota das Etapas 9 a 11.
+    tags: tuple[str, ...] = ()
 
     @field_validator("link")
     @classmethod
@@ -72,6 +75,7 @@ class Vaga(BaseModel):
         modalidade: Modalidade | None = None,
         cidade: str | None = None,
         uf: str | None = None,
+        tags: tuple[str, ...] | list[str] = (),
     ) -> "Vaga":
         """Monta a vaga a partir dos campos crus de um anúncio.
 
@@ -96,4 +100,5 @@ class Vaga(BaseModel):
             local=local.strip(),
             descricao=descricao.strip(),
             publicada_em=publicada_em,
+            tags=tuple(t.strip() for t in tags if t and t.strip()),
         )

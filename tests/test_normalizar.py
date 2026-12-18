@@ -103,6 +103,14 @@ def test_descricao_decide_quando_titulo_nao_diz_nada():
         (None, (None, None)),
         # Cidade sem UF
         ("Brusque", ("brusque", None)),
+        # Casos reais dos repositórios de vagas do GitHub (Etapa 4)
+        ("Belo Horizonte ou São Paulo, Brasil", ("belo horizonte", None)),
+        ("Home Office - Tempo Determinado/5 meses", (None, None)),
+        ("Híbrido / São Paulo, Brasil", ("sao paulo", "SP")),
+        ("Híbrido em SP", (None, "SP")),
+        ("Nova Lima, Brasil", ("nova lima", None)),
+        ("Recife - Híbrido", ("recife", None)),
+        ("Campinas, São Paulo", ("campinas", None)),
     ],
 )
 def test_extrair_cidade(local, esperado):

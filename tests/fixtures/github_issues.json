@@ -1,0 +1,613 @@
+{
+  "backend-br/vagas": [
+    {
+      "title": "[Remoto] Co-founder Técnico Backend (Concurso - R$ 30.000 + equity) - Stealth",
+      "html_url": "https://github.com/backend-br/vagas/issues/12511",
+      "created_at": "2026-12-15T22:26:10Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "Especialista"
+        },
+        {
+          "name": "Contrato"
+        },
+        {
+          "name": "verificada"
+        }
+      ],
+      "body": "### Sobre a empresa\n\nStartup em stealth, sediada no Brasil, que está construindo um time de agentes de IA para creators e empresas, com founders que já fundaram um unicórnio. Estamos escolhendo nosso co-founder técnico por meio de um concurso.\n\n### Site da empresa\n\nhttps://muse.ai/s/concurso-agentes"
+    },
+    {
+      "title": "[São Paulo - Híbrido] Forward Deployed Engineer · Python & AI Agents na hsnlabs",
+      "html_url": "https://github.com/backend-br/vagas/issues/12509",
+      "created_at": "2026-12-09T18:59:29Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Pleno"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Testes automatizados"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "SQL"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Híbrido"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "FastAPI"
+        },
+        {
+          "name": "LangChain"
+        }
+      ],
+      "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, colocando agentes em produção sobre ERPs e bancos corporativos desde 2023.\n\n### Site da empresa\n\nhttps://hsnlabs.ai\n\n### Descrição da vaga\n\nBuscamos **Forward Deployed Engineer** para atuar"
+    },
+    {
+      "title": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+      "html_url": "https://github.com/backend-br/vagas/issues/12508",
+      "created_at": "2026-12-09T18:59:28Z",
+      "labels": [
+        {
+          "name": "Estagiário"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "Testes automatizados"
+        },
+        {
+          "name": "SQL"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Contrato"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "FastAPI"
+        },
+        {
+          "name": "LangChain"
+        }
+      ],
+      "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, focada em colocar agentes autônomos em produção sobre ERPs legados, APIs internas e bancos corporativos.\n\n### Site da empresa\n\nhttps://hsnlabs.ai\n\n### Descrição da vaga\n\nBuscamos **Estagiár"
+    },
+    {
+      "title": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+      "html_url": "https://github.com/backend-br/vagas/issues/12507",
+      "created_at": "2026-12-09T18:59:26Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Júnior"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Testes automatizados"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "SQL"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Híbrido"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "FastAPI"
+        },
+        {
+          "name": "LangChain"
+        }
+      ],
+      "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, focada em colocar agentes autônomos em produção sobre ERPs legados, APIs internas e bancos corporativos. Nossa engenharia já impactou mais de 100 mil colaboradores corporativos e superou 1 "
+    },
+    {
+      "title": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+      "html_url": "https://github.com/backend-br/vagas/issues/12506",
+      "created_at": "2026-12-08T14:43:41Z",
+      "labels": [
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "MongoDB"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "Kotlin"
+        },
+        {
+          "name": "Contrato"
+        },
+        {
+          "name": "Event-Driven architecture"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "Spring"
+        },
+        {
+          "name": "Grafana"
+        },
+        {
+          "name": "Prometheus"
+        }
+      ],
+      "body": "### About the company\n\nScanz is a real-time stock scanner and trader analytics platform for active traders (day traders). Founded in 2004, it is used by 40,000+ traders to identify, plan and make their trades. We are a small, fully remote team across North America, South America, Europe and Australi"
+    },
+    {
+      "title": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
+      "html_url": "https://github.com/backend-br/vagas/issues/12504",
+      "created_at": "2026-12-01T14:44:53Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": ".NET"
+        },
+        {
+          "name": "Presencial"
+        },
+        {
+          "name": "Testes automatizados"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "ASP"
+        },
+        {
+          "name": "DDD"
+        },
+        {
+          "name": "C#"
+        },
+        {
+          "name": "Clean architecture"
+        },
+        {
+          "name": "verificada"
+        }
+      ],
+      "body": "### Sobre a empresa\n\n## Nossa empresa\n\nA **Hause Tech** desenvolve aplicações para grandes empresas: ERP, WMS, TMS, meios de pagamento e outros sistemas de gestão. Estamos buscando uma pessoa sênior para construir soluções completas com a gente.\n\n## Descrição da vaga\n\nBuscamos um(a) Desenvolvedor(a)"
+    },
+    {
+      "title": "[Híbrido] Sr Software Engineer - Stealth",
+      "html_url": "https://github.com/backend-br/vagas/issues/12484",
+      "created_at": "2026-10-26T14:47:20Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": "Go"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Híbrido"
+        },
+        {
+          "name": "verificada"
+        }
+      ],
+      "body": "### Sobre a empresa\n\nOportunidade em uma startup ainda em stealth, com foco em backend e construção de produtos com IA. A posição tem bastante autonomia, proximidade com os fundadores e impacto direto nas decisões técnicas e de produto.\n\n### Site da empresa\n\nhttps://forms.gle/45hRpfEdqzKRGYAY6\n\n### "
+    },
+    {
+      "title": "[Joinville/SC] Back-end ou Full Stack Developer (Node.js + React)",
+      "html_url": "https://github.com/backend-br/vagas/issues/12481",
+      "created_at": "2026-10-23T20:20:43Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "Híbrido"
+        },
+        {
+          "name": "DDD"
+        },
+        {
+          "name": "verificada"
+        }
+      ],
+      "body": "### Sobre a empresa\n\nJoin our team of talented software engineers and be at the forefront of building innovative, AI-driven solutions. At LRA Ventures and Shipix, you'll have the opportunity to create groundbreaking products from scratch, tackling diverse challenges and making a significant impact a"
+    },
+    {
+      "title": "[Híbrido / São Paulo, Brasil] Engenheiro de Software Backend Sênior (Híbrido, São Paulo) na Coodesh",
+      "html_url": "https://github.com/backend-br/vagas/issues/12475",
+      "created_at": "2026-10-20T16:31:08Z",
+      "labels": [
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Go"
+        },
+        {
+          "name": "Especialista"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Testes automatizados"
+        },
+        {
+          "name": "Kubernetes"
+        },
+        {
+          "name": "Híbrido"
+        },
+        {
+          "name": "CI/CD"
+        },
+        {
+          "name": "Azure"
+        },
+        {
+          "name": "GCP"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "formato-sugerido"
+        },
+        {
+          "name": "gRPC"
+        }
+      ],
+      "body": "## Descrição da vaga: \nEsta é uma vaga de um parceiro da plataforma Coodesh, ao candidatar-se você terá acesso as informações completas sobre a empresa e benefícios.\n\n\nFique atento ao redirecionamento que vai te levar para uma url [https://coodesh.com](https://coodesh.com/jobs/engenharia-de-software"
+    },
+    {
+      "title": "[Belo Horizonte ou São Paulo, Brasil] Early Career Software Engineer, People with Disabilities na Google",
+      "html_url": "https://github.com/backend-br/vagas/issues/12460",
+      "created_at": "2026-10-14T20:44:39Z",
+      "labels": [
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "C++"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "formato-sugerido"
+        }
+      ],
+      "body": "## Descrição da vaga: \nEsta é uma vaga de um parceiro da plataforma Coodesh, ao candidatar-se você terá acesso as informações completas sobre a empresa e benefícios.\n\n\nFique atento ao redirecionamento que vai te levar para uma url [https://coodesh.com](https://coodesh.com/jobs/early-career-software-"
+    },
+    {
+      "title": "[Remoto] Senior Full-stack Engineer - React.js, Nest.js, Kafka(Strider))",
+      "html_url": "https://github.com/backend-br/vagas/issues/12439",
+      "created_at": "2026-10-06T12:49:47Z",
+      "labels": [
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "Apache Kafka"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "formato-sugerido"
+        },
+        {
+          "name": "NestJS"
+        }
+      ],
+      "body": "🚀 VAGA INTERNACIONAL | REMOTA | USD| LATAM \n\n💻 SENIOR FULL-STACK ENGINEER\n\nSe você é um(a) desenvolvedor(a) Full-stack Sênior e domina React.js, Nest.js e Kafka, confira esta oportunidade internacional.\n\n🔹 React.js\n🔹 Nest.js\n🔹 Kafka\n\n💰 USD 5.5k – 8.5k/mês\n🗣️ Inglês C1+\n📌 6+ anos de experiência\n⏰ Lon"
+    },
+    {
+      "title": "[Remoto] Back-end developer Net- (Strider)",
+      "html_url": "https://github.com/backend-br/vagas/issues/12432",
+      "created_at": "2026-09-23T17:03:05Z",
+      "labels": [
+        {
+          "name": ".NET"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "SQL"
+        },
+        {
+          "name": "C#"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "formato-sugerido"
+        }
+      ],
+      "body": " VAGA INTERNACIONAL | REMOTA | USD\n\n💻 BACK-END ENGINEER\n\n.NET • C# • SQL\n\n💰 USD 4.000–6.000/mês\n🇺🇸 Inglês C1+\n💼 5+ anos de experiência\n🕐 Long-term · 40h/semana\n\nPrincipais tecnologias:\n• .NET\n• C# (C Sharp)\n• SQL\n• Desenvolvimento Back-end\n\n🌎 Oportunidade para profissionais da América Latina.\n\n📩 Apl"
+    },
+    {
+      "title": "[Home Office - Tempo Determinado/5 meses] Desenvolvedor Backend (Java) - BHS",
+      "html_url": "https://github.com/backend-br/vagas/issues/12416",
+      "created_at": "2026-09-08T11:29:19Z",
+      "labels": [
+        {
+          "name": "CLT"
+        },
+        {
+          "name": "Sênior"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "MySQL"
+        },
+        {
+          "name": "Testes automatizados"
+        },
+        {
+          "name": "MongoDB"
+        },
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "RabbitMQ"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "DDD"
+        },
+        {
+          "name": "Apache Kafka"
+        },
+        {
+          "name": "CI/CD"
+        },
+        {
+          "name": "Azure"
+        },
+        {
+          "name": "GCP"
+        },
+        {
+          "name": "Oracle"
+        },
+        {
+          "name": "SOLID"
+        },
+        {
+          "name": "Clean architecture"
+        },
+        {
+          "name": "Microservices"
+        },
+        {
+          "name": "verificada"
+        },
+        {
+          "name": "formato-sugerido"
+        },
+        {
+          "name": "Redis"
+        },
+        {
+          "name": "Spring"
+        }
+      ],
+      "body": "<!-- Por favor, poste apenas vagas para backend. -->\n\n## Nossa empresa\n\nCom 31 anos de experiência no mercado, proporcionamos soluções modernas de TI. 🚀\nSomos reconhecidos como a MELHOR empresa para se trabalhar em MG e TI do BRASIL pelo GPTW - Great Place to Work, e estamos classificados como a 4ª "
+    }
+  ],
+  "frontendbr/vagas": [
+    {
+      "title": "[Remoto] Desenvolvedor(a) Full Stack – IA (Python / LangGraph) na Coodesh",
+      "html_url": "https://github.com/frontendbr/vagas/issues/8581",
+      "created_at": "2026-12-14T13:49:16Z",
+      "labels": [
+        {
+          "name": "CLT"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "São Paulo"
+        },
+        {
+          "name": "Híbrido"
+        }
+      ],
+      "body": "## Descrição da vaga:\n\nEsta é uma vaga de um parceiro da plataforma Coodesh, ao candidatar-se você terá acesso as informações completas sobre a empresa e benefícios.\n\nFique atento ao redirecionamento que vai te levar para uma url [https://coodesh.com](https://coodesh.com/jobs/desenvolvedora-full-sta"
+    },
+    {
+      "title": "[Nova Lima, Brasil] Full Cycle Developer (Júnior) na Coodesh",
+      "html_url": "https://github.com/frontendbr/vagas/issues/8580",
+      "created_at": "2026-12-04T13:33:46Z",
+      "labels": [
+        {
+          "name": "Júnior"
+        },
+        {
+          "name": "CLT"
+        },
+        {
+          "name": "Alocado"
+        }
+      ],
+      "body": "## Descrição da vaga: \nEsta é uma vaga de um parceiro da plataforma Coodesh, ao candidatar-se você terá acesso as informações completas sobre a empresa e benefícios.\n\n\nFique atento ao redirecionamento que vai te levar para uma url [https://coodesh.com](https://coodesh.com/jobs/full-cycle-developer-j"
+    },
+    {
+      "title": "CTO / Head de Tecnologia (Equity) na Belluarah",
+      "html_url": "https://github.com/frontendbr/vagas/issues/8579",
+      "created_at": "2026-12-04T02:57:02Z",
+      "labels": [
+        {
+          "name": "PJ"
+        },
+        {
+          "name": "Remoto"
+        },
+        {
+          "name": "Especialista"
+        }
+      ],
+      "body": "## Nossa empresa\n\nA Belluarah Tecnologia e Serviços é uma fintech brasileira especializada em Pix parcelado sem cartão de crédito, desenvolvendo soluções financeiras digitais para consumidores e estabelecimentos comerciais.\n\nSite: https://belluarah.com\n\n## Descrição da vaga\n\nBuscamos uma liderança t"
+    },
+    {
+      "title": "[Remoto] It Jobs (Strider/ Micro 1)",
+      "html_url": "https://github.com/frontendbr/vagas/issues/8571",
+      "created_at": "2026-10-19T16:48:53Z",
+      "labels": [
+        {
+          "name": "Remoto"
+        }
+      ],
+      "body": "🌎 13 VAGAS INTERNACIONAIS | 100% REMOTAS | PAGAMENTO EM DÓLAR 🇺🇸\n🚀 Oportunidades para profissionais do Brasil, México, Argentina, Uruguai, Paraguai, Peru, Chile, Colômbia e Costa Rica!\n💰 Salários de US$ 2.000 a US$ 10.500 por mês\n🌍 Trabalho remoto\n🇺🇸 Inglês avançado (C1+)\n💼 Vagas de tecnologia, dado"
+    },
+    {
+      "title": "[Remoto] Back-end Engineer. Net (USD)",
+      "html_url": "https://github.com/frontendbr/vagas/issues/8563",
+      "created_at": "2026-09-17T18:59:30Z",
+      "labels": [],
+      "body": "\n\n🚨🌎 VAGA INTERNACIONAL | REMOTA | PAGAMENTO EM USD\n💻 BACK-END ENGINEER | C# .NET\nSe você é desenvolvedor Back-end e tem experiência com C#, .NET e SQL, esta pode ser uma excelente oportunidade para atuar no mercado internacional. 🚀\n🔹 5+ anos de experiência\n\n🔹 Inglês C1+\n\n🔹 Long-term | 40h/semana\n\n💰"
+    },
+    {
+      "title": "ATENÇÃO: Leia nossas regras",
+      "html_url": "https://github.com/frontendbr/vagas/issues/7263",
+      "created_at": "2022-08-05T19:33:32Z",
+      "labels": [
+        {
+          "name": "⚠️ Avisos"
+        }
+      ],
+      "body": "Com o objetivo de manter a qualidade das vagas postadas e respeitar todas as pessoas e empresas, **NÃO ACEITAMOS**:\r\n\r\n1. Vagas sem o nome da empresa.\r\n2. Vagas de terceiros que não informem o nome da empresa na qual o(a) candidato(a) irá trabalhar.\r\n3. Vagas com informações faltantes e/ou fora do ["
+    }
+  ]
+}

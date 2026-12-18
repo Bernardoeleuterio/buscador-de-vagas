@@ -32,6 +32,11 @@ _CIDADE_IGUAL_ESTADO = {"sao paulo", "rio de janeiro"}
 
 # Pedaços do campo "local" que não são cidade.
 _NAO_E_CIDADE = {"brasil", "brazil", "br", "qualquer lugar", "nao informado", "a combinar"}
+# Palavras que denunciam que o pedaço fala do contrato, não do lugar.
+_PALAVRAS_DE_CONTRATO = {
+    "tempo", "determinado", "indeterminado", "temporario", "temporaria", "contrato",
+    "meses", "mes", "semana", "dias", "vaga", "vagas", "periodo", "integral",
+}
 
 # Padrões de modalidade, aplicados sobre texto já normalizado (sem acento, minúsculo).
 _HIBRIDO = re.compile(r"\b(hibrid[oa]|hybrid)\b")
@@ -106,9 +111,11 @@ def extrair_cidade(local: str | None) -> tuple[str | None, str | None]:
         return None, None
 
     pedacos = []
-    for pedaco in re.split(r"\s*[-–/,|()]\s*|(?:^|\s+)em\s+", texto):
+    # "Belo Horizonte ou São Paulo" -> fica a primeira cidade.
+    for pedaco in re.split(r"\s*[-–/,|()]\s*|(?:^|\s+)(?:em|ou)\s+", texto):
         pedaco = pedaco.strip(" .:")
-        if pedaco:
+        # Pedaço com número não é cidade: "5 meses", "2x na semana".
+        if pedaco and not any(c.isdigit() for c in pedaco):
             pedacos.extend(_separar_uf_no_fim(pedaco))
 
     uf = None
@@ -116,16 +123,21 @@ def extrair_cidade(local: str | None) -> tuple[str | None, str | None]:
     for pedaco in pedacos:
         if len(pedaco) == 2 and pedaco.upper() in UFS:
             uf = uf or pedaco.upper()
-        elif pedaco not in _NAO_E_CIDADE:
+        elif pedaco not in _NAO_E_CIDADE and not _PALAVRAS_DE_CONTRATO & set(pedaco.split()):
             candidatos.append(pedaco)
 
     if uf is None:
-        nomes_de_estado = [c for c in candidatos if c in ESTADOS]
+        # "Belo Horizonte ou São Paulo": aqui São Paulo é outra cidade, não o estado.
+        # Por isso nome que também é cidade só vira UF quando está sozinho.
+        nomes_de_estado = [
+            c for c in candidatos
+            if c in ESTADOS and (c not in _CIDADE_IGUAL_ESTADO or len(candidatos) == 1)
+        ]
         if nomes_de_estado:
             estado = nomes_de_estado[-1]
             uf = ESTADOS[estado]
             # "São Paulo" sozinho é a cidade; "Itajaí, Santa Catarina" -> estado sai da lista.
-            if len(candidatos) > 1 or estado not in _CIDADE_IGUAL_ESTADO:
+            if estado not in _CIDADE_IGUAL_ESTADO:
                 candidatos.remove(estado)
     else:
         # Com a sigla presente, o nome do estado por extenso é redundante.
