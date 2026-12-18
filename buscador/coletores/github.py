@@ -12,7 +12,7 @@ from datetime import UTC, datetime, timedelta
 import httpx
 from pydantic import ValidationError
 
-from buscador.coletores.base import USER_AGENT, ColetaFalhou, Coletor
+from buscador.coletores.base import HORAS_PADRAO, USER_AGENT, ColetaFalhou, Coletor
 from buscador.modelos import Vaga
 from buscador.normalizar import detectar_modalidade, normalizar_texto
 
@@ -21,9 +21,6 @@ log = logging.getLogger(__name__)
 API = "https://api.github.com"
 REPOSITORIOS_PADRAO = ("backend-br/vagas", "frontendbr/vagas", "react-brasil/vagas")
 MAX_PAGINAS = 5  # 5 x 100 issues por repositório: muito mais que uma semana de vagas
-# Janela de 7 dias, não 48h: esses repositórios têm poucas vagas por semana e,
-# se o app falhar um dia, a vaga não se perde. A repetição é barrada na Etapa 8.
-HORAS_PADRAO = 24 * 7
 EMPRESA_NAO_INFORMADA = "Não informada"
 
 # Etiquetas que só organizam o repositório, sem dizer nada da vaga.
