@@ -3,6 +3,7 @@ import logging
 import pytest
 
 from buscador import main as modulo_main
+from buscador.banco import Base, criar_engine
 from buscador.coletores.base import ColetaFalhou, Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
@@ -131,7 +132,18 @@ def test_resumo_mostra_cada_fonte_e_o_total():
 
 
 @pytest.fixture
-def fontes_falsas(monkeypatch):
+def banco(tmp_path, monkeypatch):
+    """Banco SQLite temporário com as tabelas criadas, apontado pelo DATABASE_URL."""
+    url = f"sqlite:///{(tmp_path / 'vagas.db').as_posix()}"
+    engine = criar_engine(url)
+    Base.metadata.create_all(engine)
+    engine.dispose()
+    monkeypatch.setenv("DATABASE_URL", url)
+    return url
+
+
+@pytest.fixture
+def fontes_falsas(monkeypatch, banco):
     def usar(*coletores):
         monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil: list(coletores))
 
@@ -143,15 +155,38 @@ def test_main_mostra_o_resumo_e_sai_com_zero(fontes_falsas, capsys):
     assert main([]) == 0  # uma fonte fora do ar sozinha não é falha da execução
     saida = capsys.readouterr().out
     assert "Total: 2 vaga(s)" in saida
+    assert "Novas: 2 · já vistas antes: 0" in saida
+    assert "Aguardando envio: 2" in saida
     assert "Vaga 0" not in saida  # sem --listar, só o resumo
 
 
-def test_main_com_listar_mostra_cada_vaga(fontes_falsas, capsys):
+def test_main_rodando_duas_vezes_nao_traz_nada_novo(fontes_falsas, capsys):
+    fontes_falsas(ColetorFalso("gupy", 3))
+    main([])
+    capsys.readouterr()
+    main([])
+    saida = capsys.readouterr().out
+    assert "Novas: 0 · já vistas antes: 3" in saida
+    assert "Aguardando envio: 3" in saida  # nada foi enviado ainda: continuam na fila
+
+
+def test_main_sem_tabelas_avisa_para_rodar_o_alembic(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{(tmp_path / 'vazio.db').as_posix()}")
+    coletor = ColetorFalso("gupy", 1)
+    monkeypatch.setattr(modulo_main, "montar_coletores", lambda perfil: [coletor])
+    assert main([]) == 2
+    assert "alembic upgrade head" in capsys.readouterr().err
+    assert not coletor.chamado  # o banco é conferido antes de gastar tempo coletando
+
+
+def test_main_com_listar_mostra_so_as_vagas_novas(fontes_falsas, capsys):
     fontes_falsas(ColetorFalso("gupy", 2))
     main(["--listar"])
     saida = capsys.readouterr().out
     assert "- Vaga 0 — X [nao_informado] (gupy)" in saida
     assert "https://x.com/gupy/1" in saida
+    main(["--listar"])
+    assert "- Vaga 0" not in capsys.readouterr().out
 
 
 def test_main_sai_com_um_quando_todas_as_fontes_falham(fontes_falsas, capsys):

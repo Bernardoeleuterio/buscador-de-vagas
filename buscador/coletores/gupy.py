@@ -22,7 +22,7 @@ import httpx
 from pydantic import ValidationError
 
 from buscador.coletores.base import HORAS_PADRAO, USER_AGENT, ColetaFalhou, Coletor
-from buscador.modelos import Vaga
+from buscador.modelos import EMPRESA_NAO_INFORMADA, Vaga
 from buscador.normalizar import ESTADOS, normalizar_texto
 
 log = logging.getLogger(__name__)
@@ -88,7 +88,7 @@ def vaga_da_gupy(dados: dict) -> Vaga | None:
     try:
         return Vaga.de_anuncio(
             titulo=dados["name"],
-            empresa=dados.get("careerPageName") or "Não informada",
+            empresa=dados.get("careerPageName") or EMPRESA_NAO_INFORMADA,
             link=dados["jobUrl"],
             fonte="gupy",
             local=", ".join(p for p in (cidade, estado) if p),

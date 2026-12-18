@@ -15,6 +15,9 @@ from buscador.normalizar import UFS, Modalidade, detectar_modalidade, extrair_ci
 
 Texto = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
+# Quando a fonte não diz a empresa (título sem "na Empresa", campo vazio).
+EMPRESA_NAO_INFORMADA = "Não informada"
+
 
 class Vaga(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)

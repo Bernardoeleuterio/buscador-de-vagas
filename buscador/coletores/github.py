@@ -13,7 +13,7 @@ import httpx
 from pydantic import ValidationError
 
 from buscador.coletores.base import HORAS_PADRAO, USER_AGENT, ColetaFalhou, Coletor
-from buscador.modelos import Vaga
+from buscador.modelos import EMPRESA_NAO_INFORMADA, Vaga
 from buscador.normalizar import detectar_modalidade, normalizar_texto
 
 log = logging.getLogger(__name__)
@@ -21,7 +21,6 @@ log = logging.getLogger(__name__)
 API = "https://api.github.com"
 REPOSITORIOS_PADRAO = ("backend-br/vagas", "frontendbr/vagas", "react-brasil/vagas")
 MAX_PAGINAS = 5  # 5 x 100 issues por repositório: muito mais que uma semana de vagas
-EMPRESA_NAO_INFORMADA = "Não informada"
 
 # Etiquetas que só organizam o repositório, sem dizer nada da vaga.
 _ETIQUETAS_INTERNAS = {"verificada", "formato-sugerido"}

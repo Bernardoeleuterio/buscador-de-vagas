@@ -7,11 +7,18 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
+from sqlalchemy import inspect
+from sqlalchemy.orm import Session
+
+from buscador.banco import criar_engine, fabrica_de_sessoes
 from buscador.coletores.base import Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
+from buscador.config import carregar_config
+from buscador.historico import ResultadoGravacao, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
+from buscador.tabelas import VagaDB
 
 log = logging.getLogger("buscador")
 
@@ -90,7 +97,25 @@ def coletar(
     return ResultadoColeta(fontes)
 
 
-def resumo(resultado: ResultadoColeta) -> str:
+class BancoNaoPreparado(Exception):
+    """O banco existe mas as tabelas ainda não foram criadas pelo Alembic."""
+
+
+def abrir_sessao(url: str) -> Session:
+    engine = criar_engine(url)
+    if not inspect(engine).has_table(VagaDB.__tablename__):
+        engine.dispose()
+        raise BancoNaoPreparado(
+            "as tabelas do banco não existem; rode `alembic upgrade head` antes"
+        )
+    return fabrica_de_sessoes(engine)()
+
+
+def resumo(
+    resultado: ResultadoColeta,
+    gravacao: ResultadoGravacao | None = None,
+    aguardando_envio: int | None = None,
+) -> str:
     linhas = ["Resumo da coleta:"]
     for f in resultado.fontes:
         if f.ok:
@@ -99,13 +124,20 @@ def resumo(resultado: ResultadoColeta) -> str:
             linhas.append(f"  ❌ {f.nome:<8}  falhou    {f.segundos:5.1f} s — {f.erro}")
     total = len(resultado.vagas)
     linhas.append(f"  Total: {total} vaga(s) de {len(resultado.fontes)} fonte(s)")
+    if gravacao is not None:
+        partes = [f"Novas: {len(gravacao.novas)}", f"já vistas antes: {gravacao.ja_vistas}"]
+        if gravacao.repetidas:
+            partes.append(f"repetidas entre fontes: {gravacao.repetidas}")
+        linhas.append("  " + " · ".join(partes))
+    if aguardando_envio is not None:
+        linhas.append(f"  Aguardando envio: {aguardando_envio}")
     if resultado.falhas:
         nomes = ", ".join(f.nome for f in resultado.falhas)
         linhas.append(f"  ⚠️  Fonte(s) com falha: {nomes}")
     return "\n".join(linhas)
 
 
-def _listar(vagas: list[Vaga]) -> str:
+def _listar(vagas: list[Vaga] | list[VagaDB]) -> str:
     linhas = []
     for v in vagas:
         onde = v.modalidade if not v.cidade else f"{v.modalidade} · {v.cidade}/{v.uf or '?'}"
@@ -115,7 +147,7 @@ def _listar(vagas: list[Vaga]) -> str:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m buscador", description=__doc__)
-    parser.add_argument("--listar", action="store_true", help="mostra cada vaga, não só o resumo")
+    parser.add_argument("--listar", action="store_true", help="mostra cada vaga nova, não só o resumo")
     parser.add_argument("--perfil", default=CAMINHO_PADRAO, help="caminho do perfil.yaml")
     parser.add_argument("-v", "--verboso", action="store_true", help="mostra o log de cada fonte")
     args = parser.parse_args(argv)
@@ -132,10 +164,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Erro no perfil: {erro}", file=sys.stderr)
         return 2
 
-    resultado = coletar(montar_coletores(perfil))
-    if args.listar and resultado.vagas:
-        print(_listar(resultado.vagas) + "\n")
-    print(resumo(resultado))
+    # O banco é conferido antes da coleta: não adianta ler 12 páginas da Gupy
+    # para descobrir no fim que não há onde guardar.
+    try:
+        sessao = abrir_sessao(carregar_config().database_url)
+    except BancoNaoPreparado as erro:
+        print(f"Erro no banco: {erro}", file=sys.stderr)
+        return 2
+
+    with sessao:
+        resultado = coletar(montar_coletores(perfil))
+        gravacao = salvar_novas(sessao, resultado.vagas)
+        aguardando = len(vagas_nao_enviadas(sessao))
+        if args.listar and gravacao.novas:
+            print(_listar(gravacao.novas) + "\n")
+        print(resumo(resultado, gravacao, aguardando))
+    sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco
     # Código de saída 1 só se nenhuma fonte funcionou: o GitHub Actions marca a execução
     # como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.
     return 1 if resultado.tudo_falhou else 0

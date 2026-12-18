@@ -12,12 +12,8 @@ import httpx
 import pytest
 
 from buscador.coletores.base import ColetaFalhou, Coletor
-from buscador.coletores.github import (
-    EMPRESA_NAO_INFORMADA,
-    ColetorGitHub,
-    issue_para_vaga,
-    separar_titulo,
-)
+from buscador.coletores.github import ColetorGitHub, issue_para_vaga, separar_titulo
+from buscador.modelos import EMPRESA_NAO_INFORMADA
 
 FIXTURE = json.loads(
     (Path(__file__).parent / "fixtures" / "github_issues.json").read_text(encoding="utf-8")

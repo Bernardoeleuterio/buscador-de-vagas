@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 7 (banco de dados).
+> 🚧 Em desenvolvimento — Etapa 8 (histórico e deduplicação).
 
 ## Como rodar localmente
 
@@ -17,24 +17,37 @@ pytest
 ## Rodar a busca
 
 ```powershell
-python -m buscador            # roda todas as fontes e mostra o resumo
-python -m buscador --listar   # mostra também cada vaga
+alembic upgrade head          # uma vez: cria as tabelas do banco
+python -m buscador            # roda todas as fontes, guarda as vagas novas e mostra o resumo
+python -m buscador --listar   # mostra também cada vaga nova
 python -m buscador -v         # mostra o log de cada requisição
 ```
 
+Primeira execução e, logo depois, a segunda:
+
 ```
 Resumo da coleta:
-  ✅ gupy       41 vaga(s)    22.6 s
-  ✅ github      2 vaga(s)     1.5 s
+  ✅ gupy       41 vaga(s)    22.4 s
+  ✅ github      2 vaga(s)     1.7 s
   Total: 43 vaga(s) de 2 fonte(s)
+  Novas: 40 · já vistas antes: 0 · repetidas entre fontes: 3
+  Aguardando envio: 40
+
+  ...
+  Novas: 0 · já vistas antes: 40 · repetidas entre fontes: 3
 ```
+
+Cada vaga ganha uma impressão digital (`id_hash`) de empresa + título + cidade, sem acento,
+pontuação ou maiúsculas. A mesma vaga em duas fontes (ou publicada duas vezes pela empresa)
+vira um registro só, e uma vaga já vista nunca volta como novidade. Quem ainda não foi
+enviada continua na fila: se o envio falhar num dia, ela vai no dia seguinte.
 
 Os termos de busca saem do perfil (cargos + `desenvolvedor` + um termo por nível: `estágio`, `júnior`,
 `trainee`) e as vagas híbridas/presenciais são buscadas no `estado` do perfil.
 
 Cada fonte roda isolada: se uma cair (rede, site mudou, erro no código), as outras continuam e o
 resumo mostra qual falhou. O programa só sai com código 1 se **nenhuma** fonte funcionar, e com 2 se o
-perfil estiver inválido.
+perfil estiver inválido ou o banco não tiver as tabelas.
 
 ## Banco de dados
 
