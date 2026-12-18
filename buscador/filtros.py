@@ -178,3 +178,110 @@ class FiltroDeRegras:
             else:
                 resultado.aprovadas.append(vaga)
         return resultado
+
+
+# --- filtro de local (modalidade e cidade) -----------------------------------------
+
+
+class VagaComLocal(VagaFiltravel, Protocol):
+    modalidade: str
+    cidade: str | None
+    local: str  # texto original do anúncio, para mostrar no motivo
+
+
+_LOCAIS = frozenset({"hibrido", "presencial"})
+
+
+def _slug(texto: str) -> str:
+    return "-".join(limpar(texto).split())
+
+
+@dataclass(frozen=True)
+class FiltroDeLocal:
+    """Quais modalidades e cidades passam.
+
+    - `remoto`: vagas remotas de qualquer lugar.
+    - `locais` + `cidades`: vagas híbridas/presenciais, só nessas cidades.
+    - Vaga sem modalidade informada não some: passa com aviso se estiver numa das
+      cidades, ou se não disser a cidade e o filtro aceitar remoto (pode ser remota).
+    """
+
+    nome: str
+    remoto: bool = False
+    locais: frozenset[str] = frozenset()
+    cidades: frozenset[str] = frozenset()  # normalizadas: "balneario camboriu"
+    todas: bool = False
+
+    def motivo(self, vaga: VagaComLocal) -> Eliminada | None:
+        if self.todas:
+            return None
+        cidade = limpar(vaga.cidade) or None
+        onde = vaga.local or vaga.cidade or "cidade não informada"
+
+        if vaga.modalidade == "remoto":
+            if self.remoto:
+                return None
+            return Eliminada(vaga, "local", f"remota, e o filtro '{self.nome}' não aceita remoto")
+
+        if vaga.modalidade in _LOCAIS:
+            if vaga.modalidade in self.locais and cidade in self.cidades:
+                return None
+            return Eliminada(vaga, "local", f"{vaga.modalidade} em {onde}, fora do filtro '{self.nome}'")
+
+        # nao_informado
+        if cidade is not None and cidade in self.cidades:
+            return None
+        if cidade is None and self.remoto:
+            return None
+        return Eliminada(vaga, "local", f"modalidade não informada em {onde}, fora do filtro '{self.nome}'")
+
+    def aplicar(self, vagas: Sequence[VagaComLocal]) -> ResultadoFiltro:
+        resultado = ResultadoFiltro()
+        for vaga in vagas:
+            eliminada = self.motivo(vaga)
+            if eliminada:
+                resultado.eliminadas.append(eliminada)
+            else:
+                resultado.aprovadas.append(vaga)
+        return resultado
+
+
+def filtros_de_local(perfil: Perfil) -> dict[str, FiltroDeLocal]:
+    """Os filtros com nome, montados a partir das cidades do perfil.
+
+    Com "Itajaí" como primeira cidade: perfil, remoto, itajai, itajai-regiao,
+    remoto+itajai, remoto+itajai-regiao e todas.
+    """
+    f = perfil.filtros
+    cidades = frozenset(limpar(c) for c in f.cidades)
+    com_regiao = cidades | frozenset(limpar(c) for c in f.regiao)
+    filtros = {
+        # O padrão da mensagem diária: exatamente o que está no perfil.yaml.
+        "perfil": FiltroDeLocal(
+            "perfil",
+            remoto="remoto" in f.modalidade,
+            locais=frozenset(f.modalidade) & _LOCAIS,
+            cidades=frozenset(limpar(c) for c in f.todas_cidades),
+        ),
+        "remoto": FiltroDeLocal("remoto", remoto=True),
+        "todas": FiltroDeLocal("todas", todas=True),
+    }
+    if f.cidades:
+        cidade = _slug(f.cidades[0])
+        variantes = {cidade: cidades}
+        if f.regiao:
+            variantes[f"{cidade}-regiao"] = com_regiao
+        for nome, conjunto in variantes.items():
+            filtros[nome] = FiltroDeLocal(nome, locais=_LOCAIS, cidades=conjunto)
+            filtros[f"remoto+{nome}"] = FiltroDeLocal(
+                f"remoto+{nome}", remoto=True, locais=_LOCAIS, cidades=conjunto
+            )
+    return filtros
+
+
+def juntar(*resultados: ResultadoFiltro) -> ResultadoFiltro:
+    """Filtros em sequência: as aprovadas são as do último; as eliminadas, de todos."""
+    return ResultadoFiltro(
+        aprovadas=resultados[-1].aprovadas,
+        eliminadas=[e for r in resultados for e in r.eliminadas],
+    )

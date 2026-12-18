@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 9 (filtro por regras).
+> 🚧 Em desenvolvimento — Etapa 10 (filtros de modalidade e cidade).
 
 ## Como rodar localmente
 
@@ -21,6 +21,8 @@ alembic upgrade head          # uma vez: cria as tabelas do banco
 python -m buscador            # roda todas as fontes, guarda as vagas novas e mostra o resumo
 python -m buscador --listar   # mostra as vagas que passaram no filtro
 python -m buscador --eliminadas  # mostra as eliminadas e o motivo de cada uma
+python -m buscador --filtro remoto        # só home office
+python -m buscador --filtro itajai        # só vagas presenciais/híbridas em Itajaí
 python -m buscador -v         # mostra o log de cada requisição
 ```
 
@@ -32,8 +34,8 @@ Resumo da coleta:
   ✅ github      2 vaga(s)     1.7 s
   Total: 43 vaga(s) de 2 fonte(s)
   Novas: 40 · já vistas antes: 0 · repetidas entre fontes: 3
-  Fila de envio: 40 vaga(s) → 8 passam no filtro
-  Eliminadas: palavra proibida: 18 · cargo fora do perfil: 13 · nível: 1
+  Fila de envio: 40 vaga(s) → 7 passam no filtro (local: perfil)
+  Eliminadas: palavra proibida: 18 · cargo fora do perfil: 13 · nível: 1 · modalidade/cidade: 1
 
   ...
   Novas: 0 · já vistas antes: 40 · repetidas entre fontes: 3
@@ -65,7 +67,22 @@ sem LLM. As regras, na ordem:
    `developer`, `programador`, `software engineer`, `full stack`, `estágio em TI`...). Títulos de outra
    área que parecem do cargo ("Programador de Produção", "Desenvolvedor de Negócios") são barrados.
 
-O filtro roda sobre a fila de envio, não na hora de guardar: mudar o perfil vale também para as
+Depois das regras vem o **filtro de modalidade e cidade** (`--filtro`):
+
+| Filtro | O que passa |
+| :--- | :--- |
+| `perfil` (padrão) | O que está no `perfil.yaml`: hoje, remoto + Itajaí e região |
+| `remoto` | Só home office, de qualquer lugar |
+| `itajai` | Só presencial/híbrido em Itajaí |
+| `itajai-regiao` | Presencial/híbrido em Itajaí, Balneário Camboriú, Navegantes, Camboriú e Brusque |
+| `remoto+itajai` / `remoto+itajai-regiao` | As duas coisas juntas |
+| `todas` | Sem filtro de local |
+
+Os nomes seguem a primeira cidade do perfil. Híbrida em outra cidade **não** conta como remota.
+Vaga sem modalidade informada não some: passa com aviso ⚠️ se estiver numa das cidades, ou se não
+disser a cidade e o filtro aceitar remoto (pode ser remota).
+
+Os filtros rodam sobre a fila de envio, não na hora de guardar: mudar o perfil vale também para as
 vagas já guardadas.
 
 ## Banco de dados

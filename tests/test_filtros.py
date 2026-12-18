@@ -217,3 +217,152 @@ def test_funciona_com_vaga_do_banco(sessao):
 
     salvas = salvar_novas(sessao, [_vaga("Desenvolvedor Python", tags=("Pleno",))]).novas
     assert FILTRO.motivo(salvas[0]).regra == "nivel"
+
+
+# --- filtro de local ---------------------------------------------------------------
+
+from buscador.filtros import FiltroDeLocal, filtros_de_local, juntar  # noqa: E402
+
+PERFIL_LOCAL = PERFIL.model_copy(
+    update={
+        "filtros": PERFIL.filtros.model_validate(
+            {
+                "modalidade": ["remoto", "hibrido", "presencial"],
+                "cidades": ["Itajaí"],
+                "incluir_regiao": True,
+                "regiao": ["Balneário Camboriú", "Navegantes", "Camboriú", "Brusque"],
+                "estado": "Santa Catarina",
+            }
+        )
+    }
+)
+FILTROS = filtros_de_local(PERFIL_LOCAL)
+
+
+def _vaga_local(modalidade: str, cidade: str | None = None) -> Vaga:
+    return Vaga(
+        titulo="Desenvolvedor Python", empresa="X", link="https://x.com/1", fonte="teste",
+        modalidade=modalidade, cidade=cidade,
+    )
+
+
+# Uma vaga de cada combinação, como na nota do projeto.
+CASOS = {
+    "remota": _vaga_local("remoto"),
+    "remota com cidade": _vaga_local("remoto", "Florianópolis"),
+    "híbrida em Itajaí": _vaga_local("hibrido", "Itajaí"),
+    "presencial em Itajaí": _vaga_local("presencial", "ITAJAÍ"),
+    "presencial em Balneário": _vaga_local("presencial", "Balneário Camboriú"),
+    "presencial em Blumenau": _vaga_local("presencial", "Blumenau"),
+    "híbrida em São Paulo": _vaga_local("hibrido", "São Paulo"),
+    "sem modalidade e sem cidade": _vaga_local("nao_informado"),
+    "sem modalidade em Navegantes": _vaga_local("nao_informado", "Navegantes"),
+    "sem modalidade em Belo Horizonte": _vaga_local("nao_informado", "Belo Horizonte"),
+}
+
+
+@pytest.mark.parametrize(
+    "nome, passam",
+    [
+        ("remoto", {"remota", "remota com cidade", "sem modalidade e sem cidade"}),
+        ("itajai", {"híbrida em Itajaí", "presencial em Itajaí"}),
+        ("itajai-regiao", {
+            "híbrida em Itajaí", "presencial em Itajaí", "presencial em Balneário",
+            "sem modalidade em Navegantes",
+        }),
+        ("remoto+itajai", {
+            "remota", "remota com cidade", "híbrida em Itajaí", "presencial em Itajaí",
+            "sem modalidade e sem cidade",
+        }),
+        ("remoto+itajai-regiao", {
+            "remota", "remota com cidade", "híbrida em Itajaí", "presencial em Itajaí",
+            "presencial em Balneário", "sem modalidade e sem cidade", "sem modalidade em Navegantes",
+        }),
+        ("todas", set(CASOS)),
+    ],
+)
+def test_cada_filtro_deixa_passar_as_vagas_certas(nome, passam):
+    resultado = FILTROS[nome].aplicar(list(CASOS.values()))
+    aprovadas = {k for k, v in CASOS.items() if v in resultado.aprovadas}
+    assert aprovadas == passam
+
+
+def test_nomes_dos_filtros_seguem_a_primeira_cidade_do_perfil():
+    assert set(FILTROS) == {
+        "perfil", "remoto", "todas", "itajai", "itajai-regiao", "remoto+itajai", "remoto+itajai-regiao",
+    }
+
+
+def test_filtro_perfil_e_o_do_yaml():
+    """Perfil com região ligada = remoto + Itajaí e região."""
+    assert FILTROS["perfil"].aplicar(list(CASOS.values())).aprovadas == (
+        FILTROS["remoto+itajai-regiao"].aplicar(list(CASOS.values())).aprovadas
+    )
+
+
+def test_filtro_perfil_respeita_modalidades_escolhidas():
+    so_presencial = PERFIL_LOCAL.model_copy(
+        update={"filtros": PERFIL_LOCAL.filtros.model_copy(update={"modalidade": ["presencial"], "incluir_regiao": False})}
+    )
+    filtro = filtros_de_local(so_presencial)["perfil"]
+    assert filtro.motivo(_vaga_local("presencial", "Itajaí")) is None
+    assert filtro.motivo(_vaga_local("hibrido", "Itajaí")) is not None
+    assert filtro.motivo(_vaga_local("remoto")) is not None
+
+
+def test_perfil_so_remoto_nao_tem_filtros_de_cidade():
+    so_remoto = PERFIL_LOCAL.model_copy(
+        update={"filtros": PERFIL_LOCAL.filtros.model_validate({"modalidade": ["remoto"]})}
+    )
+    assert set(filtros_de_local(so_remoto)) == {"perfil", "remoto", "todas"}
+
+
+def test_cidade_com_espaco_vira_nome_com_hifen():
+    perfil = PERFIL_LOCAL.model_copy(
+        update={"filtros": PERFIL_LOCAL.filtros.model_copy(update={"cidades": ["Balneário Camboriú"], "regiao": []})}
+    )
+    assert "remoto+balneario-camboriu" in filtros_de_local(perfil)
+
+
+@pytest.mark.parametrize(
+    "caso, trecho",
+    [
+        # Sem o texto original do anúncio, o motivo mostra a cidade padronizada
+        ("presencial em Blumenau", "presencial em blumenau, fora do filtro 'remoto+itajai'"),
+        ("sem modalidade em Belo Horizonte", "modalidade não informada em belo horizonte"),
+    ],
+)
+def test_motivo_de_local_diz_onde_e_qual_filtro(caso, trecho):
+    eliminada = FILTROS["remoto+itajai"].motivo(CASOS[caso])
+    assert eliminada.regra == "local"
+    assert trecho in eliminada.motivo
+
+
+def test_motivo_usa_o_texto_original_do_anuncio():
+    vaga = _vaga_local("presencial", "Criciúma").model_copy(update={"local": "Criciúma, Santa Catarina"})
+    assert "presencial em Criciúma, Santa Catarina" in FILTROS["perfil"].motivo(vaga).motivo
+
+
+def test_filtro_itajai_diz_que_nao_aceita_remoto():
+    assert "não aceita remoto" in FILTROS["itajai"].motivo(CASOS["remota"]).motivo
+
+
+def test_funciona_com_vaga_do_banco_que_guarda_cidade_normalizada(sessao):
+    from buscador.historico import salvar_novas
+
+    salva = salvar_novas(sessao, [_vaga_local("presencial", "Balneário Camboriú")]).novas[0]
+    assert salva.cidade == "balneario camboriu"
+    assert FILTROS["itajai-regiao"].motivo(salva) is None
+
+
+def test_juntar_soma_as_eliminadas_e_fica_com_as_aprovadas_do_ultimo():
+    regras = FILTRO.aplicar([_vaga("Desenvolvedor Sênior"), _vaga_local("presencial", "Blumenau"), _vaga_local("remoto")])
+    local = FILTROS["remoto"].aplicar(regras.aprovadas)
+    total = juntar(regras, local)
+    assert len(total.aprovadas) == 1
+    assert total.por_regra() == {"palavra": 1, "local": 1}
+
+
+def test_filtro_de_local_e_imutavel():
+    with pytest.raises(AttributeError):
+        FiltroDeLocal("x").remoto = True

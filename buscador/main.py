@@ -15,7 +15,7 @@ from buscador.coletores.base import Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
 from buscador.config import carregar_config
-from buscador.filtros import FiltroDeRegras, ResultadoFiltro
+from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, juntar
 from buscador.historico import ResultadoGravacao, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
@@ -118,6 +118,7 @@ _NOMES_DAS_REGRAS = {
     "nivel": "nível",
     "contrato": "contrato",
     "empresa": "empresa ignorada",
+    "local": "modalidade/cidade",
 }
 
 
@@ -125,6 +126,7 @@ def resumo(
     resultado: ResultadoColeta,
     gravacao: ResultadoGravacao | None = None,
     filtro: ResultadoFiltro | None = None,
+    nome_do_filtro: str = "perfil",
 ) -> str:
     linhas = ["Resumo da coleta:"]
     for f in resultado.fontes:
@@ -141,7 +143,10 @@ def resumo(
         linhas.append("  " + " · ".join(partes))
     if filtro is not None:
         na_fila = len(filtro.aprovadas) + len(filtro.eliminadas)
-        linhas.append(f"  Fila de envio: {na_fila} vaga(s) → {len(filtro.aprovadas)} passam no filtro")
+        linhas.append(
+            f"  Fila de envio: {na_fila} vaga(s) → {len(filtro.aprovadas)} passam no filtro"
+            f" (local: {nome_do_filtro})"
+        )
         if filtro.eliminadas:
             motivos = " · ".join(
                 f"{_NOMES_DAS_REGRAS.get(regra, regra)}: {n}"
@@ -158,6 +163,8 @@ def _listar(vagas: list[Vaga] | list[VagaDB]) -> str:
     linhas = []
     for v in vagas:
         onde = v.modalidade if not v.cidade else f"{v.modalidade} · {v.cidade}/{v.uf or '?'}"
+        if v.modalidade == "nao_informado":
+            onde = f"⚠️ modalidade não informada{' · ' + v.cidade if v.cidade else ''}"
         linhas.append(f"- {v.titulo} — {v.empresa} [{onde}] ({v.fonte})\n  {v.link}")
     return "\n".join(linhas)
 
@@ -171,6 +178,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--eliminadas", action="store_true", help="mostra as vagas eliminadas e o motivo de cada uma"
     )
     parser.add_argument("--perfil", default=CAMINHO_PADRAO, help="caminho do perfil.yaml")
+    parser.add_argument(
+        "--filtro",
+        default="perfil",
+        help="filtro de modalidade/cidade: perfil (padrão), remoto, itajai, itajai-regiao, "
+        "remoto+itajai, remoto+itajai-regiao ou todas (os nomes seguem a 1ª cidade do perfil)",
+    )
     parser.add_argument("-v", "--verboso", action="store_true", help="mostra o log de cada fonte")
     args = parser.parse_args(argv)
 
@@ -186,6 +199,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Erro no perfil: {erro}", file=sys.stderr)
         return 2
 
+    filtros = filtros_de_local(perfil)
+    filtro_local = filtros.get(args.filtro.strip().lower())
+    if filtro_local is None:
+        print(
+            f"Filtro desconhecido: {args.filtro!r}. Opções: {', '.join(filtros)}",
+            file=sys.stderr,
+        )
+        return 2
+
     # O banco é conferido antes da coleta: não adianta ler 12 páginas da Gupy
     # para descobrir no fim que não há onde guardar.
     try:
@@ -199,12 +221,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         gravacao = salvar_novas(sessao, resultado.vagas)
         # O banco guarda tudo o que foi coletado; o filtro roda sobre a fila de envio.
         # Assim, mudar o perfil vale também para as vagas que já estavam guardadas.
-        filtro = FiltroDeRegras(perfil).aplicar(vagas_nao_enviadas(sessao))
+        regras = FiltroDeRegras(perfil).aplicar(vagas_nao_enviadas(sessao))
+        filtro = juntar(regras, filtro_local.aplicar(regras.aprovadas))
         if args.listar and filtro.aprovadas:
             print(_listar(filtro.aprovadas) + "\n")
         if args.eliminadas and filtro.eliminadas:
             print("\n".join(f"- {e.vaga.titulo} — {e.vaga.empresa}\n  ✗ {e.motivo}" for e in filtro.eliminadas) + "\n")
-        print(resumo(resultado, gravacao, filtro))
+        print(resumo(resultado, gravacao, filtro, filtro_local.nome))
     sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco
     # Código de saída 1 só se nenhuma fonte funcionou: o GitHub Actions marca a execução
     # como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.

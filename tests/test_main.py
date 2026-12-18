@@ -196,7 +196,7 @@ def test_main_com_listar_mostra_as_vagas_que_passaram(fontes_falsas, capsys):
     fontes_falsas(ColetorFalso("gupy", 2), ColetorFalso("github", 1, titulo="Desenvolvedor Sênior"))
     main(["--listar"])
     saida = capsys.readouterr().out
-    assert "- Desenvolvedor Python 0 — X [nao_informado] (gupy)" in saida
+    assert "- Desenvolvedor Python 0 — X [⚠️ modalidade não informada] (gupy)" in saida
     assert "https://x.com/gupy/1" in saida
     assert "Desenvolvedor Sênior" not in saida
 
@@ -211,6 +211,44 @@ def test_main_mostra_quantas_sairam_em_cada_regra(fontes_falsas, capsys):
     saida = capsys.readouterr().out
     assert "Fila de envio: 6 vaga(s) → 2 passam no filtro" in saida
     assert "Eliminadas: cargo fora do perfil: 3 · palavra proibida: 1" in saida
+
+
+class ColetorComLocal(ColetorFalso):
+    """Uma vaga de cada tipo de local."""
+
+    def buscar(self) -> list[Vaga]:
+        self.chamado = True
+        base = {"empresa": "X", "fonte": self.nome}
+        return [
+            Vaga(titulo="Desenvolvedor Remoto", link="https://x.com/1", modalidade="remoto", **base),
+            Vaga(titulo="Desenvolvedor Itajaí", link="https://x.com/2", modalidade="presencial", cidade="Itajaí", **base),
+            Vaga(titulo="Desenvolvedor Blumenau", link="https://x.com/3", modalidade="presencial", cidade="Blumenau", **base),
+        ]
+
+
+@pytest.mark.parametrize(
+    "filtro, passam",
+    [
+        ([], 2),  # perfil do teste: remoto + presencial em Itajaí
+        (["--filtro", "remoto"], 1),
+        (["--filtro", "itajai"], 1),
+        (["--filtro", "REMOTO+ITAJAI"], 2),
+        (["--filtro", "todas"], 3),
+    ],
+)
+def test_main_com_filtro_de_local(fontes_falsas, capsys, filtro, passam):
+    fontes_falsas(ColetorComLocal("gupy"))
+    assert main(filtro) == 0
+    saida = capsys.readouterr().out
+    assert f"→ {passam} passam no filtro" in saida
+
+
+def test_main_com_filtro_desconhecido_lista_as_opcoes(fontes_falsas, capsys):
+    fontes_falsas(ColetorComLocal("gupy"))
+    assert main(["--filtro", "floripa"]) == 2
+    erro = capsys.readouterr().err
+    assert "Filtro desconhecido: 'floripa'" in erro
+    assert "remoto+itajai" in erro
 
 
 def test_main_com_eliminadas_mostra_o_motivo(fontes_falsas, capsys):
