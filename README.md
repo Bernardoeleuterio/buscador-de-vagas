@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 6 (todas as fontes rodando juntas).
+> 🚧 Em desenvolvimento — Etapa 7 (banco de dados).
 
 ## Como rodar localmente
 
@@ -35,6 +35,22 @@ Os termos de busca saem do perfil (cargos + `desenvolvedor` + um termo por níve
 Cada fonte roda isolada: se uma cair (rede, site mudou, erro no código), as outras continuam e o
 resumo mostra qual falhou. O programa só sai com código 1 se **nenhuma** fonte funcionar, e com 2 se o
 perfil estiver inválido.
+
+## Banco de dados
+
+Duas tabelas ([`buscador/tabelas.py`](buscador/tabelas.py)): `vagas` (toda vaga já vista, com
+`id_hash` único para barrar repetidas) e `envios` (o que já foi mandado e por qual canal).
+
+- **Desenvolvimento:** SQLite local (`vagas.db`, fora do Git).
+- **Produção:** Postgres do Supabase. O GitHub Actions não guarda arquivos entre execuções,
+  então o banco precisa morar fora dele. Trocar é só mudar o `DATABASE_URL`.
+
+```powershell
+alembic upgrade head   # cria/atualiza as tabelas no banco do DATABASE_URL
+```
+
+Datas são sempre gravadas e lidas em UTC, com fuso, nos dois bancos (tipo `DataUTC`).
+Um teste confere que as migrações do Alembic criam exatamente as tabelas do código.
 
 ## Perfil de busca
 
@@ -93,4 +109,5 @@ Com `GITHUB_TOKEN` definido (no GitHub Actions ele já existe), o limite sobe pa
 - Pydantic (validação do perfil)
 - PyYAML
 - httpx
+- SQLAlchemy 2 + Alembic (SQLite / Postgres)
 - pytest
