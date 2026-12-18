@@ -18,6 +18,7 @@ from buscador.config import carregar_config
 from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, juntar
 from buscador.historico import ResultadoGravacao, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
+from buscador.nota import CalculadoraDeNota, VagaComNota
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
 from buscador.tabelas import VagaDB
 
@@ -159,20 +160,42 @@ def resumo(
     return "\n".join(linhas)
 
 
-def _listar(vagas: list[Vaga] | list[VagaDB]) -> str:
+TOP = 10
+
+
+def _onde(v: Vaga | VagaDB) -> str:
+    if v.modalidade == "nao_informado":
+        return f"⚠️ modalidade não informada{' · ' + v.cidade if v.cidade else ''}"
+    return v.modalidade if not v.cidade else f"{v.modalidade} · {v.cidade}/{v.uf or '?'}"
+
+
+def _top(ordenadas: list[VagaComNota], quantas: int = TOP) -> str:
+    if not ordenadas:
+        return "Nenhuma vaga passou no filtro."
+    linhas = [f"Top {min(quantas, len(ordenadas))} por nota:"]
+    for c in ordenadas[:quantas]:
+        v = c.vaga
+        linhas.append(f"  {c.nota.total:>3}  {v.titulo} — {v.empresa} [{_onde(v)}]")
+    return "\n".join(linhas)
+
+
+def _listar_com_nota(ordenadas: list[VagaComNota]) -> str:
     linhas = []
-    for v in vagas:
-        onde = v.modalidade if not v.cidade else f"{v.modalidade} · {v.cidade}/{v.uf or '?'}"
-        if v.modalidade == "nao_informado":
-            onde = f"⚠️ modalidade não informada{' · ' + v.cidade if v.cidade else ''}"
-        linhas.append(f"- {v.titulo} — {v.empresa} [{onde}] ({v.fonte})\n  {v.link}")
+    for c in ordenadas:
+        v = c.vaga
+        linhas.append(
+            f"- [{c.nota.total}] {v.titulo} — {v.empresa} [{_onde(v)}] ({v.fonte})\n"
+            f"  {v.link}\n  " + "; ".join(c.nota.detalhes)
+        )
     return "\n".join(linhas)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m buscador", description=__doc__)
     parser.add_argument(
-        "--listar", action="store_true", help="mostra as vagas que passaram no filtro e aguardam envio"
+        "--listar",
+        action="store_true",
+        help="mostra todas as vagas que passaram no filtro, com a nota explicada",
     )
     parser.add_argument(
         "--eliminadas", action="store_true", help="mostra as vagas eliminadas e o motivo de cada uma"
@@ -223,11 +246,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         # Assim, mudar o perfil vale também para as vagas que já estavam guardadas.
         regras = FiltroDeRegras(perfil).aplicar(vagas_nao_enviadas(sessao))
         filtro = juntar(regras, filtro_local.aplicar(regras.aprovadas))
-        if args.listar and filtro.aprovadas:
-            print(_listar(filtro.aprovadas) + "\n")
+        ordenadas = CalculadoraDeNota(perfil).ordenar(filtro.aprovadas)
+        if args.listar and ordenadas:
+            print(_listar_com_nota(ordenadas) + "\n")
         if args.eliminadas and filtro.eliminadas:
             print("\n".join(f"- {e.vaga.titulo} — {e.vaga.empresa}\n  ✗ {e.motivo}" for e in filtro.eliminadas) + "\n")
         print(resumo(resultado, gravacao, filtro, filtro_local.nome))
+        print("\n" + _top(ordenadas))
     sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco
     # Código de saída 1 só se nenhuma fonte funcionou: o GitHub Actions marca a execução
     # como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.

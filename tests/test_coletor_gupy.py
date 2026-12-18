@@ -136,6 +136,11 @@ def test_modalidade_estruturada_vence_o_titulo():
     assert vaga_da_gupy({**_item("5151015"), "workplaceType": "remote"}).modalidade == "remoto"
 
 
+def test_entidades_html_da_descricao_sao_decodificadas():
+    item = {**_item("12952993"), "description": "Desenvolvedor front-end&nbsp;S&ecirc;nior &amp; React"}
+    assert vaga_da_gupy(item).descricao == "Desenvolvedor front-end\xa0Sênior & React"
+
+
 def test_item_sem_campo_obrigatorio_e_ignorado():
     item = {**_item("12952993")}
     del item["jobUrl"]

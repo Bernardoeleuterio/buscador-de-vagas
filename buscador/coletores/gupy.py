@@ -10,6 +10,7 @@ Se a Gupy mudar a página, o coletor lança `ColetaFalhou` com uma mensagem clar
 e as outras fontes continuam funcionando.
 """
 
+import html
 import json
 import logging
 import re
@@ -92,7 +93,8 @@ def vaga_da_gupy(dados: dict) -> Vaga | None:
             link=dados["jobUrl"],
             fonte="gupy",
             local=", ".join(p for p in (cidade, estado) if p),
-            descricao=dados.get("description") or "",
+            # A Gupy manda entidades HTML no texto ("front-end&nbsp;Sênior").
+            descricao=html.unescape(dados.get("description") or ""),
             publicada_em=_data(dados["publishedDate"]),
             # Aqui a Gupy informa tudo estruturado: vale mais que deduzir do texto.
             modalidade=_MODALIDADES.get(dados.get("workplaceType") or ""),

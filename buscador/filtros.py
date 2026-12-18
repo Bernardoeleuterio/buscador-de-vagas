@@ -43,7 +43,7 @@ def contem_termo(texto_limpo: str, termo: str) -> bool:
 
 # --- nível e contrato, a partir das etiquetas das fontes ---------------------------
 
-_NIVEIS_DAS_ETIQUETAS = {
+NIVEIS_DAS_ETIQUETAS = {
     "estagio": "estagio", "estagiario": "estagio", "estagiaria": "estagio",
     "junior": "junior", "jr": "junior",
     "trainee": "trainee",
@@ -157,7 +157,7 @@ class FiltroDeRegras:
 
         # Etiqueta de nível só elimina se NENHUM nível dela está no perfil:
         # "Júnior, Pleno" passa para quem aceita júnior; "Pleno, Sênior" não.
-        niveis = _das_etiquetas(vaga.tags, _NIVEIS_DAS_ETIQUETAS)
+        niveis = _das_etiquetas(vaga.tags, NIVEIS_DAS_ETIQUETAS)
         if niveis and not niveis & self.niveis:
             return Eliminada(vaga, "nivel", f"nível fora do perfil: {', '.join(sorted(niveis))}")
 

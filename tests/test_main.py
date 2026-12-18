@@ -1,4 +1,5 @@
 import logging
+import re
 
 import pytest
 import yaml
@@ -170,7 +171,8 @@ def test_main_mostra_o_resumo_e_sai_com_zero(fontes_falsas, capsys):
     assert "Total: 2 vaga(s)" in saida
     assert "Novas: 2 · já vistas antes: 0" in saida
     assert "Fila de envio: 2 vaga(s) → 2 passam no filtro" in saida
-    assert "Desenvolvedor Python 0" not in saida  # sem --listar, só o resumo
+    assert "Top 2 por nota:" in saida
+    assert "https://x.com/gupy/0" not in saida  # sem --listar, links e detalhes ficam de fora
 
 
 def test_main_rodando_duas_vezes_nao_traz_nada_novo(fontes_falsas, capsys):
@@ -196,8 +198,9 @@ def test_main_com_listar_mostra_as_vagas_que_passaram(fontes_falsas, capsys):
     fontes_falsas(ColetorFalso("gupy", 2), ColetorFalso("github", 1, titulo="Desenvolvedor Sênior"))
     main(["--listar"])
     saida = capsys.readouterr().out
-    assert "- Desenvolvedor Python 0 — X [⚠️ modalidade não informada] (gupy)" in saida
+    assert re.search(r"- \[\d+\] Desenvolvedor Python 0 — X \[⚠️ modalidade não informada\] \(gupy\)", saida)
     assert "https://x.com/gupy/1" in saida
+    assert "nível não informado" in saida  # a nota vem explicada
     assert "Desenvolvedor Sênior" not in saida
 
 
@@ -249,6 +252,28 @@ def test_main_com_filtro_desconhecido_lista_as_opcoes(fontes_falsas, capsys):
     erro = capsys.readouterr().err
     assert "Filtro desconhecido: 'floripa'" in erro
     assert "remoto+itajai" in erro
+
+
+def test_main_mostra_o_top_ordenado_pela_nota(fontes_falsas, capsys):
+    class Variadas(ColetorFalso):
+        def buscar(self):
+            base = {"empresa": "X", "fonte": "gupy", "modalidade": "remoto"}
+            return [
+                Vaga(titulo="Desenvolvedor Java", link="https://x.com/1", **base),
+                Vaga(titulo="Desenvolvedor Python Júnior", link="https://x.com/2", **base),
+            ]
+
+    fontes_falsas(Variadas("gupy"))
+    main([])
+    saida = capsys.readouterr().out
+    top = saida[saida.index("Top 2 por nota:"):]
+    assert top.index("Desenvolvedor Python Júnior") < top.index("Desenvolvedor Java")
+
+
+def test_main_sem_vagas_aprovadas_avisa(fontes_falsas, capsys):
+    fontes_falsas(ColetorFalso("gupy", 2, titulo="Estágio em Música"))
+    main([])
+    assert "Nenhuma vaga passou no filtro." in capsys.readouterr().out
 
 
 def test_main_com_eliminadas_mostra_o_motivo(fontes_falsas, capsys):
