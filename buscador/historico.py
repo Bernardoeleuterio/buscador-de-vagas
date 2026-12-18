@@ -59,6 +59,22 @@ _PALAVRAS_QUE_SEPARAM = {
 }
 
 
+# Palavras que podem sobrar de um lado sem mudar a vaga ("Desenvolvedor(a)", "- Remoto").
+_PALAVRAS_VAZIAS = {
+    "a", "o", "as", "os", "e", "de", "da", "do", "das", "dos", "em", "para", "com",
+    "vaga", "remoto", "remota", "home", "office", "hibrido", "hibrida", "presencial",
+}
+
+
+def _so_flexao(sobra: set[str], outro_titulo: set[str]) -> bool:
+    """Toda palavra que sobrou é vazia ou é a mesma palavra com outra terminação no outro título
+    (desenvolvedor/desenvolvedora, engenheiro/engenheira)."""
+    return all(
+        p in _PALAVRAS_VAZIAS or any(len(p) >= 6 and len(o) >= 6 and p[:6] == o[:6] for o in outro_titulo)
+        for p in sobra
+    )
+
+
 def _pedacos(texto: str) -> set[str]:
     """Trigramas de letras: "desenvolvedora" e "desenvolvedor a" ficam quase iguais."""
     junto = f" {texto} "
@@ -83,8 +99,13 @@ def quase_iguais(a: _Assinatura, b: _Assinatura) -> bool:
         return False
     if a.cidade and b.cidade and a.cidade != b.cidade:
         return False  # mesma vaga em cidades diferentes são vagas diferentes (ver calcular_id_hash)
-    diferenca = set(a.titulo.split()) ^ set(b.titulo.split())
+    palavras_a, palavras_b = set(a.titulo.split()), set(b.titulo.split())
+    diferenca = palavras_a ^ palavras_b
     if diferenca & _PALAVRAS_QUE_SEPARAM or any(p.isdigit() for p in diferenca):
+        return False
+    # Só a forma muda, nunca o conteúdo: "Security Engineer" e "Cloud Security Engineer" são
+    # vagas diferentes, mesmo com quase todas as letras iguais.
+    if not (_so_flexao(palavras_a - palavras_b, palavras_b) and _so_flexao(palavras_b - palavras_a, palavras_a)):
         return False
     uniao = len(a.pedacos | b.pedacos)
     return bool(uniao) and len(a.pedacos & b.pedacos) / uniao >= LIMIAR_QUASE_IGUAL

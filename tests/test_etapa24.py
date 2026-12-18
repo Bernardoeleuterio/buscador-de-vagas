@@ -33,6 +33,7 @@ def _a(titulo, empresa="Semantix", cidade=None) -> _Assinatura:
         ("Analista de Sistemas", "Analista de Sistemas."),
         ("Desenvolvedor Back-end Python", "Desenvolvedor(a) Back-end Python"),
         ("Engenheiro de Software", "Engenheira de Software"),
+        ("Desenvolvedor Back-end Python - Remoto", "Desenvolvedor Back-end Python"),
     ],
 )
 def test_titulos_escritos_de_outro_jeito_sao_quase_iguais(titulo_a, titulo_b):
@@ -48,6 +49,11 @@ def test_titulos_escritos_de_outro_jeito_sao_quase_iguais(titulo_a, titulo_b):
         ("Analista de Dados I", "Analista de Dados II"),
         ("Desenvolvedor Python 1", "Desenvolvedor Python 2"),
         ("Desenvolvedor Python", "Gerente de Projetos"),
+        # Casos reais de 18/12/2026: títulos longos parecidos que são vagas diferentes.
+        ("Work From Home Senior Security Engineer", "Work From Home Senior Cloud Security Engineer"),
+        ("Work From Home Senior Disaster Recovery Engineer", "Work From Home Senior Disaster Recovery Analyst"),
+        ("Especialista SAP SD", "Especialista SAP MM"),
+        ("Analista de Sistemas DWH", "Analista de Sistemas DWH (OGS)"),
     ],
 )
 def test_vagas_diferentes_nao_sao_juntadas(titulo_a, titulo_b):
