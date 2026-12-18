@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 1 (fundação do projeto).
+> 🚧 Em desenvolvimento — Etapa 2 (perfil de busca).
 
 ## Como rodar localmente
 
@@ -14,7 +14,22 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+## Perfil de busca
+
+Tudo o que o app filtra vem do [`perfil.yaml`](perfil.yaml): cargos, níveis, tecnologias,
+tipos de contrato, palavras que eliminam a vaga e o filtro de local (remoto e/ou cidades).
+
+O arquivo é validado com Pydantic antes de qualquer busca: valor errado (`remotto`),
+chave com erro de digitação (`cidade` em vez de `cidades`) ou lista obrigatória vazia
+param o app com uma mensagem clara, em vez de ele rodar filtrando errado em silêncio.
+
+```powershell
+python -m buscador.perfil   # mostra o perfil carregado ou os erros encontrados
+```
+
 ## Stack
 
 - Python 3.13
+- Pydantic (validação do perfil)
+- PyYAML
 - pytest

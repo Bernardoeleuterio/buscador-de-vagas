@@ -1,2 +1,71 @@
-# Perfil de busca — preenchido e validado na Etapa 2.
+# Perfil de busca do Buscador de Vagas.
 # Tudo o que o app filtra sai daqui; dá para mudar sem mexer no código.
+# Este arquivo é público no GitHub: nada de telefone, e-mail ou salário atual aqui.
+
+# Cargos procurados (comparação sem acento e sem maiúsculas).
+cargos:
+  - Desenvolvedor back-end
+  - Desenvolvedor full stack
+  - Desenvolvedor front-end
+  - Analista de dados
+
+# Níveis aceitos: estagio, junior, trainee, pleno, senior
+niveis:
+  - estagio
+  - junior
+  - trainee
+
+# Tecnologias que eu sei — usadas para dar a nota de aderência da vaga.
+tecnologias:
+  - Python
+  - FastAPI
+  - JavaScript
+  - TypeScript
+  - Node.js
+  - React
+  - Next.js
+  - SQL
+  - PostgreSQL
+
+# Tipos de contratação aceitos: clt, estagio, pj, freelance
+contratos:
+  - clt
+  - estagio
+  - pj
+
+# Salário mínimo em reais (null = não filtra). Vagas sem salário sempre aparecem.
+salario_minimo: null
+
+# Palavras no título que eliminam a vaga na hora.
+palavras_proibidas:
+  # Nível acima do meu
+  - sênior
+  - senior
+  - sr
+  - pleno
+  # Liderança
+  - tech lead
+  - lead
+  - líder
+  - especialista
+  - coordenador
+  - gerente
+
+# Empresas para nunca mostrar.
+empresas_ignoradas: []
+
+# Filtro padrão da mensagem diária: remoto de qualquer lugar + Itajaí e região.
+filtros:
+  # remoto vale de qualquer lugar; hibrido e presencial só nas cidades abaixo.
+  modalidade:
+    - remoto
+    - hibrido
+    - presencial
+  cidades:
+    - Itajaí
+  incluir_regiao: true
+  regiao:
+    - Balneário Camboriú
+    - Navegantes
+    - Camboriú
+    - Brusque

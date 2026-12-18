@@ -1,2 +1,5 @@
 # Dependências de produção, com versão fixada em ==.
 # Cada pacote entra na etapa que realmente usa ele.
+
+pydantic==2.14.4
+PyYAML==6.0.5
