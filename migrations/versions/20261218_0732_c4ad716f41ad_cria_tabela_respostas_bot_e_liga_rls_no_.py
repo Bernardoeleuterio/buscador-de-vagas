@@ -18,7 +18,8 @@ branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
 
-TABELAS = ("vagas", "envios", "respostas_bot")
+# alembic_version também fica no schema "public" e apareceria na API REST.
+TABELAS = ("vagas", "envios", "respostas_bot", "alembic_version")
 
 
 def upgrade() -> None:
@@ -44,6 +45,6 @@ def upgrade() -> None:
 def downgrade() -> None:
     """Downgrade schema."""
     if op.get_bind().dialect.name == "postgresql":
-        for tabela in ("vagas", "envios"):
+        for tabela in ("vagas", "envios", "alembic_version"):
             op.execute(f"ALTER TABLE {tabela} DISABLE ROW LEVEL SECURITY")
     op.drop_table('respostas_bot')

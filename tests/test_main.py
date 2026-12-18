@@ -156,13 +156,6 @@ def perfil_de_teste(tmp_path, monkeypatch):
     return caminho
 
 
-@pytest.fixture(autouse=True)
-def sem_telegram(monkeypatch):
-    """Nenhum teste lê o token de verdade do .env do projeto."""
-    monkeypatch.setenv("TELEGRAM_TOKEN", "")
-    monkeypatch.setenv("TELEGRAM_CHAT_ID", "")
-
-
 @pytest.fixture
 def fontes_falsas(monkeypatch, banco, perfil_de_teste):
     def usar(*coletores):

@@ -99,9 +99,12 @@ def test_rls_ligado_em_todas_as_tabelas(pg):
     """Sem RLS, a API REST do Supabase (chave pública) leria vagas e histórico de envios."""
     with pg.connect() as conexao:
         linhas = conexao.execute(
-            text("select relname, relrowsecurity from pg_class where relname in ('vagas', 'envios', 'respostas_bot')")
+            text(
+                "select relname, relrowsecurity from pg_class "
+                "where relname in ('vagas', 'envios', 'respostas_bot', 'alembic_version')"
+            )
         ).all()
-    assert dict(linhas) == {"vagas": True, "envios": True, "respostas_bot": True}
+    assert dict(linhas) == {"vagas": True, "envios": True, "respostas_bot": True, "alembic_version": True}
 
 
 def test_respostas_do_bot_no_postgres(sessao_pg):
