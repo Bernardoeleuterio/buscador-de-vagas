@@ -44,6 +44,7 @@ palavras_proibidas:
   - sr
   - pleno
   - pl  # seguro: o filtro junta "PL/SQL" antes de comparar
+  - staff  # nível acima de sênior (Staff Software Engineer)
   # Liderança
   - tech lead
   - lead

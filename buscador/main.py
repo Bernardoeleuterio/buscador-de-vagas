@@ -16,10 +16,11 @@ from buscador.banco import criar_engine, fabrica_de_sessoes
 from buscador.coletores.base import Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
+from buscador.coletores.remotar import CATEGORIAS_POR_FAMILIA, ColetorRemotar
 from buscador.bot import montar_respostas, salvar_respostas
 from buscador.resumo import montar_resumo_semanal
 from buscador.config import carregar_config
-from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, juntar
+from buscador.filtros import FiltroDeRegras, ResultadoFiltro, familias_do_perfil, filtros_de_local, juntar
 from buscador.historico import ResultadoGravacao, registrar_envio, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
 from buscador.nota import CalculadoraDeNota, VagaComNota
@@ -76,13 +77,25 @@ def termos_de_busca(perfil: Perfil) -> list[str]:
     return list(vistos.values())
 
 
+def categorias_da_remotar(perfil: Perfil) -> list[int]:
+    """Categorias da Remotar para as famílias de cargo do perfil (Programação, Dados)."""
+    familias = familias_do_perfil(perfil.cargos)
+    return [cat for familia, cat in CATEGORIAS_POR_FAMILIA.items() if familia in familias]
+
+
 def montar_coletores(perfil: Perfil) -> list[Coletor]:
-    """As fontes configuradas a partir do perfil."""
+    """As fontes configuradas a partir do perfil.
+
+    A ordem importa: quando a mesma vaga vem de duas fontes, fica a primeira (Etapa 8).
+    A Gupy vem antes porque traz cidade e modalidade estruturadas.
+    """
     estados = [perfil.filtros.estado] if perfil.filtros.estado else []
-    return [
-        ColetorGupy(termos=termos_de_busca(perfil), estados=estados),
-        ColetorGitHub(),
-    ]
+    coletores: list[Coletor] = [ColetorGupy(termos=termos_de_busca(perfil), estados=estados)]
+    categorias = categorias_da_remotar(perfil)
+    if categorias:
+        coletores.append(ColetorRemotar(categorias=categorias))
+    coletores.append(ColetorGitHub())
+    return coletores
 
 
 def coletar(

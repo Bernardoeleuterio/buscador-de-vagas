@@ -9,6 +9,7 @@ from buscador.banco import Base, criar_engine
 from buscador.coletores.base import ColetaFalhou, Coletor
 from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
+from buscador.coletores.remotar import ColetorRemotar
 from buscador.main import coletar, main, montar_coletores, resumo, termos_de_busca
 from buscador.modelos import Vaga
 from buscador.perfil import Perfil
@@ -69,10 +70,20 @@ def test_termos_de_busca_nao_repetem_ignorando_maiusculas():
 
 
 def test_montar_coletores_usa_termos_e_estado_do_perfil():
-    gupy, github = montar_coletores(PERFIL)
+    gupy, remotar, github = montar_coletores(PERFIL)
     assert isinstance(gupy, ColetorGupy) and isinstance(github, ColetorGitHub)
+    assert isinstance(remotar, ColetorRemotar)
+    assert remotar.categorias == (13, 4)  # "Desenvolvedor..." -> Programação; "Analista de dados" -> Dados
     assert gupy.termos == tuple(termos_de_busca(PERFIL))
     assert gupy.estados == ("Santa Catarina",)
+
+
+def test_remotar_so_com_as_categorias_dos_cargos_do_perfil():
+    so_dados = PERFIL.model_copy(update={"cargos": ["Analista de dados"]})
+    assert [c.nome for c in montar_coletores(so_dados)] == ["gupy", "remotar", "github"]
+    assert montar_coletores(so_dados)[1].categorias == (4,)
+    outro = PERFIL.model_copy(update={"cargos": ["Designer de produto"]})
+    assert [c.nome for c in montar_coletores(outro)] == ["gupy", "github"]  # sem categoria na Remotar
 
 
 def test_perfil_so_remoto_nao_busca_por_estado():

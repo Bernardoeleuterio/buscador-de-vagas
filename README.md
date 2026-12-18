@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 17 (status de candidatura).
+> 🚧 Em desenvolvimento — Etapa 18 (mais fontes).
 
 [![Buscar vagas](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml/badge.svg)](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml)
 
@@ -271,10 +271,12 @@ Cada fonte é um coletor com a mesma interface (`buscar() -> list[Vaga]`), em [`
 | Fonte | Como | Observação |
 | :--- | :--- | :--- |
 | **Gupy** (fonte principal) | Página pública de busca do portal (`portal.gupy.io/job-search/...`), lendo o bloco `__NEXT_DATA__` | Cada termo é buscado 2 vezes: vagas remotas (Brasil todo) e vagas no estado escolhido. Modalidade, cidade e contrato vêm estruturados |
+| **Remotar** | API JSON do site (`api.remotar.com.br/jobs`), categorias Programação e Data Science conforme os cargos do perfil | Vagas remotas no Brasil, ~200 por semana. Etiquetas trazem nível e contrato. Vagas republicadas da Gupy são ignoradas (a Gupy já é fonte) |
 | Repositórios de vagas do GitHub (`backend-br/vagas`, `frontendbr/vagas`, `react-brasil/vagas`) | API do GitHub (issues abertas) | Lê o título `[Local] Cargo na Empresa` e usa as etiquetas (nível, contrato, modalidade) |
 
 ```powershell
 python -m buscador.coletores.gupy     # vagas da Gupy dos últimos 7 dias (cargos do perfil)
+python -m buscador.coletores.remotar  # vagas da Remotar dos últimos 7 dias
 python -m buscador.coletores.github   # vagas dos repositórios do GitHub dos últimos 7 dias
 ```
 

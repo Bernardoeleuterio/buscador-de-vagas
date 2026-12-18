@@ -1,0 +1,4214 @@
+{
+ "p1": {
+  "meta": {
+   "total": 1890,
+   "per_page": 50,
+   "current_page": 1,
+   "last_page": 38
+  },
+  "data": [
+   {
+    "id": 177109,
+    "title": "Desenvolvedor Fullstack",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CRP Tech"
+    },
+    "description": "<p>A CRP Tech busca um Desenvolvedor Fullstack para atuar com Java, Spring Boot e Angular em um ambiente inovador e voltado para o desenvolvimento profissional.</p><h2>Responsabilidades</h2><ul><li>Desenvolver aplicações web utilizando Java, Spring Boot e Angular, seguindo boas práticas de programação e padrões estabelecidos de desenvolvimento de software.</li><li>Implementar novas funcionalidades",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/crp-tech/vacancy/171168-desenvolvedor-fullstack-java-spring-boot-e-angular?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T22:07:53.365-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Graduação em curso de nível superior na área de Tecnologia da Informação ou conclusão de qualquer curso de nível superior acompanhada de certificado de curso de pós-graduação na área de Tecnologia da "
+     },
+     {
+      "description": "Experiência mínima de 5 anos na área de Tecnologia da Informação, com atuação em atividades de desenvolvimento de software, manutenção e sustentação de sistemas"
+     },
+     {
+      "description": "Experiência com desenvolvimento Backend utilizando Java e Spring Boot"
+     }
+    ],
+    "updatedAt": "2026-12-17T22:07:56.398-03:00"
+   },
+   {
+    "id": 177101,
+    "title": "MultiCloud Solution Architect",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Air Company"
+    },
+    "description": "<p>Buscamos uma pessoa especialista em arquitetura de soluções multicloud para atuar em projetos de alta complexidade em Agentic AI, unindo profundidade técnica e estratégia de negócio em escala global.</p><h2>Responsabilidades</h2><ul><li>Avaliar as necessidades do negócio e propor a arquitetura mais adequada ao contexto do projeto.</li><li>Considerar diferentes áreas e tecnologias na definição d",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://aircompany.gupy.io/job/eyJqb2JJZCI6MTMwMjE1ODIsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:13:12.776-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Atuação especializada em arquitetura e conhecimento técnico em diferentes áreas e tecnologias"
+     },
+     {
+      "description": "Conhecimento em APIs e integrações"
+     },
+     {
+      "description": "Conhecimento em AWS"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:13:12.796-03:00"
+   },
+   {
+    "id": 175373,
+    "title": "Desenvolvedor Node.js Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Grupo Supero"
+    },
+    "description": "<p>Oportunidade para atuar como Desenvolvedor(a) Node.js Sênior em projeto no Grupo Supero, focando na construção e sustentação de serviços e integrações de TI corporativa utilizando Node.js, TypeScript e AWS.</p><h2>Responsabilidades</h2><ul><li>Desenvolver serviços e integrações em Node.js e TypeScript utilizando NestJS ou Express</li><li>Construir soluções na AWS, incluindo Lambda, SQS/SNS, Eve",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://kooperecooperativa.inhire.app/supero/vagas/cb7ace7c-c9be-4189-8527-b9c74e097715/desenvolvedora-nodejs-senior-or-supero-outsourcing",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-07T17:00:41.051-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência com Node.js, TypeScript e JavaScript em back-end, utilizando frameworks como NestJS ou Express"
+     },
+     {
+      "description": "Experiência prática com AWS, incluindo Lambda, SQS/SNS, EventBridge, API Gateway, RDS e DynamoDB"
+     },
+     {
+      "description": "Conhecimento em REST, microsserviços e arquitetura orientada a eventos"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:11:32.803-03:00"
+   },
+   {
+    "id": 177088,
+    "title": "Desenvolvedor Fullstack React/Python Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Mesha"
+    },
+    "description": "<p>A MESHA Tecnologia busca uma pessoa desenvolvedora Full Stack Pleno para atuar na construção, modernização e estabilidade do Portal Corporativo, cuidando tanto das interfaces de usuário quanto da lógica de processamento no back-end com foco em planejamento e execução sistemática de testes de software.</p><h2>Responsabilidades</h2><ul><li>Criar telas e painéis modernos, acessíveis e responsivos ",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://mesha.inhire.app/vagas/8bd47796-67ed-456b-a8ab-cc0a996c47e3/desenvolvedora-fullstack-reactpython-pleno-remoto",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:10:06.918-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência como desenvolvedor(a) Full Stack em nível pleno"
+     },
+     {
+      "description": "Experiência com HTML, CSS, JavaScript e React"
+     },
+     {
+      "description": "Experiência com desenvolvimento back-end em Python"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:10:09.549-03:00"
+   },
+   {
+    "id": 177084,
+    "title": "Salesforce Developer Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Vem ser GX2"
+    },
+    "description": "<p>A GX2 busca uma Pessoa Desenvolvedora Salesforce Sênior para atuar em um time internacional, desenvolvendo soluções customizadas na plataforma Salesforce para clientes enterprise. A função envolve projetar, configurar e manter aplicações, criando funcionalidades personalizadas e automatizando processos de negócio.</p><h2>Responsabilidades</h2><ul><li>Projetar, desenvolver e manter aplicações cu",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://gx2.inhire.app/vagas/576d0558-3b84-47aa-a6a8-1f670041e38e/or-salesforce-developer-or-senior",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:09:16.608-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida com desenvolvimento Salesforce"
+     },
+     {
+      "description": "Sólidos conhecimentos em Apex, Apex Triggers e Apex Classes"
+     },
+     {
+      "description": "Experiência com Lightning Web Components (LWC)"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:09:18.510-03:00"
+   },
+   {
+    "id": 177077,
+    "title": "Arquiteto de Soluções - Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Zappts"
+    },
+    "description": "<p>A Zappts busca um Arquiteto de Soluções Sênior para atuar em projetos que ajudam clientes a superar desafios de negócios utilizando soluções tecnológicas em um ambiente multidisciplinar e colaborativo.</p><h2>Responsabilidades</h2><ul><li>Projetar e definir arquiteturas de soluções tecnológicas, considerando requisitos funcionais e não funcionais, escalabilidade, segurança, disponibilidade e de",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://zappts.inhire.app/vagas/3690fdd6-f585-4121-9f29-f6428a5696b0/arquiteto-de-solucoes-sr",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:07:47.333-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida em Arquitetura de Soluções ou Arquitetura de Sistemas em ambientes corporativos complexos"
+     },
+     {
+      "description": "Experiência com desenho de arquiteturas tecnológicas, integração entre sistemas e definição de soluções end-to-end"
+     },
+     {
+      "description": "Conhecimento em arquiteturas distribuídas, microsserviços, APIs e padrões de integração"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:07:49.777-03:00"
+   },
+   {
+    "id": 177075,
+    "title": "Full Stack Developer with Generative AI Experience",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Vem ser GX2"
+    },
+    "description": "<p>A GX2 busca uma pessoa Desenvolvedora Full Stack Sênior com sólida experiência em Inteligência Artificial Generativa para integrar um time internacional e atuar no desenvolvimento de aplicações corporativas inteligentes baseadas em IA.</p><h2>Responsabilidades</h2><ul><li>Projetar e desenvolver aplicações Full Stack utilizando React.js, Node.js e TypeScript;</li><li>Desenvolver interfaces intui",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://gx2.inhire.app/vagas/2a0eee8d-e2a2-4a41-b4ea-0b4d1d282df3/or-full-stack-developer-with-generative-ai-experience-or-senior",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:07:21.154-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Sólida experiência profissional em desenvolvimento de software"
+     },
+     {
+      "description": "Experiência sólida com React.js, JavaScript e TypeScript"
+     },
+     {
+      "description": "Forte experiência em desenvolvimento backend com Node.js"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:07:23.060-03:00"
+   },
+   {
+    "id": 177067,
+    "title": "Líder Técnico(a) de Delivery",
+    "companyDisplayName": null,
+    "company": {
+     "name": "BRQ"
+    },
+    "description": "<p>A vaga de Líder Técnico(a) de Delivery na BRQ busca um profissional com sólida bagagem em desenvolvimento de software para atuar em parceria com o Delivery Manager, unindo a experiência técnica à gestão de pessoas e de projetos. O papel envolve orientar decisões de arquitetura e padrões, apoiar a evolução das contas e fomentar o uso de Inteligência Artificial para otimizar operações, com atuaçã",
+    "city": "São Paulo",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://brq.inhire.app/vagas/05dcbdfb-e06e-4ce4-823d-491a79cb0ad0/lider-tecnicoa-de-delivery",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:05:39.664-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🐥 Júnior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Formação superior em Tecnologia (Análise e Desenvolvimento de Sistemas, Ciência da Computação, Sistemas de Informação, Engenharia de Software, Gestão de Dados ou áreas correlatas)"
+     },
+     {
+      "description": "Trajetória sólida em desenvolvimento de software (cerca de 10 anos), com evolução de carreira de júnior a sênior"
+     },
+     {
+      "description": "Experiência como Tech Lead, Líder Técnico ou Desenvolvedor(a) Sênior com atuação de referência técnica para o time"
+     }
+    ],
+    "updatedAt": "2026-12-17T18:05:41.678-03:00"
+   },
+   {
+    "id": 177065,
+    "title": "Especialista em Inteligência Artificial (Engenharia, Estratégia e Inovação)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Garimpadas no Linkedin"
+    },
+    "description": "<h3>O que buscamos</h3>\n<ul>\n  <li>Experiência sólida em Python e engenharia de IA em produção, com boas práticas de software, APIs, contêineres e CI/CD.</li>\n  <li>Arquiteturas multiagentes, como LangGraph, Semantic Kernel ou CrewAI, MCP e integração com sistemas corporativos. Experiência com RAG, embeddings, busca híbrida, reranking e bancos vetoriais.</li>\n  <li>Experiência com AWS, Azure ou Go",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "mailto:[email removido]",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T18:02:42.840-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T18:02:45.809-03:00"
+   },
+   {
+    "id": 177060,
+    "title": "Staff Engineer, Development Lifecycle",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Canonical"
+    },
+    "description": "<p><strong>What We Are Looking For In You</strong></p>\n<ul>\n  <li>You have a strong experience in engineering and process management in an agile environment</li>\n  <li>You have knowledge or certification of standards addressing quality of software artifacts such as ISO/IEC 25010 or ASPICE</li>\n  <li>You love developing and growing people and teams and have a track record of doing it</li>\n  <li>You",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://job-boards.greenhouse.io/canonical/jobs/5103218?gh_src=1943652a1&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T14:59:51.338-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T15:01:26.316-03:00"
+   },
+   {
+    "id": 177059,
+    "title": "Lead Game Designer & Unity Developer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Noxx"
+    },
+    "description": "<p><strong>About the client</strong></p>\n<p>This company is looking for its first team member to help develop an original 3D roguelike and swarm survival game inspired by Megabonk, Risk of Rain 2, and Vampire Survivors.</p>\n<p><strong>About the role</strong></p>\n<p>You'll work directly with the founder as a technical and creative partner, contributing original ideas, shaping gameplay mechanics, id",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://talent.noxx.ai/application/1df696ce-ef96-408c-99e8-5c17dd4b7a70?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T14:53:50.317-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "💵  Pagamento em moeda estrangeira"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T14:56:07.529-03:00"
+   },
+   {
+    "id": 177049,
+    "title": "Consultor(a) SAP FI Sênior – ECC",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Maxxi"
+    },
+    "description": "<p>A Maxxi busca um(a) Consultor(a) SAP FI Sênior para atuar em iniciativas de suporte, sustentação e evolução de processos financeiros e contábeis em ambiente SAP ECC.</p><h2>Responsabilidades</h2><ul><li>Atuar no suporte e na evolução dos módulos SAP FI, contemplando AP, AR, GL, AA e CO.</li><li>Apoiar as rotinas e os processos de fechamento contábil.</li><li>Analisar e solucionar incidentes, co",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/maxxi/vacancy/171091-consultora-sap-fi-senior-ecc-remoto?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T14:07:58.189-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida como Consultor(a) Funcional SAP FI"
+     },
+     {
+      "description": "Conhecimento consolidado em ambiente SAP ECC"
+     },
+     {
+      "description": "Vivência com os módulos AP, AR, GL, AA e CO"
+     }
+    ],
+    "updatedAt": "2026-12-17T14:08:00.766-03:00"
+   },
+   {
+    "id": 177031,
+    "title": "AI Engineer (Agents)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Telepatia"
+    },
+    "description": "<p><strong>The Opportunity</strong></p>\n<p>We are looking for an <strong>AI Engineer</strong> to build the agents behind our clinical products: systems that reason over a consultation, use tools, pull the right knowledge and get the answer right. You'll combine whatever works, from prompting and retrieval to structured outputs, routing and plain code, and ship it to doctors who use it every day. C",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://app.nodi.global/jobs/public/40164469-f004-487d-9f7e-ebff9fda88de?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:53:09.653-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:55:50.971-03:00"
+   },
+   {
+    "id": 177029,
+    "title": "Senior Machine Learning Engineer (Model Training & Evals)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Telepatia"
+    },
+    "description": "<p><strong>The Opportunity</strong></p>\n<p>We are looking for a <strong>Senior Machine Learning Engineer (Model Training &amp; Evals)</strong> to train the LLM and STT models behind clinical AI agents used by thousands of doctors, and to build the evals that decide when a model is ready for production. You'll improve the models we already run and build new ones for new use cases. When a model gets",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://app.nodi.global/jobs/public/5addcbf3-f079-40b7-a2b3-cca98fa16da2?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:46:07.251-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:52:17.310-03:00"
+   },
+   {
+    "id": 177030,
+    "title": "Analista de Dados e Automação de Processos Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Tecla T"
+    },
+    "description": "<p>Atuar no desenvolvimento de soluções de automação e integração de dados, otimizando processos operacionais e corporativos. Será responsável por estruturar bases de dados, desenvolver scripts, criar dashboards gerenciais e conectar diferentes sistemas, contribuindo para a eficiência e a melhoria contínua dos processos de negócio.</p>\n<p><strong>Modelo de trabalho:</strong> remoto. <strong>Contra",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://teclat.teamguide.app/recruitment-job-announcement/analista-de-dados-e-automacao-de-ce-tecla-t?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:51:57.180-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:51:59.415-03:00"
+   },
+   {
+    "id": 177028,
+    "title": "Desenvolvedor Full Stack Web",
+    "companyDisplayName": null,
+    "company": {
+     "name": "A4PM"
+    },
+    "description": "<p>Buscamos um(a) Desenvolvedor(a) Fullstack para atuar em sistemas de grande porte, com foco em soluções para a área de saúde pública. O profissional irá trabalhar tanto em evolução de funcionalidades quanto em manutenção de sistemas legados, participando ativamente do ciclo de desenvolvimento, desde a análise até a entrega em produção.</p>\n<h3>Requisitos</h3>\n<ul>\n  <li>Experiência com Node.js e",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://www.a4pm.com.br/oportunidades?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:45:15.799-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:45:18.261-03:00"
+   },
+   {
+    "id": 177027,
+    "title": "Analista DevOps",
+    "companyDisplayName": null,
+    "company": {
+     "name": "A4PM"
+    },
+    "description": "<p>Estamos em busca de um(a) Analista DevOps para integrar nosso time de infraestrutura, atuando na implementação, automação, sustentação e evolução dos nossos ambientes.</p>\n<p>Buscamos um profissional com experiência em práticas DevOps, infraestrutura como código, ambientes em nuvem e automação de processos, contribuindo para a construção de soluções seguras, escaláveis, eficientes e alinhadas à",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://www.a4pm.com.br/oportunidades?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:43:45.437-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:43:47.647-03:00"
+   },
+   {
+    "id": 177026,
+    "title": "Senior .NET Developer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/4470a414-735c-45aa-a59c-2b443fb674ca?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:35:17.517-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:35:19.837-03:00"
+   },
+   {
+    "id": 177025,
+    "title": "Systems Architect",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/21e0063e-e220-474d-8943-c7067d9c7d72?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:34:58.729-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:35:01.064-03:00"
+   },
+   {
+    "id": 177022,
+    "title": "Senior iOS Mobile Developer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": "SP",
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/16bae48a-f930-4379-82bd-f92b46c145b7?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:31:17.989-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:31:20.363-03:00"
+   },
+   {
+    "id": 177021,
+    "title": "Software Architect",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": "SP",
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/a8b26966-acdc-4ed5-95c5-8413d0fd7206?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:30:56.349-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:30:58.777-03:00"
+   },
+   {
+    "id": 177016,
+    "title": "Engineering Manager",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Crewlia"
+    },
+    "description": "<p><strong>Overview</strong></p>\n<p>We are looking for senior LLM engineers to build scalable generative-AI products from business requirements through production deployment. You will shape architecture, develop retrieval and agent workflows, and work closely with engineering, data, and domain teams.</p>\n<p><strong>Role Responsibilities</strong></p>\n<ul>\n  <li>Design production LLM systems using r",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://www.linkedin.com/jobs/view/[telefone removido]/?",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:26:59.694-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "👌 Candidatura simplificada"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:29:00.856-03:00"
+   },
+   {
+    "id": 177015,
+    "title": "Software Architect .Net",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/cf563ea0-aa99-4d59-9ea4-6aba9cd1cbdb?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:19:14.849-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:28:45.703-03:00"
+   },
+   {
+    "id": 177018,
+    "title": "Senior AI Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/b5a7671b-6612-4ed7-ae0a-132c920bc66d?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T13:28:31.184-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T13:28:33.773-03:00"
+   },
+   {
+    "id": 177013,
+    "title": "Desenvolvedor Java Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Premiersoft"
+    },
+    "description": "<p>A Premiersoft busca um Desenvolvedor Java Sênior para atuar remotamente na evolução de aplicações web modernas, com foco em arquitetura de microsserviços, qualidade técnica e boas práticas de engenharia de software.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e manter aplicações web com boas práticas de engenharia de software</li><li>Implementar e integrar APIs RESTful, considerando eficiê",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://premiersoft.inhire.app/vagas/f2288182-ad8f-49ec-9df7-8c19dbedc5cc/desenvolvedor-java-senior-or-remoto",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T10:04:26.253-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Domínio de Java 17 ou superior e uso do Spring Framework"
+     },
+     {
+      "description": "Experiência sólida com Git"
+     },
+     {
+      "description": "Conhecimento avançado em bancos de dados relacionais e não relacionais"
+     }
+    ],
+    "updatedAt": "2026-12-17T10:04:28.949-03:00"
+   },
+   {
+    "id": 177012,
+    "title": "Mid-level Oracle PL/SQL Developer (.NET)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "DBServices"
+    },
+    "description": "<p>A DBServices busca um Desenvolvedor PL/SQL e .NET Pleno para integrar o time de desenvolvimento voltado ao setor de varejo, com especialização em Logística e Cadeia de Suprimentos. A equipe gerencia sistemas de alto volume de dados essenciais para o abastecimento de lojas e armazéns. O profissional trabalhará com uma stack robusta em Oracle e aplicações web e mobile em .NET, mantendo contato di",
+    "city": "Porto",
+    "state": "Porto",
+    "type": "hybrid",
+    "externalLink": "https://dbservices.inhire.app/vagas/c6a00196-fda4-4a00-ac9d-76e4b6fbf279/mid-level-oracle-plsql-developer-net-hybrid-porto-portugal",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T10:04:13.782-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Graduação em Engenharia de Computação ou área relacionada"
+     },
+     {
+      "description": "Experiência profissional como desenvolvedor Oracle PL/SQL"
+     },
+     {
+      "description": "Experiência com Oracle Forms & Reports"
+     }
+    ],
+    "updatedAt": "2026-12-17T10:04:16.504-03:00"
+   },
+   {
+    "id": 177011,
+    "title": "Senior AI Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "DBServices"
+    },
+    "description": "<p>A DBServices busca um Senior AI Engineer para integrar seu AI Hub, responsável por transformar soluções de Inteligência Artificial em produtos robustos, escaláveis e reutilizáveis, atuando com padrões elevados de engenharia e mentalidade AI-first. A posição atua no desenvolvimento de plataformas, frameworks e componentes para acelerar a criação e execução de produtos de IA.</p><h2>Responsabilid",
+    "city": "Porto",
+    "state": "Porto",
+    "type": "hybrid",
+    "externalLink": "https://dbservices.inhire.app/vagas/7e985453-8fdc-4581-baac-[telefone removido]7f/senior-ai-engineer-hybrid-porto-portugal",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T10:04:00.878-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Sólida experiência em Engenharia de Software construindo aplicações prontas para produção"
+     },
+     {
+      "description": "Experiência prática integrando modelos de IA, como LLMs, em aplicações e produtos reais"
+     },
+     {
+      "description": "Experiência com inferência/serving de modelos e com agentes de IA"
+     }
+    ],
+    "updatedAt": "2026-12-17T10:04:03.613-03:00"
+   },
+   {
+    "id": 177006,
+    "title": "Security Software Engineer – Automation & AI",
+    "companyDisplayName": null,
+    "company": {
+     "name": "DBServices"
+    },
+    "description": "<p>A DBServices busca um Security Software Engineer para atuar com automação e IA, desenvolvendo soluções que tornam equipes de segurança mais efetivas. Você vai criar softwares de nível de produção que conectam plataformas de segurança, automatizam processos e entregam capacidades por meio de aplicações, APIs e agentes de IA, utilizando tecnologias como C#/.NET, Python e Go.</p><h2>Responsabilida",
+    "city": "Porto",
+    "state": "Porto",
+    "type": "hybrid",
+    "externalLink": "https://dbservices.inhire.app/vagas/23877ea6-9664-4613-abbd-e8e404403097/security-software-engineer-automation-and-ai-hybrid-porto-portugal",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-17T10:02:55.635-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Mais de 3 anos de experiência em engenharia de software, incluindo ferramentas internas, integrações ou plataformas de automação"
+     },
+     {
+      "description": "Forte experiência com Python, C#/.NET ou Go"
+     },
+     {
+      "description": "Mais de 1 ano construindo soluções com IA Gerativa, LLMs ou agentes de IA"
+     }
+    ],
+    "updatedAt": "2026-12-17T10:02:58.414-03:00"
+   },
+   {
+    "id": 176615,
+    "title": "Third Party Risk Analyst ",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Genesys"
+    },
+    "description": "<p><strong>Role Overview:</strong></p>\n<p>As a Third Party Risk Analyst at Genesys, you will help protect the organization by identifying, assessing, and mitigating security risks associated with third-party vendors and service providers.</p>\n<p>You will <strong>independently manage vendor security assessments</strong>, evaluate technical documentation, identify security gaps, and recommend soluti",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://genesys.wd1.myworkdayjobs.com/Genesys/job/Virtual-Office-Brazil/Third-Party-Risk-Analyst_JR113398-1?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-14T21:37:53.836-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T02:21:41.859-03:00"
+   },
+   {
+    "id": 176818,
+    "title": "Senior Data Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Encora"
+    },
+    "description": "<p>We are seeking a <strong>Senior Data Engineer </strong>with strong expertise in Python to design, build, and enhance our data platform utilizing AWS and Snowflake. As a technical reference within the team, you will contribute to architectural decisions while ensuring data quality, reliability, and governance. This role involves developing production-grade Python solutions, including integration",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://job-boards.greenhouse.io/encora10/jobs/[telefone removido]?gh_src=40zt3nof7us&Gh_src=e29d71301us&t=3253f722teu&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T20:37:13.582-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T02:20:47.350-03:00"
+   },
+   {
+    "id": 176942,
+    "title": "Analista de Qualidade de Software Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Insi"
+    },
+    "description": "<p><strong>Atribuições Principais</strong></p>\n<p>▪ Liderar o ciclo completo de testes (funcionais, regressão, integração e UAT) com foco em aplicações web enterprise.</p>\n<p>▪ Documentar cenários, gerenciar casos de teste e reportar bugs de forma detalhada para garantir rastreabilidade e visibilidade total.</p>\n<p>▪ Analisar e testar APIs REST, fluxos de trabalho e validação de dados em ambiente ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://insi.jobs.recrut.ai/vagas/job/FE6XRR?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T14:35:54.333-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-17T02:10:40.686-03:00"
+   },
+   {
+    "id": 177002,
+    "title": "Prompt Engineer Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Asaas"
+    },
+    "description": "<p>Como Prompt Engineer Pleno, você vai construir, orquestrar e escalar agentes de IA para atender todos os produtos de seguros, cuidando da inteligência e da qualidade deles no dia a dia. Você atuará em uma unidade de negócio acelerada, transformando o jeito que os times trabalham em fluxos, instruções e raciocínios claros para que os agentes operem com consistência e escala.</p><h2>Responsabilid",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://asaas.gupy.io/job/eyJqb2JJZCI6MTMwMTQzNjcsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T22:04:15.803-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Vivência prática com automação low-code e experiência real montando fluxos e integrações em ferramentas como n8n ou plataformas similares de orquestração"
+     },
+     {
+      "description": "Experiência em Engenharia de Prompt e LLMs construindo com IA generativa na prática"
+     },
+     {
+      "description": "Base técnica com lógica de programação, alguma linguagem como Python ou JavaScript, e APIs"
+     }
+    ],
+    "updatedAt": "2026-12-16T22:04:18.240-03:00"
+   },
+   {
+    "id": 176994,
+    "title": "Desenvolvedor Front-end React",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Grupo FCamara"
+    },
+    "description": "<p>Estamos em busca de um Desenvolvedor Front-end Sênior para compor um time altamente técnico, com foco em desenvolvimento de projetos estratégicos. Você atuará com autonomia e participação ativa em decisões técnicas e arquiteturais, causando impacto real no negócio com desafios constantes.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e manter aplicações Front-end responsivas e escaláveis uti",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://fcamara.gupy.io/job/eyJqb2JJZCI6MTMwNDI0MzksInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T22:02:19.385-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida com React, VueJS e Vuex em ambientes produtivos"
+     },
+     {
+      "description": "Domínio de JavaScript (ES6+), HTML5 e CSS3/SASS"
+     },
+     {
+      "description": "Experiência no desenvolvimento de WebApps responsivas e PWAs"
+     }
+    ],
+    "updatedAt": "2026-12-16T22:02:21.901-03:00"
+   },
+   {
+    "id": 176991,
+    "title": "Engenheiro de Software Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CERC"
+    },
+    "description": "<p>A CERC atua na transformação da infraestrutura do mercado financeiro brasileiro com uma plataforma tecnológica 100% cloud de alta escala, processando volumes expressivos de transações em tempo real. Buscamos um(a) Engenheiro(a) de Software para desenvolver microsserviços de alto throughput e disponibilidade em ambiente Cloud Native, integrando um time de engenharia focado em autonomia técnica e",
+    "city": "São Paulo",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://cerc.inhire.app/vagas/f9762798-fc6f-4a70-a6a8-eefcf0a2aa11/engenheiroa-de-software-senior",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T22:01:41.869-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Mais de 5 anos de experiência como Desenvolvedor Backend"
+     },
+     {
+      "description": "Experiência sólida com Cloud Computing, preferencialmente Google Cloud Platform (GCP)"
+     },
+     {
+      "description": "Experiência comprovada desenvolvendo e operando aplicações distribuídas de alta volumetria e throughput"
+     }
+    ],
+    "updatedAt": "2026-12-16T22:01:44.059-03:00"
+   },
+   {
+    "id": 176977,
+    "title": "Desenvolvedor Salesforce Junior/Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Air Company"
+    },
+    "description": "<p>A AI/R Company é um ecossistema global de tecnologia focado em transformação digital, desenvolvimento de software, dados, inteligência artificial, cloud e plataformas de negócios, desenvolvendo soluções inovadoras para clientes de diferentes segmentos.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e customizar soluções em Sales Cloud e Service Cloud, atuando de forma hands-on em todo o ciclo",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://aircompany.gupy.io/job/eyJqb2JJZCI6MTMwNDE0MDgsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:04:33.260-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência prática como desenvolvedor Salesforce"
+     },
+     {
+      "description": "Domínio de Apex, SOQL/SOSL e Lightning Web Components (LWC)"
+     },
+     {
+      "description": "Experiência em projetos de Sales Cloud e Service Cloud"
+     }
+    ],
+    "updatedAt": "2026-12-16T20:25:26.188-03:00"
+   },
+   {
+    "id": 176979,
+    "title": "Desenvolvedor(a) Full Stack",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Ativa GR"
+    },
+    "description": "<p>A Ativa GR busca um(a) Desenvolvedor(a) Full Stack para atuar em um projeto estratégico de tecnologia voltado para automação de processos, sistemas internos e novos desenvolvimentos, em colaboração com os times de Tecnologia, Produto e Dados.</p><h2>Responsabilidades</h2><ul><li>Desenvolver automações de processos e conduzir projetos de automação de ponta a ponta.</li><li>Desenvolver, evoluir e",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://ativagr.gupy.io/job/eyJqb2JJZCI6MTMwNDEwODUsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T20:19:03.893-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência profissional com desenvolvimento Full Stack"
+     },
+     {
+      "description": "Conhecimento em .NET"
+     },
+     {
+      "description": "Conhecimento em Python"
+     }
+    ],
+    "updatedAt": "2026-12-16T20:19:05.851-03:00"
+   },
+   {
+    "id": 176978,
+    "title": "Desenvolvedor Full Stack Java Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Join Tecnologia"
+    },
+    "description": "<p>A Join está em busca de uma Pessoa Desenvolvedora Fullstack Java PL para integrar um time focado em qualidade, processos criativos e desenvolvimento ágil, trabalhando no desenvolvimento, manutenção e evolução de sistemas corporativos baseados em tecnologias Java.</p><h2>Responsabilidades</h2><ul><li>Desenvolver, manter e evoluir sistemas corporativos baseados em tecnologia Java, garantindo qual",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jointecnologia.gupy.io/job/eyJqb2JJZCI6MTMwNDEyNTIsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:04:58.691-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Curso superior completo na área de Tecnologia da Informação ou áreas correlatas."
+     },
+     {
+      "description": "Experiência mínima de 4 (quatro) anos desempenhando funções de desenvolvimento de aplicações web utilizando tecnologias JAVA."
+     },
+     {
+      "description": "Conhecimento em princípios e práticas de desenvolvimento ágil, incluindo Scrum, Kanban e Extreme Programming (XP)."
+     }
+    ],
+    "updatedAt": "2026-12-16T18:05:01.078-03:00"
+   },
+   {
+    "id": 163063,
+    "title": "Analista Desenvolvedor Sênior Fullstack",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Spread Tecnologia"
+    },
+    "description": "<p>A Spread Tecnologia busca um Analista Desenvolvedor Sênior Fullstack para atuar no desenvolvimento, suporte, manutenção, configuração e implantação de produtos de software utilizando Java e Angular.</p><h2>Responsabilidades</h2><ul><li>Desenvolver, dar suporte, realizar manutenção, configurar e implantar produtos de software, seguindo as práticas e padrões determinados</li><li>Realizar configur",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://spread.gupy.io/job/eyJqb2JJZCI6MTI1MDEyMzYsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-09-16T20:56:53.690-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência no desenvolvimento de sistemas back-end em Java"
+     },
+     {
+      "description": "Experiência no desenvolvimento de sistemas front-end em Angular"
+     },
+     {
+      "description": "Experiência no desenvolvimento de sistemas usando SpringBoot"
+     }
+    ],
+    "updatedAt": "2026-12-16T18:04:44.958-03:00"
+   },
+   {
+    "id": 176975,
+    "title": "Especialista de Engenharia de Software - Foco em Negócios Agro",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Sicredi"
+    },
+    "description": "<p>Buscamos uma pessoa especialista em Engenharia de Software para atuar como referência técnica no Sicredi, apoiando os times na construção de soluções robustas, escaláveis e alinhadas às necessidades dos Negócios Agro. Você terá um papel estratégico na evolução da arquitetura de software, no fortalecimento das práticas de engenharia e no desenvolvimento da maturidade técnica das equipes, utiliza",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://sicredi.gupy.io/job/eyJqb2JJZCI6MTI5MDA0NTcsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:04:06.065-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência em desenvolvimento backend e frontend"
+     },
+     {
+      "description": "Experiência avançada com Apache Kafka (arquitetura, tuning e alta disponibilidade)"
+     },
+     {
+      "description": "Domínio de linguagens JVM (Java, Kotlin ou Scala) e práticas de otimização/performance"
+     }
+    ],
+    "updatedAt": "2026-12-16T18:04:08.406-03:00"
+   },
+   {
+    "id": 176974,
+    "title": "Consultor PTP Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "THERA CONSULTING"
+    },
+    "description": "<p>A Thera Consulting busca um Consultor PTP Sênior para atuar em projetos focados nos processos Procure to Pay (PTP) e nas soluções Oracle Fusion e Oracle Redwood UX.</p><h2>Responsabilidades</h2><ul><li>Atuar com os módulos e soluções Purchasing, Receiving, Self Service Procurement, Sourcing, Supplier Model, Supplier Portal e Supplier Qualification</li><li>Identificar impactos funcionais decorre",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/thera-consulting/vacancy/170962-consultor-ptp-senior?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:03:52.626-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida com os processos Procure to Pay (PTP)"
+     },
+     {
+      "description": "Conhecimento funcional e experiência prática nos módulos Purchasing, Receiving, Self Service Procurement, Sourcing, Supplier Model, Supplier Portal e Supplier Qualification"
+     },
+     {
+      "description": "Experiência com Oracle Redwood UX e as novas telas aplicadas ao Oracle Fusion"
+     }
+    ],
+    "updatedAt": "2026-12-16T18:03:55.670-03:00"
+   },
+   {
+    "id": 176973,
+    "title": "Desenvolvedor Salesforce Marketing Cloud",
+    "companyDisplayName": null,
+    "company": {
+     "name": "THERA CONSULTING"
+    },
+    "description": "<p>Estamos em busca de um Desenvolvedor Salesforce Marketing Cloud para atuar de forma remota em projetos desafiadores com foco em automação de marketing e desenvolvimento na plataforma Salesforce.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e implementar campanhas de e-mail, journeys e automações no SFMC.</li><li>Criar templates de e-mail responsivos e dinâmicos utilizando AMPscript, HTML/CS",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/thera-consulting/vacancy/170965-desenvolvedor-salesforce-marketing-cloud?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:03:40.645-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Graduação em TI, Ciência da Computação ou área equivalente"
+     },
+     {
+      "description": "Mais de 5 anos de experiência em TI"
+     },
+     {
+      "description": "Mínimo de 3 anos de experiência com Salesforce Marketing Cloud"
+     }
+    ],
+    "updatedAt": "2026-12-16T18:03:43.623-03:00"
+   },
+   {
+    "id": 176968,
+    "title": "Desenvolvedor(a) ServiceNow Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Deloitte"
+    },
+    "description": "<p>A Deloitte busca Desenvolvedor(a) ServiceNow Pleno para atuar em sua equipe de tecnologia, participando da sustentação, evolução e desenvolvimento de soluções na plataforma ServiceNow.</p><h2>Responsabilidades</h2><ul><li>Conhecer, documentar e atualizar os scripts de atendimento e documentações das aplicações ServiceNow.</li><li>Dominar os processos de atendimento de equipe de TI.</li><li>Exec",
+    "city": "São Paulo",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://deloitte.inhire.app/vagas/c3edee23-8dd7-496f-a373-1e568c7285dd/desenvolvedora-servicenow-plenoor-brasil",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:02:37.822-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Graduação em curso de nível superior na área de Tecnologia da Informação, ou conclusão de curso superior acompanhado de certificado de pós-graduação na área de TI de no mínimo 360 horas"
+     },
+     {
+      "description": "Experiência comprovada de no mínimo 2 anos como Desenvolvedor, Analista de Sistemas ou cargo correlato com a plataforma ServiceNow"
+     },
+     {
+      "description": "Certificação CSA"
+     }
+    ],
+    "updatedAt": "2026-12-16T18:02:40.212-03:00"
+   },
+   {
+    "id": 176962,
+    "title": "Desenvolvedor(a) ServiceNow Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Deloitte"
+    },
+    "description": "<p>A Deloitte busca Desenvolvedor(a) ServiceNow Sênior para atuar no time de ServiceNow, integrando a maior organização de serviços profissionais do mundo em um ambiente colaborativo e focado em impacto positivo.</p><h2>Responsabilidades</h2><ul><li>Conhecer, documentar e atualizar os scripts de atendimento e documentações das aplicações ServiceNow</li><li>Dominar os processos de atendimento de eq",
+    "city": "Recife",
+    "state": "PE",
+    "type": "hybrid",
+    "externalLink": "https://deloitte.inhire.app/vagas/b2f5bbd7-5176-4fd7-952c-4aea538d3565/desenvolvedora-servicenow-senior-or-brasil",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T18:01:20.877-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Graduação em curso de nível superior na área de Tecnologia da Informação, ou conclusão de qualquer curso de nível superior acompanhado de certificado de curso de pós-graduação na área de Tecnologia da"
+     },
+     {
+      "description": "Certificação CSA"
+     },
+     {
+      "description": "Certificação CAD / CIS"
+     }
+    ],
+    "updatedAt": "2026-12-16T18:01:23.281-03:00"
+   },
+   {
+    "id": 176951,
+    "title": "Desenvolvedor(a) Genesys Cloud Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Vonbz"
+    },
+    "description": "<p>Desenvolvedor(a) Genesys Cloud Pleno atuando no desenvolvimento e sustentação de jornadas inteligentes de atendimento omnichannel, construindo fluxos de voz e texto e realizando integrações da plataforma Genesys Cloud com sistemas corporativos. Você trabalhará com Genesys Cloud CX, Architect, Data Actions, APIs REST, Node.js ou Python em projetos de grande escala na área de tecnologia.</p><h2>R",
+    "city": "São Paulo",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://vonbz.inhire.app/vagas/17e9571d-e5a8-4bfb-bdff-498dce675722/desenvolvedora-genesys-cloud-pleno-or-contact-center-or-hibrido",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T17:58:38.336-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida (2+ anos) atuando no desenvolvimento e configuração da plataforma Genesys Cloud CX"
+     },
+     {
+      "description": "Domínio do Genesys Architect (Inbound/Outbound Call, In-Queue, Digital/Message Flows e Common Modules)"
+     },
+     {
+      "description": "Experiência prática na criação e troubleshooting de Genesys Data Actions e consumo de APIs REST (JSON, OAuth 2.0, Webhooks)"
+     }
+    ],
+    "updatedAt": "2026-12-16T17:58:40.329-03:00"
+   },
+   {
+    "id": 176950,
+    "title": "Senior Software Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Pride Global"
+    },
+    "description": "<p><strong>Professional Level of English Required</strong></p>\n<p><strong>Full Stack Software Engineer (JVM + Ruby/Elixir + React)</strong></p>\n<p><strong>Required stack:</strong> Java or Kotlin, plus Ruby or Elixir and React</p>\n<h3>About the role</h3>\n<p>You'll design and build backend services and internal tools that help our teams work accurately and efficiently. You'll work closely with produ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": null,
+    "isExternalLink": false,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T16:33:15.519-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T16:39:36.898-03:00"
+   },
+   {
+    "id": 176941,
+    "title": "Data Quality Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "INDI Staffing Services"
+    },
+    "description": "<p><strong>Overview of the role</strong></p>\n<p>The Data Quality Engineer will ensure the reliability and integrity of data across the organization's pipelines. This role leads the implementation of automated testing and validation frameworks to detect anomalies and maintain high data standards.</p>\n<p><strong>Key responsibilities</strong></p>\n<p>- Designing and implementing automated data quality",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://www.linkedin.com/jobs/view/[telefone removido]/?",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T14:33:47.623-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "👌 Candidatura simplificada"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T14:34:47.365-03:00"
+   },
+   {
+    "id": 176915,
+    "title": "Pessoa Desenvolvedora Backend C#",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Way2"
+    },
+    "description": "<p>A Way2 busca uma Pessoa Desenvolvedora Backend C# para atuar no coração dos produtos da empresa, desenvolvendo sistemas responsáveis por coletar, processar e disponibilizar dados de milhares de medidores de energia espalhados pelo Brasil.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e manter serviços backend em C# (.NET Framework e .NET Core) voltados à coleta, processamento e persistência ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://way2.inhire.app/vagas/4a00f0b8-7524-4b20-a804-8b796beee12f/pessoa-desenvolvedora-backend-c-plenosenior",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T14:00:02.103-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Formação superior em Ciência da Computação, Engenharia de Software, Sistemas de Informação ou áreas correlatas"
+     },
+     {
+      "description": "Experiência com desenvolvimento backend em .NET Framework e/ou .NET Core"
+     },
+     {
+      "description": "Conhecimento em boas práticas de engenharia de software: testes unitários, SOLID, Clean Code e testes automatizados"
+     }
+    ],
+    "updatedAt": "2026-12-16T14:27:59.292-03:00"
+   },
+   {
+    "id": 176936,
+    "title": "Full Stack Software Developer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Evoluir Recruiter"
+    },
+    "description": "<p>A Evoluir Recruiter busca um Full Stack Software Developer (Pleno) para atuar em cliente provedor de soluções de contato para agências de cobrança, call centers e pequenas empresas, focando em tecnologias de discagem automática, conformidade TCPA, sistemas de telefonia VoIP e rotulagem de números. A equipe é enxuta, valoriza a autonomia e faz uso extensivo de agentes de IA para desenvolvimento.",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/evoluir-recruiter/vacancy/170929-full-stack-software-developer-pleno?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T14:04:51.333-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência de 3 ou mais anos em desenvolvimento profissional de software"
+     },
+     {
+      "description": "Experiência trabalhando e coordenando agentes de codificação de IA em projetos de software substanciais"
+     },
+     {
+      "description": "Familiaridade com técnicas avançadas de teste e verificação, como property-based testing e simulation testing"
+     }
+    ],
+    "updatedAt": "2026-12-16T14:27:15.967-03:00"
+   },
+   {
+    "id": 176886,
+    "title": "Desenvolvedor Fullstack Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "THERA CONSULTING"
+    },
+    "description": "<p>A Thera Consulting busca Desenvolvedor Fullstack Pleno para atuar em projetos remotos com foco em tecnologias modernas de desenvolvimento de software, envolvendo ecossistemas TypeScript, NestJS, Next.js, PostgreSQL e inteligência artificial.</p><h2>Responsabilidades</h2><ul><li>Desenvolver aplicações fullstack escaláveis utilizando TypeScript, NestJS e Next.js</li><li>Implementar rotinas em ban",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/thera-consulting/vacancy/170878-desenvolvedores-fullstack-pleno?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T09:57:34.849-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Disponibilidade imediata"
+     },
+     {
+      "description": "Experiência com TypeScript, NestJS e Next.js (App Router)"
+     },
+     {
+      "description": "Experiência com PostgreSQL com Prisma, Redis e BigQuery"
+     }
+    ],
+    "updatedAt": "2026-12-16T14:26:03.196-03:00"
+   },
+   {
+    "id": 176932,
+    "title": "Especialista WMS",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Jump"
+    },
+    "description": "<p>A Jump busca um(a) Especialista WMS para atuar remotamente em projetos de tecnologia voltados para a área de logística, realizando implantações, rollouts e levantamento de requisitos em parceria com equipes de engenharia de software.</p><h2>Responsabilidades</h2><ul><li>Realizar levantamento de requisitos com a área de negócio de logística</li><li>Mapear, elaborar e documentar processos logísti",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jump.inhire.app/vagas/c375fb3b-5afd-45c2-b0e7-2ea43896f268/especialista-wms",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T14:03:59.108-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência com Oracle Warehouse Management Oracle WMS"
+     },
+     {
+      "description": "Experiência sólida com operações de armazenagem e logística (Recebimento, Putaway, Picking, Inventário, Expedição)"
+     },
+     {
+      "description": "Experiência com desenho de fluxos operacionais"
+     }
+    ],
+    "updatedAt": "2026-12-16T14:04:00.980-03:00"
+   }
+  ]
+ },
+ "p2": {
+  "meta": {
+   "total": 1890,
+   "per_page": 50,
+   "current_page": 2,
+   "last_page": 38
+  },
+  "data": [
+   {
+    "id": 171368,
+    "title": "Desenvolvedor Especialista .NET / C#",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Vonbz"
+    },
+    "description": "<p>A Vonbz busca um Desenvolvedor Especialista .NET / C# para atuar de forma remota em um cliente do segmento de Mídia e Tecnologia (MediaTech), operando uma plataforma digital de engajamento e benefícios com arquitetura moderna e de alto impacto.</p><h2>Responsabilidades</h2><ul><li>Dar direcionamento técnico ao time de desenvolvimento, garantindo qualidade, consistência e escalabilidade das solu",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://vonbz.inhire.app/vagas/914585e1-8c0c-40df-9d02-1f516a1fb8a9/desenvolvedor-especialista-net-c-or-remoto-or-pj-or-media-tech",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-11-13T14:20:39.853-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Sólida experiência como Desenvolvedor Sênior ou Especialista, atuando com .NET / C#"
+     },
+     {
+      "description": "Forte conhecimento em arquitetura de software, incluindo Microserviços, CQRS, SOLID e DDD"
+     },
+     {
+      "description": "Experiência com cloud computing (Azure e/ou AWS)"
+     }
+    ],
+    "updatedAt": "2026-12-16T14:02:45.793-03:00"
+   },
+   {
+    "id": 157878,
+    "title": "Desenvolvedor .NET / C# Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Vonbz"
+    },
+    "description": "<p>A Vonbz busca um(a) Desenvolvedor(a) .NET / C# Sênior para atuar em um cliente do segmento de mídia e tecnologia, participando do desenvolvimento de uma plataforma digital de engajamento e benefícios de alto impacto.</p><h2>Responsabilidades</h2><ul><li>Dar direcionamento técnico ao time de desenvolvimento, garantindo qualidade, consistência e escalabilidade das soluções.</li><li>Desenhar a arq",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://vonbz.inhire.app/vagas/59c2d543-72f2-429c-8d09-3ef179c014d2/desenvolvedora-net-c-senior-or-remotoor-pjor-media-tech",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-08-05T18:58:24.456-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Sólida experiência como Tech Lead ou Desenvolvedor(a) Sênior, atuando com .NET / C#"
+     },
+     {
+      "description": "Forte conhecimento em arquitetura de software, incluindo Microserviços, CQRS, SOLID e DDD"
+     },
+     {
+      "description": "Experiência com cloud computing (Azure e/ou AWS)"
+     }
+    ],
+    "updatedAt": "2026-12-16T14:01:05.268-03:00"
+   },
+   {
+    "id": 170847,
+    "title": "Tech Lead .NET / C#",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Vonbz"
+    },
+    "description": "<p>A Vonbz busca um Tech Lead especialista em .NET / C# para atuar em projeto estratégico no segmento de Mídia e Tecnologia (MediaTech), em uma plataforma digital de engajamento e benefícios com arquitetura moderna e escalável.</p><h2>Responsabilidades</h2><ul><li>Dar direcionamento técnico ao time de desenvolvimento, garantindo qualidade, consistência e escalabilidade das soluções.</li><li>Desenh",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://vonbz.inhire.app/vagas/48536455-11c5-4aa9-942a-e9acf0047d31/tech-lead-or-net-c-or-remoto-or-pj-or-media-tech",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-11-11T14:17:32.611-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Sólida experiência como Tech Lead ou Desenvolvedor(a) Sênior, atuando com .NET / C#"
+     },
+     {
+      "description": "Forte conhecimento em arquitetura de software, incluindo Microserviços, CQRS, SOLID e DDD"
+     },
+     {
+      "description": "Experiência com cloud computing (Azure e/ou AWS)"
+     }
+    ],
+    "updatedAt": "2026-12-16T13:59:49.239-03:00"
+   },
+   {
+    "id": 176911,
+    "title": "Developer Specialist (Plataforma de IA)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Dock"
+    },
+    "description": "<p>A Dock busca um Developer Specialist para atuar na sua Plataforma de IA, responsável por criar, operar e consumir agentes de IA com governança empresarial, garantindo execução auditável, confiável e escalável em uma plataforma que já está em produção.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e evoluir o backend de execução de agentes e as APIs públicas e administrativas da plataforma.</",
+    "city": "Barueri",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://dock.inhire.app/vagas/38bd9b88-fd62-48e9-a8be-687b6e88b0da/developer-specialist-plataforma-de-ia",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:58:59.141-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sólida em backend Python assíncrono (asyncio, SQLAlchemy, Postgres)"
+     },
+     {
+      "description": "Conforto com frontend TypeScript/React (Next.js)"
+     },
+     {
+      "description": "Experiência com orquestração de agentes/LLM (LangGraph, LangChain ou similar) em produção"
+     }
+    ],
+    "updatedAt": "2026-12-16T13:59:01.654-03:00"
+   },
+   {
+    "id": 176907,
+    "title": "Tech/Product Leader (Plataforma de IA)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Dock"
+    },
+    "description": "<p>A Dock está buscando um(a) Tech/Product Leader para atuar na plataforma interna de inteligência artificial, sendo o(a) dono(a) técnico(a) e de produto responsável por criar, operar e consumir agentes de IA com governança empresarial. A posição exige atuação no modelo player-coach, utilizando inteligência artificial como eixo central e sistema operacional de trabalho para multiplicar o output do",
+    "city": "Barueri",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://dock.inhire.app/vagas/125414e6-b5d6-4fbe-be34-160ea7501199/techproduct-leader-plataforma-de-ia",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:58:06.096-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sênior em engenharia de plataforma ou produtos internos de plataforma, em ambientes com múltiplos serviços"
+     },
+     {
+      "description": "Execução comprovada com resultados quantificáveis em cargos anteriores"
+     },
+     {
+      "description": "Histórico de ownership técnico e de produto de um sistema em que definiu visão e arquitetura"
+     }
+    ],
+    "updatedAt": "2026-12-16T13:58:08.238-03:00"
+   },
+   {
+    "id": 176903,
+    "title": "Growth Engineer ",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Hire Hangar Global"
+    },
+    "description": "<p><strong>What You'll Do</strong></p>\n<ul>\n  <li>Own a new domain from zero to one: ship the site, then grow its organic traffic, rankings, AI citations and domain authority.</li>\n  <li>Design, build, and launch agentic AI tools and workflows that drive growth, such as programmatic SEO, content at scale, and link-building outreach.</li>\n  <li>Develop AEO and SEO solutions that improve visibility ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.ashbyhq.com/hirehangar/a64fdef3-fd41-4533-81a6-cc211c17a7cb/application?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:40:45.477-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "💵  Pagamento em moeda estrangeira"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T13:42:38.614-03:00"
+   },
+   {
+    "id": 176902,
+    "title": "Lead Data Engineer ",
+    "companyDisplayName": null,
+    "company": {
+     "name": "BEES Brasil"
+    },
+    "description": "<p>&nbsp;<strong>What You'll Do</strong></p>\n<ul>\n  <li>Develop, implement, and operationalize the strategic roadmap for the data platform, translating long-term architectural vision into executable initiatives and measurable outcomes;</li>\n  <li>Build and evolve Lakehouse, ETL, streaming, and MDM capabilities, lead modernization programs, and drive the delivery of scalable data products and platf",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://www.linkedin.com/jobs/view/[telefone removido]/?",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:28:03.513-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "👌 Candidatura simplificada"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T13:29:15.705-03:00"
+   },
+   {
+    "id": 176901,
+    "title": "Intermediate Data Engineer ",
+    "companyDisplayName": null,
+    "company": {
+     "name": "BEES Brasil"
+    },
+    "description": "<p><strong>What You'll Do</strong></p>\n<ul>\n  <li>Own high-visibility FinOps and data initiatives tied to the company's most strategic KPIs.</li>\n  <li>Drive company-wide cost performance with an Excellence in the Means mindset, ensuring disciplined execution, sustainable efficiency, and measurable impact.</li>\n  <li>Lead optimization programs across Databricks workloads, pipelines, clusters, and ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://www.linkedin.com/jobs/view/[telefone removido]/?",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:26:09.228-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "👌 Candidatura simplificada"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T13:27:39.125-03:00"
+   },
+   {
+    "id": 176900,
+    "title": "Tech Lead (.NET / Angular)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/6e390196-0d65-4df1-8b16-15178d512d49?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:24:48.755-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T13:24:49.847-03:00"
+   },
+   {
+    "id": 176890,
+    "title": "Endpoint Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "BETBY"
+    },
+    "description": "<p><strong>TECH STACK</strong></p>\n<ul>\n  <li>MDM and Workplace Management: ManageEngine Endpoint Central MSP, Zero-Touch Deployment, Apple Business Manager, corporate browser profiles</li>\n  <li>Security and Encryption: FileVault, BitLocker, SDP / ZTNA</li>\n  <li>Network and Office Infrastructure: Aruba access points, routers, switches, Wi-Fi access points, printers, multimedia equipment</li>\n  <",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://www.linkedin.com/jobs/view/[telefone removido]/?",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:19:13.647-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "👌 Candidatura simplificada"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T13:20:38.618-03:00"
+   },
+   {
+    "id": 176891,
+    "title": "AI Solution Architect",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CI&T"
+    },
+    "description": "<p>At CI&amp;T, we help large enterprises transform the potential of AI into real business impact with AI Deployment, AI-native execution, and tech-integrated business solutions.</p>\n<p>With 30 years of experience in technological transformation, we accelerate innovation with expertise in Agentic SDLC, Application modernization, Data &amp; AI, Martech and Business strategy.</p>\n<p>We are 8,000 CI&",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/ciandt/b8dbc710-7c03-477b-a732-e9ba5b906d37?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T13:19:24.652-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-16T13:19:27.010-03:00"
+   },
+   {
+    "id": 176885,
+    "title": "Desenvolvedor Backend Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "THERA CONSULTING"
+    },
+    "description": "<p>A THERA CONSULTING busca Desenvolvedores Backend Sênior com disponibilidade imediata para atuar remotamente em um projeto com período estimado de 03 a 06 meses, com possibilidade de prorrogação.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e manter aplicações backend utilizando TypeScript e NestJS</li><li>Trabalhar com bancos de dados, cache e analytics como PostgreSQL, Prisma, Redis e BigQ",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/thera-consulting/vacancy/170879-desenvolvedores-backend-senior?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-16T09:57:22.059-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência com TypeScript"
+     },
+     {
+      "description": "Experiência com NestJS"
+     },
+     {
+      "description": "Experiência com Next.js (App Router)"
+     }
+    ],
+    "updatedAt": "2026-12-16T09:57:25.135-03:00"
+   },
+   {
+    "id": 176831,
+    "title": "Senior Data Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Lemon.io"
+    },
+    "description": "<p>Because companies trust our vetting, applying through <a href=\"https://lemon.io/for-developers/?utm_source=workingnomads&amp;utm_medium=job_ad&amp;utm_campaign=supply_en_de_clients_nov_2026_job_ad\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">Lemon.io</a> is often a shortcut. You get to the client faster than going through their full hiring process on your own.</p>\n<p><strong>What you get",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://lemon.io/for-developers/?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:47:12.878-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:13:30.923-03:00"
+   },
+   {
+    "id": 176832,
+    "title": "Senior React Full-stack Developer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Lemon.io"
+    },
+    "description": "<p>Because companies trust our vetting, applying through <a href=\"https://lemon.io/for-developers/?utm_source=workingnomads&amp;utm_medium=job_ad&amp;utm_campaign=supply_en_react_node/python/golang_dec_2026_job_ad\" rel=\"nofollow noopener noreferrer\" target=\"_blank\">Lemon.io</a> is often a shortcut. You get to the client faster than going through their full hiring process on your own.</p>\n<p><stron",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://lemon.io/for-developers/?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:48:58.396-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:13:11.439-03:00"
+   },
+   {
+    "id": 176833,
+    "title": "Senior Vue Developer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Lemon.io"
+    },
+    "description": "<p><strong>What you get</strong></p>\n<ul>\n  <li>Competitive rate, based on your seniority and skills</li>\n  <li>We find the projects. No client hunting or rate negotiations. We match you manually based on your skills and preferences.</li>\n  <li>Flexible schedule. Work async or with a small overlap with the team’s hours.</li>\n  <li>No micromanagement, no screen trackers</li>\n  <li>Direct work with ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://lemon.io/for-developers/?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:49:50.701-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:12:50.359-03:00"
+   },
+   {
+    "id": 176861,
+    "title": "Senior Mobile Software Engineer, Quality Engineering",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Airbnb"
+    },
+    "description": "<p>The Quality Engineering team helps Airbnb build high-quality software efficiently. We enable Airbnb engineers to build highly testable systems by building and using tools leveraging AI. We own and continuously improve product test cases, automation coverage, test automation tools, environments, frameworks. We navigate Airbnb's massive codebase identifying weak spots, and help design and impleme",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://careers.airbnb.com/positions/7453190/?gh_jid=7453190?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:58:11.455-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:11:48.475-03:00"
+   },
+   {
+    "id": 176867,
+    "title": "Senior Software Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Airbnb"
+    },
+    "description": "<p>The Service Tools team’s mission is to enable Airbnb backend developers to develop, test, and maintain their code quickly and reliably. This team is responsible for the standard development lifecycle for service owners—everything from AI Integration for service development, to how integration tests work, to building services for deployment. This represents Airbnb’s largest cohort of developers,",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://careers.airbnb.com/positions/8024057/?gh_jid=8024057&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:59:21.062-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:11:24.207-03:00"
+   },
+   {
+    "id": 176875,
+    "title": "Senior AI Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Jeeves"
+    },
+    "description": "<p><strong>What You'll Do:</strong></p>\n<p><strong>Own AI Workflows End to End</strong></p>\n<ul>\n  <li>Design agentic and LLM-based systems that combine extraction, retrieval, reasoning, and tool use to complete multi-step work, with clear human-in-the-loop points</li>\n  <li>Write the design docs, make the build-vs-buy and model choices, and set the success metrics for each workflow you own</li>\n<",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/tryjeeves/b293a996-baf1-453d-9883-75854c0072d0?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T22:00:55.940-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:10:44.257-03:00"
+   },
+   {
+    "id": 176879,
+    "title": "Forward Deployed Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Jeeves"
+    },
+    "description": "<p><strong>What You'll Do:</strong></p>\n<p><strong>Write Production Code</strong></p>\n<ul>\n  <li>Write production code to support our largest customers&nbsp;</li>\n  <li>Ship mission critical features to help customers achieve their goals&nbsp;</li>\n</ul>\n<p><strong>Technical Ownership of Strategic Accounts</strong></p>\n<ul>\n  <li>Own the technical side of onboarding for strategic accounts, from th",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://www.workingnomads.com/job/go/2097253/?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T22:02:03.950-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:10:20.620-03:00"
+   },
+   {
+    "id": 176880,
+    "title": "Senior Backend Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Jeeves"
+    },
+    "description": "<p>&nbsp;<strong>What You'll Do:Backend Engineering</strong></p>\n<ul>\n  <li>Design, build, and maintain scalable, reliable backend services that process financial transactions and serve Jeeves customers across 20+ countries.</li>\n  <li>Write clean, testable, production-quality code in Go, Python, or Node.js/TypeScript; participate actively in design and code reviews.</li>\n  <li>Build and consume R",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/tryjeeves/6cfaf109-e538-45cd-bd0f-ed0bc360fc7f?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T22:03:00.114-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:09:18.967-03:00"
+   },
+   {
+    "id": 176881,
+    "title": "Application Security Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Jeeves"
+    },
+    "description": "<p><strong>What You'll Do:</strong></p>\n<ul>\n  <li>Own and mature the AppSec program end-to-end — from ad hoc reviews today to production-grade, repeatable controls.</li>\n  <li>Run threat modeling and secure design reviews for new features, APIs, microservices, and vendor/third-party integrations.</li>\n  <li>Perform code reviews and targeted testing against the OWASP Top 10 and API Security Top 10",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.lever.co/tryjeeves/650736f8-85d2-4da8-adab-a5f59d4e8300?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T22:03:43.701-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T22:05:00.068-03:00"
+   },
+   {
+    "id": 176869,
+    "title": "Pessoa Desenvolvedora Sênior (Back-end)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Quality Digital"
+    },
+    "description": "<p>A Quality Digital busca Profissional Back-end Sênior com sólida experiência em desenvolvimento C#/.NET, atuando em projetos web, APIs REST, microsserviços e soluções em nuvem (AWS/Azure) para potencializar negócios de clientes através de soluções inovadoras.</p><h2>Responsabilidades</h2><ul><li>Desenvolver e evoluir aplicações back-end, garantindo escalabilidade, segurança e alta disponibilidad",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://qualitydigital.gupy.io/job/eyJqb2JJZCI6MTMwMTk1MjYsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:59:36.695-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Formação superior em Ciência da Computação, Engenharia de Software, Sistemas de Informação, Engenharia da Computação ou áreas correlatas"
+     },
+     {
+      "description": "Experiência sólida em desenvolvimento de software em nível sênior (5+ anos de atuação profissional), com forte experiência em aplicações back-end, APIs e integrações"
+     },
+     {
+      "description": "Experiência com desenvolvimento C#/.NET, .NET Core, APIs REST e arquiteturas orientadas a serviços"
+     }
+    ],
+    "updatedAt": "2026-12-15T21:59:38.704-03:00"
+   },
+   {
+    "id": 176868,
+    "title": "Especialista de Desenvolvimento",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Quality Digital"
+    },
+    "description": "<p>A Quality Digital busca um Especialista de Desenvolvimento de TI para atuar na projeção, desenvolvimento e evolução de soluções tecnológicas com foco em qualidade, segurança e desempenho. O profissional participa da análise de requisitos, definição de arquitetura, criação de sistemas e integrações, além da condução na resolução de problemas complexos e colaboração com equipes multidisciplinares",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://qualitydigital.gupy.io/job/eyJqb2JJZCI6MTMwMTk1NTksInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:59:23.514-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Conhecimento avançado em desenvolvimento de sistemas"
+     },
+     {
+      "description": "Conhecimento avançado em padrões e práticas de frontend e backend"
+     },
+     {
+      "description": "Conhecimento avançado em práticas de segurança e performance para WEB"
+     }
+    ],
+    "updatedAt": "2026-12-15T21:59:24.517-03:00"
+   },
+   {
+    "id": 176864,
+    "title": "Pessoa Desenvolvedora Backend Java/Kotlin Especialista II",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Grupo Boticário"
+    },
+    "description": "<p>Atuação como Pessoa Desenvolvedora Backend Java/Kotlin Especialista no Grupo Boticário, integrando o ecossistema de beleza com foco em e-commerce. A função envolve implementar soluções escaláveis, criar componentes reutilizáveis, otimizar desempenho de aplicações e garantir a qualidade através de testes e boas práticas de engenharia de software.</p><h2>Responsabilidades</h2><ul><li>Implementar ",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://grupoboticario.gupy.io/job/eyJqb2JJZCI6MTMwMDUyMDcsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:58:45.146-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Grande conhecimento em Java, Kotlin, Git, Spring Boot, Design Patterns, SOLID e REST"
+     },
+     {
+      "description": "Conhecimento em testes automatizados, incluindo unitários, integração e e2e"
+     },
+     {
+      "description": "Experiência com ferramentas de observabilidade como New Relic ou Data Dog"
+     }
+    ],
+    "updatedAt": "2026-12-15T21:58:48.014-03:00"
+   },
+   {
+    "id": 176830,
+    "title": "Senior Fullstack Developer (React.js / Node.js)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Proxify"
+    },
+    "description": "<p>We are looking for a Senior Fullstack Developer skilled in React.js and Node.js for one of our clients. You are a perfect candidate if you are growth-oriented, you love what you do, and you enjoy working on new ideas to develop exciting products.<br>\n<br>\n<strong>What we are looking for:</strong></p>\n<ul>\n  <li>5+ years experience as a Fullstack Developer.</li>\n  <li>Backend experience with:\n  ",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://talent.proxify.io/apply?utm_source=weworkremotely&utm_medium=job_posting&utm_campaign=senior_fullstack&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:45:37.460-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T21:46:13.335-03:00"
+   },
+   {
+    "id": 176827,
+    "title": "Senior QA Automation Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Proxify"
+    },
+    "description": "<p>We are looking for a Senior QA Automation Engineer to join one of our high-growth client teams as the primary architect of their quality assurance strategy. In this role, you will move beyond manual validation to build robust, scalable automation frameworks that ensure software reliability at high velocity.</p>\n<p>You will be responsible for the entire testing lifecycle—from defining test strat",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://talent.proxify.io/apply?utm_source=weworkremotely&utm_medium=job_posting&utm_campaign=senior_qa_automation&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:35:00.098-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T21:45:27.801-03:00"
+   },
+   {
+    "id": 176829,
+    "title": "Senior Machine Learning Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Proxify"
+    },
+    "description": "<p>We are looking for a Senior ML engineer for one of our clients. You are a perfect candidate if you are growth-oriented, you love what you do, and you enjoy working on new ideas to develop exciting products and growth features.</p>\n<h4><strong>What we are looking for:</strong></h4>\n<ul>\n  <li>Proven experience in developing machine learning models</li>\n  <li>Strong analytical and problem solving",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://talent.proxify.io/apply?utm_source=weworkremotely&utm_medium=job_posting&utm_campaign=senior_machine_learning&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:44:20.893-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T21:45:02.838-03:00"
+   },
+   {
+    "id": 176828,
+    "title": "Senior DevOps Engineer (Azure)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Proxify"
+    },
+    "description": "<p>We are looking for a Senior Azure DevOps Engineer for one of our clients who would be responsible for ensuring the reliability, security, and scalability of Azure-based systems. You are a perfect candidate if you are growth-oriented, you love what you do, and you enjoy working on new ideas to develop exciting products.</p>\n<h4><strong>What we are looking for:</strong></h4>\n<ul>\n  <li>5+ years o",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://talent.proxify.io/apply?utm_source=weworkremotely&utm_medium=job_posting&utm_campaign=senior_devops_azure&utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T21:37:44.120-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T21:44:02.265-03:00"
+   },
+   {
+    "id": 176814,
+    "title": "Golang Engineer (Cloud/AI Infra)",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Pragmatike"
+    },
+    "description": "<p><strong>About The Role</strong></p>\n<p>Pragmatike is recruiting on behalf of a European deep-tech company building a <strong>decentralized, energy-efficient alternative to traditional cloud providers</strong>. Their platform operates on distributed bare-metal infrastructure with advanced automation, delivering sovereign, high-performance compute for modern workloads.</p>\n<p>We are seeking a<str",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.ashbyhq.com/pragmatike/0de6029f-c892-40ba-a4a7-20ab9a5867d5/application?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T20:29:23.086-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T20:30:42.930-03:00"
+   },
+   {
+    "id": 176812,
+    "title": "Senior SOC Analyst L2",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Pragmatike"
+    },
+    "description": "<p><strong>About The Opportunity</strong></p>\n<p>Pragmatike is recruiting on behalf of a major international organization for a <strong>Security Operations Analyst</strong> to join a global Cybersecurity Operations team.</p>\n<p>You’ll be part of a <strong>24/7 Security Operations Centre (SOC)</strong> responsible for monitoring, detecting, investigating, and responding to cyber threats across ente",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.ashbyhq.com/pragmatike/26e244fd-3cc0-4a04-91b0-dc3d79fea89b/application?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T20:25:33.231-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T20:27:21.904-03:00"
+   },
+   {
+    "id": 176810,
+    "title": "Security Operation Analyst",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Pragmatike"
+    },
+    "description": "<p><strong>About The Opportunity</strong></p>\n<p>Pragmatike is recruiting on behalf of a major international organization for a <strong>Security Operations Analyst</strong> to join a global Cybersecurity Operations team.</p>\n<p>You’ll be part of a <strong>24/7 Security Operations Centre (SOC)</strong> responsible for monitoring, detecting, investigating, and responding to cyber threats across ente",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://jobs.ashbyhq.com/pragmatike/c4277b0d-9744-47b9-88e8-9d355ee70254/application?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T20:23:13.216-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T20:25:04.226-03:00"
+   },
+   {
+    "id": 176808,
+    "title": "Senior QA Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Altura"
+    },
+    "description": "<p><strong>Responsibilities</strong></p>\n<p>We need a senior QA engineer for our system with 5+ years of experience who will be able to do:</p>\n<ul>\n  <li><strong>Unit Testing</strong>\n    <ul>\n      <li>Validate individual functions and calculations.</li>\n      <li>Test business logic and validation rules.</li>\n      <li>Test edge cases, null values, and invalid inputs.</li>\n      <li>Verify erro",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://app.nodi.global/jobs/public/98cd0948-6284-4317-9235-e82c5eed7257?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T20:10:49.694-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T20:10:52.155-03:00"
+   },
+   {
+    "id": 176807,
+    "title": "Senior Performance Test Engineer",
+    "companyDisplayName": null,
+    "company": {
+     "name": "AgileEngine"
+    },
+    "description": "<p><strong>ABOUT THE ROLE</strong><br>\nWe are looking for a <strong>Senior Performance Test Engineer</strong> to build reliable performance testing and reporting for every monthly release of a leading test management platform.<br>\nThe mandatory requirements are senior-level k6 and JavaScript, 4+ years of hands-on performance testing, Grafana dashboards, workload modeling for load, stress, spike, a",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://agileengine.zohorecruit.com/recruit/ViewJob.na?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T20:01:16.445-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T20:02:26.654-03:00"
+   },
+   {
+    "id": 176806,
+    "title": "Software Solution Architect",
+    "companyDisplayName": null,
+    "company": {
+     "name": "EPAM"
+    },
+    "description": "<p><strong>Responsibilities</strong></p>\n<ul>\n  <li>Design and deliver end-to-end architecture solutions aligned to client needs</li>\n  <li>Advise customer-facing teams and project stakeholders with strategic and technical direction</li>\n  <li>Establish and evolve enterprise architecture frameworks, integration approaches, and data models</li>\n  <li>Oversee operational support and uphold service a",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://careers.epam.com/en/vacancy/software-solution-architect-bltpbf30b7ljvfb4x96_en?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T19:58:19.600-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     },
+     {
+      "tag": {
+       "name": "✈️ Vaga internacional"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T19:59:59.918-03:00"
+   },
+   {
+    "id": 176805,
+    "title": "Especialista Backend Go",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Petlove"
+    },
+    "description": "<p><strong>Principais Atividades</strong></p>\n<ul>\n  <li>Assumir a responsabilidade técnica de um domínio da plataforma financeira, conduzindo discovery, desenho de soluções, desenvolvimento, testes, deploy e operação.</li>\n  <li>Tomar decisões técnicas relacionadas ao domínio e documentá-las por meio de design docs e ADRs, alinhando com a liderança técnica as decisões que impactam a plataforma.</",
+    "city": "",
+    "state": "",
+    "type": "remote",
+    "externalLink": "https://petlove.jobs.recrut.ai/job/AYND0M?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T19:51:53.133-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T19:56:00.201-03:00"
+   },
+   {
+    "id": 171678,
+    "title": "Engenheiro de Machine Learning",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Inmetrics"
+    },
+    "description": "<p>A Inmetrics busca Engenheiro de Machine Learning para atuar de forma remota na concepção, desenvolvimento e implementação de soluções de inteligência artificial, machine learning e engenharia de dados. O profissional irá projetar sistemas complexos, colaborar com equipes multidisciplinares e impulsionar a inovação tecnológica da empresa.</p><h2>Responsabilidades</h2><ul><li>Projetar sistemas co",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://inmetrics.gupy.io/job/eyJqb2JJZCI6MTI5MDAzODYsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-11-16T23:25:24.129-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência com Análise de Big Data e compreensão profunda do setor"
+     },
+     {
+      "description": "Experiência com computação na nuvem, arquitetura de dados, orquestração e modelagem"
+     },
+     {
+      "description": "Experiência com desenvolvimento e programação de aplicativos e ciclo de vida de software"
+     }
+    ],
+    "updatedAt": "2026-12-15T18:01:39.345-03:00"
+   },
+   {
+    "id": 171677,
+    "title": "Analista de Engenharia de Software Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Inmetrics"
+    },
+    "description": "<p>A Inmetrics busca Analista de Engenharia de Software Sênior para atuar de forma remota, desenvolvendo e operando soluções tecnológicas de alta escala em um ambiente colaborativo e dinâmico.</p><h2>Responsabilidades</h2><ul><li>Projetar, desenvolver e operar aplicativos de alta escala em todo o stack de engenharia.</li><li>Projetar, desenvolver, testar, implantar, manter e melhorar o software.</",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://inmetrics.gupy.io/job/eyJqb2JJZCI6MTI5MDA0NzEsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-11-16T23:25:08.192-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência avançada em engenharia de software e arquitetura de sistemas"
+     },
+     {
+      "description": "Conhecimento em práticas modernas de desenvolvimento de software como microsserviços e CI/CD"
+     }
+    ],
+    "updatedAt": "2026-12-15T18:01:26.112-03:00"
+   },
+   {
+    "id": 176800,
+    "title": "Analista de Tecnologias Educacionais | Programação e Robótica",
+    "companyDisplayName": null,
+    "company": {
+     "name": "CNA Idiomas"
+    },
+    "description": "<p>Buscamos um(a) Analista de Tecnologias Educacionais com paixão por educação e tecnologia, combinando domínio de robótica educacional e programação com experiência em sala de aula, visão pedagógica e capacidade de transformar conhecimentos técnicos em experiências de aprendizagem relevantes.</p><h2>Responsabilidades</h2><ul><li>Desenvolver, revisar, testar e validar conteúdos e projetos de progr",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://cnaidiomas.gupy.io/job/eyJqb2JJZCI6MTMwMzQxMTksInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T18:00:34.310-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência profissional prévia como professor(a) ou instrutor(a) de programação e robótica educacional, com vivência efetiva em sala de aula"
+     },
+     {
+      "description": "Conhecimento sólido e experiência prática em robótica educacional, eletrônica básica, componentes eletrônicos e microcontroladores"
+     },
+     {
+      "description": "Capacidade de montar, programar, testar e diagnosticar falhas em projetos de robótica, incluindo o uso de instrumentos de medição, como multímetro"
+     }
+    ],
+    "updatedAt": "2026-12-15T18:00:36.843-03:00"
+   },
+   {
+    "id": 176797,
+    "title": "Pessoa desenvolvedora Especialista I (Kotlin/Node.js + React) - OMNI",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Grupo Boticário"
+    },
+    "description": "<p>Atue como Pessoa Desenvolvedora Especialista no ecossistema de beleza do Grupo Boticário, desenvolvendo soluções robustas em fullstack utilizando Kotlin, Node.js e React.</p><h2>Responsabilidades</h2><ul><li>Responsável por desenvolver soluções atuando em diversas camadas de soluções, realizar testes unitários, implantar e monitorar além de garantir a qualidade e boas práticas de programação.</",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://grupoboticario.gupy.io/job/eyJqb2JJZCI6MTMwMzA1NTUsInNvdXJjZSI6InJlbW90YXIifQ==?jobBoardSource=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:59:56.003-03:00",
+    "integrationSource": "gupy",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Perfil Fullstack com atuação em front-end possuindo conhecimento prático em React/React Native e Angular"
+     },
+     {
+      "description": "Conhecimento nas tecnologias core de back-end Kotlin e Node"
+     },
+     {
+      "description": "Experiência em Java, Git, Spring, Design Patterns, SOLID e Restful"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:59:58.547-03:00"
+   },
+   {
+    "id": 176795,
+    "title": "Desenvolvedor Java Sênior",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Digisystem"
+    },
+    "description": "<p>Procuramos Desenvolvedor Java Sênior com sólido histórico em desenvolvimento de sistemas para atuar na criação, manutenção, evolução e integração de aplicações robustas baseadas no ecossistema Java.</p><h2>Responsabilidades</h2><ul><li>Desenvolver, manter, evoluir e integrar aplicações utilizando Java e tecnologias correlatas.</li><li>Garantir a qualidade do código por meio de testes unitários ",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://jobs.recrutei.com.br/digisystem/vacancy/170803-desenvolvedor-java-senior?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:59:29.012-03:00",
+    "integrationSource": "recrutei",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "💼 CLT"
+      }
+     },
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência mínima de 5 anos comprovada em desenvolvimento de sistemas"
+     },
+     {
+      "description": "Conhecimento em IDE Eclipse ou compatível"
+     },
+     {
+      "description": "Experiência com Java 17 (sintaxe moderna, streams, orientação a objetos)"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:59:32.076-03:00"
+   },
+   {
+    "id": 176793,
+    "title": "Senior Software Engineer - Media",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Galaxies"
+    },
+    "description": "<p>A Galaxies busca uma pessoa engenheira de software sênior para atuar na área de Mídia, construindo o Loop e as integrações da plataforma com grandes ecossistemas de publicidade. A empresa é focada em inteligência artificial e criação de Personas Sintéticas para marcas de consumo, operando com arquiteturas modernas baseadas em Python, FastAPI, React, Next, PostgreSQL e Google Cloud Platform.</p>",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://galaxies.inhire.app/vagas/f665494e-8edd-4a6e-8a66-d[telefone removido]9/senior-software-engineer-media",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:59:02.355-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência sênior em desenvolvimento backend com Python e frameworks como FastAPI ou equivalentes"
+     },
+     {
+      "description": "Experiência com desenvolvimento de APIs REST e bancos de dados Postgres"
+     },
+     {
+      "description": "Experiência com consumo e integração de APIs de terceiros lidando com OAuth, rate limits, webhooks e processamento assíncrono"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:59:04.199-03:00"
+   },
+   {
+    "id": 176792,
+    "title": "Consultor SAP SD Sr",
+    "companyDisplayName": null,
+    "company": {
+     "name": "EcomIT"
+    },
+    "description": "<p>A EcomIT busca um(a) Consultor SAP SD Sênior para atuar em projetos de implementação SAP SD, com foco em localização brasileira, processos de vendas, faturamento e integração fiscal, contribuindo com soluções estratégicas para o negócio.</p><h2>Responsabilidades</h2><ul><li>Atuar em implementações, rollouts, testes integrados e suporte pós go-live do SAP SD.</li><li>Configurar e acompanhar proc",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://ecommit.inhire.app/vagas/eb861f4e-6561-44ee-8af6-26c49abf3b75/consultor-sap-sd-sr",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:58:49.477-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência em projetos de implementação SAP SD, com foco em localização Brasil"
+     },
+     {
+      "description": "Conhecimento em processos de vendas, pedidos, contratos, entregas e faturamento"
+     },
+     {
+      "description": "Experiência com determinação de preços, impostos e emissão de NF-e"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:58:51.734-03:00"
+   },
+   {
+    "id": 176790,
+    "title": "Pessoa Desenvolvedora Back-End Java Jr",
+    "companyDisplayName": null,
+    "company": {
+     "name": "ideen"
+    },
+    "description": "<p>Estamos buscando uma Pessoa Desenvolvedora Back-end Java Júnior para atuar em um cliente Ideen: uma grande operação de varejo brasileira com forte presença digital. A vaga é direcionada ao time responsável pelas integrações com marketplaces e canais de venda, atuando na ponte entre a companhia e as principais plataformas de delivery e e-commerce do país com uma stack moderna em Java 21, Spring ",
+    "city": "São Paulo",
+    "state": "SP",
+    "type": "hybrid",
+    "externalLink": "https://ideen.inhire.app/vagas/dd41b8f6-0668-40de-80f2-fc669305d055/pessoa-desenvolvedora-back-end-java-jr",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:58:24.654-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🐥 Júnior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🏢 Vaga híbrida"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Conhecimento de Java e Spring Boot, em projetos acadêmicos ou profissionais"
+     },
+     {
+      "description": "Noções de criação de APIs REST e de consumo de APIs de terceiros"
+     },
+     {
+      "description": "Noções de mensageria (SNS/SQS ou similar), consistência eventual e idempotência"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:58:26.848-03:00"
+   },
+   {
+    "id": 176780,
+    "title": "Senior Forward Deployed Engineer - Activation",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Galaxies"
+    },
+    "description": "<p>A Galaxies busca um(a) Senior Forward Deployed Engineer para atuar no time de Activation, integrando dados e conduzindo novos clientes ao primeiro valor com o uso de Personas Sintéticas de inteligência artificial.</p><h2>Responsabilidades</h2><ul><li>Levar cada cliente da sua carteira à primeira decisão apoiada pela Galaxies em até 30 dias, com dados conectados e personas prontas no prazo.</li>",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://galaxies.inhire.app/vagas/882d8431-0ffe-4777-a489-cdf18eee1b61/senior-forward-deployed-engineer-activation",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:56:04.049-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência prévia em engenharia de software sênior com Python, APIs e SQL, escrevendo código de produção"
+     },
+     {
+      "description": "Experiência com integração de dados, incluindo ETL, formatos variados, validação e qualidade"
+     },
+     {
+      "description": "Experiência em implantação, solutions engineering ou FDE, conduzindo calls técnicas com equipes de TI e negócios"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:56:05.437-03:00"
+   },
+   {
+    "id": 176779,
+    "title": "Desenvolvedor .NET Pleno",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Framework"
+    },
+    "description": "<p>A Framework Digital busca um Desenvolvedor .NET Pleno para integrar o time de cobranças e integrações, atuando com foco na reforma tributária e desenvolvimento de aplicações em ecossistema .NET.</p><h2>Responsabilidades</h2><ul><li>Contribuir para a disponibilidade, estabilidade e evolução contínua das aplicações do ecossistema .NET</li><li>Atuar na sustentação de sistemas legados e na implemen",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://frameworkdigital.inhire.app/vagas/7d19eae7-fd44-49cc-9032-1a1d9b1c4828/desenvolvedor-net-pleno",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:55:51.599-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "♿ PcD"
+      }
+     },
+     {
+      "tag": {
+       "name": "😎 Pleno"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Conhecimento em .NET Framework e .NET Core 6+"
+     },
+     {
+      "description": "Proficiência em codificação com ferramentas de IA, como Copilot, Cursor e Claude"
+     },
+     {
+      "description": "Conhecimento em SQL Server, MongoDB e Redis"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:55:53.904-03:00"
+   },
+   {
+    "id": 176774,
+    "title": "Senior Applied AI Research Engineer - Simulation",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Galaxies"
+    },
+    "description": "<p>A Galaxies busca uma pessoa para atuar como Senior Applied AI Research Engineer na frente de Simulação e agentes do Research Lab. A posição envolve descobrir como simular com agentes o comportamento online de pessoas e públicos, transformando perguntas abertas em experimentos reproduzíveis e levando para o produto o que funciona. É uma oportunidade <em>hands-on</em> para trabalhar com modelos d",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://galaxies.inhire.app/vagas/6308dfae-e6b3-4861-aa19-7264d87ebaed/senior-applied-ai-research-engineer-simulation",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:54:38.701-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência prática com agentes utilizando LLMs (uso de ferramentas, memória, orquestração e agentes que operam navegador ou interface)"
+     },
+     {
+      "description": "Experiência com experimentação de LLMs (baseline, ablação, casos separados para teste e leitura de regressão, custo e latência)"
+     },
+     {
+      "description": "Experiência com avaliação de modelos e agentes (métricas de trajetória, LLM como juiz e calibração contra revisão humana)"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:54:40.734-03:00"
+   },
+   {
+    "id": 176769,
+    "title": "Desenvolvedor C# / .NET | Oracle PL/SQL | Integrações ERP",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Ninecon"
+    },
+    "description": "<p>Buscamos um(a) Consultor(a) Técnico(a) com sólida experiência em desenvolvimento C#/.NET, Oracle PL/SQL e integrações entre sistemas corporativos e ERPs de grande porte para atuar na Source2IT.</p><h2>Responsabilidades</h2><ul><li>Desenvolver, manter e realizar ajustes em aplicações utilizando C# e .NET.</li><li>Realizar manutenção corretiva e evolutiva em integrações existentes.</li><li>Desenv",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://ninecon.inhire.app/source2it/vagas/4b0689f5-1b1a-4299-be81-085568a298ac/desenvolvedor-cnet-or-oracle-plsql-or-integracoes-erp",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:53:34.641-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Conhecimento avançado em C#"
+     },
+     {
+      "description": "Experiência profissional prática, recente e contínua em desenvolvimento .NET"
+     },
+     {
+      "description": "Sólida experiência em desenvolvimento Oracle PL/SQL"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:53:36.797-03:00"
+   },
+   {
+    "id": 176768,
+    "title": "Senior Forward Deployed Engineer - Media Integrations",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Galaxies"
+    },
+    "description": "<p>A Galaxies busca um(a) Senior Forward Deployed Engineer especialista em Media Integrations para atuar na conexão de contas de mídia de clientes (Google Ads, Meta, TikTok e DV360) à plataforma Nexus, transformando integrações em conectores reutilizáveis.</p><h2>Responsabilidades</h2><ul><li>Montar e manter um playbook de acesso por plataforma para os dados de mídia chegarem rapidamente</li><li>T",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://galaxies.inhire.app/vagas/4315b252-be77-4e98-90f0-1f640066fa27/senior-forward-deployed-engineer-media-integrations",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T17:53:21.486-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🧓🏽 Sênior"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Experiência em produção com pelo menos duas destas APIs: Google Ads API, Meta Marketing API, TikTok for Business, DV360 ou CM360"
+     },
+     {
+      "description": "Experiência com integração robusta: OAuth e gestão de tokens, rate limit, paginação, backfill histórico, idempotência e retry seguro"
+     },
+     {
+      "description": "Conhecimento em Python e SQL, com data warehouse (BigQuery ou equivalente)"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:53:23.549-03:00"
+   },
+   {
+    "id": 157746,
+    "title": "Tech Lead",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Galaxies"
+    },
+    "description": "<p>A Galaxies busca uma pessoa Tech Lead para atuar na liderança técnica hands-on da Engenharia e como elo com Produto, acompanhando o dia a dia dos squads, destravando entregas e garantindo impacto de negócio com alta qualidade e confiabilidade. Cerca de 70% do tempo é dedicado ao desenvolvimento de código, code reviews e pareamento, enquanto 30% foca em liderança técnica, respondendo diretamente",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://galaxies.inhire.app/vagas/2ea1124a-55a9-4a1b-be8c-ba3ea467fcac/tech-lead",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-08-04T14:48:03.177-03:00",
+    "integrationSource": "inhire",
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🤝🏽 PJ"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [
+     {
+      "description": "Profundidade backend comprovada em Python (FastAPI), com domínio de concorrência, throughput e custo"
+     },
+     {
+      "description": "Fluência em frontend com React, Next, design system, SSR, estado complexo e integração com APIs REST"
+     },
+     {
+      "description": "Experiência com arquitetura aplicada à velocidade de produto, modelagem de domínio (DDD) e monólito modular versus microserviços"
+     }
+    ],
+    "updatedAt": "2026-12-15T17:52:29.899-03:00"
+   },
+   {
+    "id": 176759,
+    "title": "Programa de Estágio Radix | Geração Desafio 2027",
+    "companyDisplayName": null,
+    "company": {
+     "name": "Radix"
+    },
+    "description": "<h3>Sobre a Radix</h3>\n<p>A primeira coisa que você precisa saber é que aqui você não vai cair na rotina! A Radix desenvolve soluções para empresas de diferentes setores e indústrias. Cada projeto tem suas tecnologias, soluções e prazos, e você terá oportunidade de atuar e experimentar diferentes desafios. Além da nossa atuação pelo Brasil, com escritórios no Rio de Janeiro, em São Paulo e em Belo",
+    "city": null,
+    "state": null,
+    "type": "remote",
+    "externalLink": "https://radix.inhire.app/vagas/5b0e1c77-480f-4f5b-996f-421e5a6f9110/programa-de-estagio-radix-or-geracao-desafio-2027?utm_source=remotar",
+    "isExternalLink": true,
+    "active": true,
+    "expired": false,
+    "createdAt": "2026-12-15T16:35:06.916-03:00",
+    "integrationSource": null,
+    "jobTags": [
+     {
+      "tag": {
+       "name": "🐣 Estágio"
+      }
+     },
+     {
+      "tag": {
+       "name": "💬 Inglês"
+      }
+     },
+     {
+      "tag": {
+       "name": "🌍 100% Remoto"
+      }
+     }
+    ],
+    "jobRequirements": [],
+    "updatedAt": "2026-12-15T16:35:09.309-03:00"
+   }
+  ]
+ }
+}

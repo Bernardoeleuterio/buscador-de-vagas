@@ -94,14 +94,23 @@ _FALSOS_POSITIVOS = [
 ]
 
 
+def familias_do_cargo(cargo: str) -> list[str]:
+    """Famílias que um cargo do perfil ativa: "Desenvolvedor back-end" -> ["desenvolvimento"]."""
+    return [
+        nome for nome, (gatilhos, _) in FAMILIAS.items()
+        if any(contem_termo(limpar(cargo), g) for g in gatilhos)
+    ]
+
+
+def familias_do_perfil(cargos: Sequence[str]) -> set[str]:
+    return {f for cargo in cargos for f in familias_do_cargo(cargo)}
+
+
 def padroes_de_cargo(cargos: Sequence[str]) -> list[str]:
     """Padrões (regex sobre título limpo) que reconhecem os cargos do perfil."""
     padroes: list[str] = []
     for cargo in cargos:
-        familias = [
-            nome for nome, (gatilhos, _) in FAMILIAS.items()
-            if any(contem_termo(limpar(cargo), g) for g in gatilhos)
-        ]
+        familias = familias_do_cargo(cargo)
         if not familias:
             # Cargo que nenhuma família conhece: vale a frase do perfil, por palavra inteira.
             padroes.append(re.escape(limpar(cargo)))
