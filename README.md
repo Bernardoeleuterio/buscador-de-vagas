@@ -3,7 +3,9 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 12 (mensagem diária no Telegram).
+> 🚧 Em desenvolvimento — Etapa 13 (rodar todo dia no GitHub Actions).
+
+[![Buscar vagas](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml/badge.svg)](https://github.com/Bernardoeleuterio/buscador-de-vagas/actions/workflows/buscar-vagas.yml)
 
 ## Como rodar localmente
 
@@ -92,6 +94,29 @@ disser a cidade e o filtro aceitar remoto (pode ser remota).
 
 Os filtros rodam sobre a fila de envio, não na hora de guardar: mudar o perfil vale também para as
 vagas já guardadas.
+
+## Rodando todo dia (GitHub Actions)
+
+O workflow [`.github/workflows/buscar-vagas.yml`](.github/workflows/buscar-vagas.yml) roda todo dia
+às 8h de Brasília (11h UTC), sem o PC ligado:
+
+1. **testes** — a suíte inteira, incluindo testes contra um **Postgres de verdade** (serviço do
+   Actions), já que produção é Postgres. Se algum quebrar, nada é buscado nem enviado.
+2. **buscar** — confere os segredos, roda `alembic upgrade head` no banco de produção e
+   `python -m buscador --enviar`.
+
+A cada push só os testes rodam. Para buscar na hora: aba **Actions → Buscar vagas → Run workflow**.
+
+Configuração (uma vez), em **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Segredo | Valor |
+| :--- | :--- |
+| `DATABASE_URL` | Connection string do Supabase, modo **Session pooler** (o Actions não fala IPv6, e a conexão direta do Supabase é só IPv6) |
+| `TELEGRAM_TOKEN` | Token do bot (@BotFather) |
+| `TELEGRAM_CHAT_ID` | Seu chat, de `python -m buscador.telegram` |
+
+O banco de produção precisa ficar fora do Actions: cada execução começa numa máquina nova, e um
+SQLite seria apagado no fim. O passo de conferência recusa um `DATABASE_URL` que não seja Postgres.
 
 ## Mensagem no Telegram
 
@@ -203,5 +228,6 @@ Com `GITHUB_TOKEN` definido (no GitHub Actions ele já existe), o limite sobe pa
 - Pydantic (validação do perfil)
 - PyYAML
 - httpx
-- SQLAlchemy 2 + Alembic (SQLite / Postgres)
+- SQLAlchemy 2 + Alembic (SQLite / Postgres com psycopg 3)
+- GitHub Actions (agendamento diário + Postgres nos testes)
 - pytest
