@@ -25,12 +25,14 @@ from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
 from buscador.coletores.remotar import CATEGORIAS_POR_FAMILIA, ColetorRemotar
 from buscador.coletores.solides import ColetorSolides
+from buscador.coletores.trabalhabrasil import ColetorTrabalhaBrasil
 from buscador.bot import montar_respostas, salvar_respostas
 from buscador.resumo import montar_resumo_semanal
 from buscador.config import carregar_config
 from buscador.filtros import FiltroDeRegras, ResultadoFiltro, familias_do_perfil, filtros_de_local, juntar
 from buscador.historico import ResultadoGravacao, registrar_envio, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
+from buscador.normalizar import ESTADOS, normalizar_texto
 from buscador.nota import CalculadoraDeNota, VagaComNota
 from buscador.obsidian import salvar_nota
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
@@ -91,13 +93,16 @@ def categorias_da_remotar(perfil: Perfil) -> list[int]:
     return [cat for familia, cat in CATEGORIAS_POR_FAMILIA.items() if familia in familias]
 
 
-def montar_coletores(perfil: Perfil, empresas_inhire: Sequence[str] = ()) -> list[Coletor]:
+def montar_coletores(
+    perfil: Perfil, empresas_inhire: Sequence[str] = (), links_guardados: Sequence[str] = ()
+) -> list[Coletor]:
     """As fontes configuradas a partir do perfil.
 
     A ordem importa: quando a mesma vaga vem de duas fontes, fica a primeira (Etapa 8).
     A Gupy vem antes porque traz cidade e modalidade estruturadas; as fontes da Etapa 23
     (Sólides e páginas de empresas) vêm depois das que já existiam.
     `empresas_inhire`: empresas achadas em links de vagas antigas, somadas à lista inicial.
+    `links_guardados`: vagas locais já no banco, para a Trabalha Brasil não abrir de novo.
     """
     estados = [perfil.filtros.estado] if perfil.filtros.estado else []
     termos = termos_de_busca(perfil)
@@ -110,7 +115,16 @@ def montar_coletores(perfil: Perfil, empresas_inhire: Sequence[str] = ()) -> lis
     coletores.append(ColetorInhire(empresas=[*EMPRESAS_INHIRE, *empresas_inhire]))
     coletores.append(ColetorGreenhouse())
     coletores.append(ColetorLever())
+    # Vagas presenciais de empresas da cidade e da região (só com cidades no perfil).
+    cidades = perfil.filtros.todas_cidades
+    if cidades:
+        uf = ESTADOS.get(normalizar_texto(perfil.filtros.estado or ""), "SC")
+        coletores.append(ColetorTrabalhaBrasil(cidades=cidades, uf=uf, ja_vistos=links_guardados))
     return coletores
+
+
+def links_da_trabalhabrasil(sessao: Session) -> list[str]:
+    return list(sessao.scalars(select(VagaDB.link).where(VagaDB.fonte == "trabalhabrasil")))
 
 
 def empresas_inhire_conhecidas(sessao: Session) -> list[str]:
@@ -323,7 +337,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     codigo = 0
     with sessao:
-        resultado = coletar(montar_coletores(perfil, empresas_inhire_conhecidas(sessao)))
+        resultado = coletar(
+            montar_coletores(perfil, empresas_inhire_conhecidas(sessao), links_da_trabalhabrasil(sessao))
+        )
         gravacao = salvar_novas(sessao, resultado.vagas)
         ids_novos = {v.id for v in gravacao.novas}
         # O banco guarda tudo o que foi coletado; o filtro roda sobre a fila de envio.

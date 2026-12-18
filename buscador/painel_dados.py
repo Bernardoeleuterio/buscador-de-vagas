@@ -148,6 +148,7 @@ def coletores_ao_vivo(perfil: Perfil, termos: Sequence[str], fontes: set[str], h
     from buscador.coletores.empresas import ColetorGreenhouse, ColetorInhire, ColetorLever
     from buscador.coletores.remotar import ColetorRemotar
     from buscador.coletores.solides import ColetorSolides
+    from buscador.coletores.trabalhabrasil import ColetorTrabalhaBrasil
 
     termos = [t.strip() for t in termos if t.strip()]
     coletores: list[Coletor] = []
@@ -167,6 +168,9 @@ def coletores_ao_vivo(perfil: Perfil, termos: Sequence[str], fontes: set[str], h
         coletores.append(ColetorGreenhouse(horas=horas))
     if "lever" in fontes:
         coletores.append(ColetorLever(horas=horas))
+    if "trabalhabrasil" in fontes and perfil.filtros.todas_cidades:
+        # Vaga local é rara: a janela mínima aqui é de 45 dias (o padrão do coletor).
+        coletores.append(ColetorTrabalhaBrasil(cidades=perfil.filtros.todas_cidades, horas=max(horas, 24 * 45)))
     return coletores
 
 

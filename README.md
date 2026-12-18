@@ -86,9 +86,12 @@ flowchart LR
 | **InHire** | API pública da página de carreira de cada empresa (`<empresa>.inhire.app`) | Lista inicial de empresas + as que aparecem em links de vagas já coletadas; só abre o detalhe de vagas com cara de TI |
 | **Greenhouse** | API pública de quadros de vagas: iFood, QuintoAndar, XP e Stone | Uma requisição por empresa |
 | **Lever** | API pública de quadros de vagas: CI&T | Vagas fora do Brasil são ignoradas |
+| **Trabalha Brasil** | Dados `JobPosting` (schema.org) das páginas de vaga, para cada cidade do perfil | Vagas presenciais de empresas de Itajaí e região; 4 s entre páginas e para na hora se o site responder 429 |
 
 Antes de escolher, pesquisei: a Programathor bloqueia automação já no primeiro acesso (HTTP 429), e
 o bloqueio foi respeitado; a Remotive e a Trampos têm pouca vaga relevante para dev júnior no Brasil.
+Para vagas locais, a InfoJobs proíbe robôs nos termos de uso e o BNE bloqueia automação com uma
+verificação: os dois ficaram de fora. A Vagas.com.br tinha só 8 vagas em Itajaí, nenhuma de TI.
 
 Sólides, InHire e as empresas de Greenhouse/Lever vieram do catálogo de fontes do
 [Q.U.A.T.I.](https://github.com/obscvraa/quati-buscador-de-vagas-BR) (licença MIT); nenhum código foi

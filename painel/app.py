@@ -40,7 +40,7 @@ from buscador.painel_dados import (  # noqa: E402
 from buscador.perfil import PerfilInvalido, carregar_perfil  # noqa: E402
 
 BRASILIA = timezone(timedelta(hours=-3))
-FONTES = ("gupy", "remotar", "github", "solides", "inhire", "greenhouse", "lever")
+FONTES = ("gupy", "remotar", "github", "solides", "inhire", "greenhouse", "lever", "trabalhabrasil")
 
 st.set_page_config(page_title="Buscador de Vagas", page_icon="🔎", layout="wide")
 
