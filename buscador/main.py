@@ -4,6 +4,7 @@ import argparse
 import logging
 import sys
 import time
+from datetime import UTC, datetime, timedelta, timezone
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 
@@ -16,11 +17,12 @@ from buscador.coletores.github import ColetorGitHub
 from buscador.coletores.gupy import ColetorGupy
 from buscador.config import carregar_config
 from buscador.filtros import FiltroDeRegras, ResultadoFiltro, filtros_de_local, juntar
-from buscador.historico import ResultadoGravacao, salvar_novas, vagas_nao_enviadas
+from buscador.historico import ResultadoGravacao, registrar_envio, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import Vaga
 from buscador.nota import CalculadoraDeNota, VagaComNota
 from buscador.perfil import CAMINHO_PADRAO, Perfil, PerfilInvalido, carregar_perfil
 from buscador.tabelas import VagaDB
+from buscador.telegram import ErroTelegram, Telegram, montar_mensagens
 
 log = logging.getLogger("buscador")
 
@@ -161,6 +163,10 @@ def resumo(
 
 
 TOP = 10
+# Só entram na fila as vagas coletadas nos últimos 7 dias: as eliminadas pelo filtro
+# nunca saem da fila, e sem limite ela cresceria (e seria filtrada) para sempre.
+JANELA_DA_FILA = timedelta(days=7)
+BRASILIA = timezone(timedelta(hours=-3))  # sem horário de verão desde 2019; evita depender do tzdata no Windows
 
 
 def _onde(v: Vaga | VagaDB) -> str:
@@ -207,6 +213,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="filtro de modalidade/cidade: perfil (padrão), remoto, itajai, itajai-regiao, "
         "remoto+itajai, remoto+itajai-regiao ou todas (os nomes seguem a 1ª cidade do perfil)",
     )
+    parser.add_argument(
+        "--enviar", action="store_true", help="manda o top do dia no Telegram e marca as vagas como enviadas"
+    )
     parser.add_argument("-v", "--verboso", action="store_true", help="mostra o log de cada fonte")
     args = parser.parse_args(argv)
 
@@ -231,20 +240,34 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         return 2
 
+    config = carregar_config()
+    telegram = None
+    if args.enviar:
+        if not config.telegram_configurado:
+            print(
+                "Para --enviar, defina TELEGRAM_TOKEN e TELEGRAM_CHAT_ID no .env "
+                "(o chat_id sai de `python -m buscador.telegram`).",
+                file=sys.stderr,
+            )
+            return 2
+        telegram = Telegram(config.telegram_token.get_secret_value(), config.telegram_chat_id)
+
     # O banco é conferido antes da coleta: não adianta ler 12 páginas da Gupy
     # para descobrir no fim que não há onde guardar.
     try:
-        sessao = abrir_sessao(carregar_config().database_url)
+        sessao = abrir_sessao(config.database_url)
     except BancoNaoPreparado as erro:
         print(f"Erro no banco: {erro}", file=sys.stderr)
         return 2
 
+    codigo = 0
     with sessao:
         resultado = coletar(montar_coletores(perfil))
         gravacao = salvar_novas(sessao, resultado.vagas)
         # O banco guarda tudo o que foi coletado; o filtro roda sobre a fila de envio.
         # Assim, mudar o perfil vale também para as vagas que já estavam guardadas.
-        regras = FiltroDeRegras(perfil).aplicar(vagas_nao_enviadas(sessao))
+        fila = vagas_nao_enviadas(sessao, coletadas_desde=datetime.now(UTC) - JANELA_DA_FILA)
+        regras = FiltroDeRegras(perfil).aplicar(fila)
         filtro = juntar(regras, filtro_local.aplicar(regras.aprovadas))
         ordenadas = CalculadoraDeNota(perfil).ordenar(filtro.aprovadas)
         if args.listar and ordenadas:
@@ -253,7 +276,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("\n".join(f"- {e.vaga.titulo} — {e.vaga.empresa}\n  ✗ {e.motivo}" for e in filtro.eliminadas) + "\n")
         print(resumo(resultado, gravacao, filtro, filtro_local.nome))
         print("\n" + _top(ordenadas))
-    sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco
-    # Código de saída 1 só se nenhuma fonte funcionou: o GitHub Actions marca a execução
-    # como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.
-    return 1 if resultado.tudo_falhou else 0
+
+        if telegram is not None:
+            top = ordenadas[:TOP]
+            dia = datetime.now(BRASILIA).date()
+            try:
+                for mensagem in montar_mensagens(top, dia, total_aprovadas=len(ordenadas)):
+                    telegram.enviar(mensagem)
+            except ErroTelegram as erro:
+                # Nada é marcado como enviado: as vagas continuam na fila para amanhã.
+                print(f"\n❌ Telegram: {erro}", file=sys.stderr)
+                codigo = 1
+            else:
+                registrar_envio(sessao, [c.vaga for c in top])
+                print(f"\n📨 Enviado no Telegram: {len(top)} vaga(s)")
+    sessao.get_bind().dispose()  # fecha o arquivo/conexão do banco (depois de fechar a sessão)
+    # Código de saída 1 se nenhuma fonte funcionou ou se o Telegram falhou: o GitHub Actions
+    # marca a execução como falha e avisa. Uma fonte fora do ar sozinha não é motivo para isso.
+    return 1 if resultado.tudo_falhou else codigo

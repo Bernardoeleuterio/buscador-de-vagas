@@ -3,7 +3,7 @@
 App que roda todo dia, busca vagas de emprego em várias fontes, filtra pelo meu perfil
 (cargo, tecnologias, home office ou cidade), remove as repetidas e manda só as novas no Telegram.
 
-> 🚧 Em desenvolvimento — Etapa 11 (nota de aderência).
+> 🚧 Em desenvolvimento — Etapa 12 (mensagem diária no Telegram).
 
 ## Como rodar localmente
 
@@ -23,6 +23,7 @@ python -m buscador --listar   # todas as vagas que passaram, com link e a nota e
 python -m buscador --eliminadas  # mostra as eliminadas e o motivo de cada uma
 python -m buscador --filtro remoto        # só home office
 python -m buscador --filtro itajai        # só vagas presenciais/híbridas em Itajaí
+python -m buscador --enviar   # manda o top 10 do dia no Telegram
 python -m buscador -v         # mostra o log de cada requisição
 ```
 
@@ -91,6 +92,24 @@ disser a cidade e o filtro aceitar remoto (pode ser remota).
 
 Os filtros rodam sobre a fila de envio, não na hora de guardar: mudar o perfil vale também para as
 vagas já guardadas.
+
+## Mensagem no Telegram
+
+Com `--enviar`, o top 10 do dia vai para o Telegram, uma vaga por bloco com a nota, o link,
+a empresa e o local (🏠 remoto · 📍 cidade · ⚠️ modalidade não informada). Sem vaga nova,
+chega um aviso curto. As vagas enviadas saem da fila; as que passaram mas ficaram fora do
+top 10 vão no dia seguinte. Se o Telegram falhar, nada é marcado como enviado.
+
+Configuração (uma vez):
+
+1. Crie o bot no **@BotFather** (`/newbot`) e coloque o token no `.env`: `TELEGRAM_TOKEN=...`
+2. Mande um "oi" para o bot e descubra o seu chat:
+   ```powershell
+   python -m buscador.telegram   # mostra TELEGRAM_CHAT_ID=...
+   ```
+3. Coloque `TELEGRAM_CHAT_ID=...` no `.env`.
+
+O token nunca aparece em log ou mensagem de erro (nem quando a rede falha).
 
 ## Nota de aderência
 

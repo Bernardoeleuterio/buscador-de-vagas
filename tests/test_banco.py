@@ -54,6 +54,21 @@ def test_chave_estrangeira_vale_no_sqlite(sessao):
         sessao.commit()
 
 
+def test_config_do_telegram(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    for nome in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID"):
+        monkeypatch.delenv(nome, raising=False)
+    assert not carregar_config().telegram_configurado
+    # Vazio (como no .env recém-copiado do exemplo) conta como não definido.
+    (tmp_path / ".env").write_text("TELEGRAM_TOKEN=\nTELEGRAM_CHAT_ID=\n", encoding="utf-8")
+    assert not carregar_config().telegram_configurado
+    monkeypatch.setenv("TELEGRAM_TOKEN", "123:abc")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    config = carregar_config()
+    assert config.telegram_configurado
+    assert "123:abc" not in repr(config)  # SecretStr: o token não vaza em log/print
+
+
 def test_config_le_o_database_url_do_ambiente(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)  # longe de qualquer .env de verdade
     monkeypatch.delenv("DATABASE_URL", raising=False)

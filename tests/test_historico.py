@@ -1,9 +1,9 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import func, select
 
-from buscador.historico import calcular_id_hash, salvar_novas, vagas_nao_enviadas
+from buscador.historico import calcular_id_hash, registrar_envio, salvar_novas, vagas_nao_enviadas
 from buscador.modelos import EMPRESA_NAO_INFORMADA, Vaga
 from buscador.tabelas import Envio, VagaDB
 
@@ -145,6 +145,22 @@ def test_vaga_enviada_sai_da_lista_so_daquele_canal(sessao):
     sessao.commit()
     assert [v.id for v in vagas_nao_enviadas(sessao, "telegram")] == [b.id]
     assert [v.id for v in vagas_nao_enviadas(sessao, "obsidian")] == [a.id, b.id]
+
+
+def test_registrar_envio_tira_as_vagas_da_fila(sessao):
+    a, b, c = _salvar(sessao, *[datetime(2026, 12, d, tzinfo=UTC) for d in (15, 14, 13)])
+    registrar_envio(sessao, [a, c])
+    assert [v.id for v in vagas_nao_enviadas(sessao)] == [b.id]
+    assert {e.canal for e in sessao.scalars(select(Envio))} == {"telegram"}
+
+
+def test_fila_pode_ser_limitada_as_vagas_coletadas_recentemente(sessao):
+    antiga, nova = _salvar(sessao, None, None)
+    antiga.coletada_em = datetime.now(UTC) - timedelta(days=10)
+    sessao.commit()
+    desde = datetime.now(UTC) - timedelta(days=7)
+    assert [v.id for v in vagas_nao_enviadas(sessao, coletadas_desde=desde)] == [nova.id]
+    assert len(vagas_nao_enviadas(sessao)) == 2  # sem limite, as duas
 
 
 def test_vaga_ja_vista_que_nao_foi_enviada_continua_aguardando(sessao):

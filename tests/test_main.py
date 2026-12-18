@@ -156,6 +156,13 @@ def perfil_de_teste(tmp_path, monkeypatch):
     return caminho
 
 
+@pytest.fixture(autouse=True)
+def sem_telegram(monkeypatch):
+    """Nenhum teste lê o token de verdade do .env do projeto."""
+    monkeypatch.setenv("TELEGRAM_TOKEN", "")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "")
+
+
 @pytest.fixture
 def fontes_falsas(monkeypatch, banco, perfil_de_teste):
     def usar(*coletores):
@@ -274,6 +281,76 @@ def test_main_sem_vagas_aprovadas_avisa(fontes_falsas, capsys):
     fontes_falsas(ColetorFalso("gupy", 2, titulo="Estágio em Música"))
     main([])
     assert "Nenhuma vaga passou no filtro." in capsys.readouterr().out
+
+
+class TelegramFalso:
+    def __init__(self, falhar: bool = False):
+        self.mensagens: list[str] = []
+        self.falhar = falhar
+
+    def enviar(self, texto: str) -> None:
+        if self.falhar:
+            raise modulo_main.ErroTelegram("o Telegram respondeu 400: chat not found")
+        self.mensagens.append(texto)
+
+
+@pytest.fixture
+def telegram_falso(monkeypatch):
+    def usar(falhar: bool = False) -> TelegramFalso:
+        falso = TelegramFalso(falhar)
+        monkeypatch.setenv("TELEGRAM_TOKEN", "123:abc")
+        monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+        monkeypatch.setattr(modulo_main, "Telegram", lambda token, chat_id: falso)
+        return falso
+
+    return usar
+
+
+def test_enviar_manda_o_top_e_tira_da_fila(fontes_falsas, telegram_falso, capsys):
+    falso = telegram_falso()
+    fontes_falsas(ColetorFalso("gupy", 3))
+    assert main(["--enviar"]) == 0
+    assert len(falso.mensagens) == 1 and falso.mensagens[0].count("Desenvolvedor Python") == 3
+    assert "📨 Enviado no Telegram: 3 vaga(s)" in capsys.readouterr().out
+    # No dia seguinte, as mesmas vagas não voltam: só o aviso de que não há nada novo.
+    assert main(["--enviar"]) == 0
+    assert "Nenhuma vaga nova hoje." in falso.mensagens[1]
+
+
+def test_enviar_manda_no_maximo_o_top_10(fontes_falsas, telegram_falso, capsys):
+    falso = telegram_falso()
+    fontes_falsas(ColetorFalso("gupy", 13))
+    main(["--enviar"])
+    assert falso.mensagens[0].count("<a href") == 10
+    assert "13 vagas passaram no filtro · as 10 melhores" in falso.mensagens[0]
+    falso.mensagens.clear()
+    main(["--enviar"])  # as 3 que sobraram vão no dia seguinte
+    assert falso.mensagens[0].count("<a href") == 3
+
+
+def test_falha_no_telegram_nao_marca_nada_como_enviado(fontes_falsas, telegram_falso, capsys):
+    telegram_falso(falhar=True)
+    fontes_falsas(ColetorFalso("gupy", 2))
+    assert main(["--enviar"]) == 1  # o Actions marca a execução como falha
+    assert "chat not found" in capsys.readouterr().err
+    falso = telegram_falso()
+    main(["--enviar"])
+    assert falso.mensagens[0].count("<a href") == 2  # continuaram na fila
+
+
+def test_enviar_sem_telegram_configurado_para_antes_de_coletar(fontes_falsas, capsys):
+    coletor = ColetorFalso("gupy", 1)
+    fontes_falsas(coletor)
+    assert main(["--enviar"]) == 2
+    assert "TELEGRAM_TOKEN e TELEGRAM_CHAT_ID" in capsys.readouterr().err
+    assert not coletor.chamado
+
+
+def test_sem_enviar_nada_vai_para_o_telegram(fontes_falsas, telegram_falso, capsys):
+    falso = telegram_falso()
+    fontes_falsas(ColetorFalso("gupy", 2))
+    main([])
+    assert falso.mensagens == []
 
 
 def test_main_com_eliminadas_mostra_o_motivo(fontes_falsas, capsys):

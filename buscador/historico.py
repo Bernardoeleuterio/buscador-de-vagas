@@ -2,7 +2,9 @@
 
 import hashlib
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime
 
 from sqlalchemy import exists, select
 from sqlalchemy.orm import Session
@@ -80,12 +82,23 @@ def salvar_novas(sessao: Session, vagas: list[Vaga]) -> ResultadoGravacao:
     return ResultadoGravacao(novas=novas, ja_vistas=len(ja_no_banco), repetidas=repetidas)
 
 
-def vagas_nao_enviadas(sessao: Session, canal: str = "telegram") -> list[VagaDB]:
-    """Vagas que ainda não foram mandadas por este canal, as mais recentes primeiro."""
+def vagas_nao_enviadas(
+    sessao: Session, canal: str = "telegram", coletadas_desde: datetime | None = None
+) -> list[VagaDB]:
+    """Vagas que ainda não foram mandadas por este canal, as mais recentes primeiro.
+
+    `coletadas_desde` limita a fila: as eliminadas pelo filtro nunca são enviadas, e sem
+    esse limite a fila (e o trabalho de filtrar) cresceria para sempre.
+    """
     enviada = exists().where(Envio.vaga_id == VagaDB.id, Envio.canal == canal)
-    consulta = (
-        select(VagaDB)
-        .where(~enviada)
-        .order_by(VagaDB.publicada_em.desc().nulls_last(), VagaDB.id.desc())
-    )
+    consulta = select(VagaDB).where(~enviada)
+    if coletadas_desde is not None:
+        consulta = consulta.where(VagaDB.coletada_em >= coletadas_desde)
+    consulta = consulta.order_by(VagaDB.publicada_em.desc().nulls_last(), VagaDB.id.desc())
     return list(sessao.scalars(consulta))
+
+
+def registrar_envio(sessao: Session, vagas: Sequence[VagaDB], canal: str = "telegram") -> None:
+    """Marca as vagas como enviadas por este canal: elas saem da fila."""
+    sessao.add_all(Envio(vaga_id=v.id, canal=canal) for v in vagas)
+    sessao.commit()
