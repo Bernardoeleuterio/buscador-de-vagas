@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# So para o painel no PC (painel/app.py); o GitHub Actions nao instala.
+streamlit==1.68.0

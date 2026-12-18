@@ -1,0 +1,12 @@
+# Configuração do painel (painel/app.py).
+[server]
+# Só este PC acessa o painel: ninguém da rede (Wi-Fi) consegue abrir.
+address = "localhost"
+port = 8501
+
+[browser]
+# O Streamlit, por padrão, manda estatísticas de uso; aqui não.
+gatherUsageStats = false
+
+[theme]
+base = "dark"

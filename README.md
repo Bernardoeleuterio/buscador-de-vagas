@@ -20,6 +20,7 @@ de 0 a 100 para cada vaga e manda as 10 melhores no Telegram às 8h, sem o PC li
 - **Responde comandos no bot:** `/vagas`, `/remoto`, `/itajai`, `/regiao`, `/todas`, `/semana`.
 - **Grava a nota do dia no Obsidian** (`Vagas/AAAA-MM-DD.md`), em checklist.
 - **Toda segunda, um resumo da semana:** candidaturas e tecnologias mais pedidas.
+- **Painel de pesquisa no navegador** para eu mesmo filtrar as vagas guardadas ou buscar na hora.
 
 ```
 Resumo da coleta:
@@ -147,6 +148,25 @@ python -m buscador --listar
 | `--obsidian PASTA_DO_COFRE` | Grava a nota do dia em `Vagas/` |
 | `python -m buscador.perfil` | Mostra o perfil carregado ou os erros dele |
 | `python -m buscador.telegram` | Mostra o `TELEGRAM_CHAT_ID` de quem mandou mensagem ao bot |
+
+## Painel de pesquisa
+
+Um painel no navegador (Streamlit), que roda só neste PC (`localhost`, sem enviar estatísticas
+de uso), para pesquisar com filtros sem esperar a mensagem do dia:
+
+- **Vagas guardadas:** pesquisa no banco por texto (título, empresa, descrição), local, modalidade,
+  nota mínima, fonte, período e status; muda o status (✅ 👀 ❌) direto na tabela.
+- **Buscar agora:** consulta Gupy, Remotar e GitHub na hora com os termos escolhidos. Nada é
+  gravado, então a mensagem diária não muda; as vagas que o banco já tem aparecem marcadas.
+- Com o filtro do perfil desligado, mostra tudo e diz o que ele eliminaria e por quê.
+
+```powershell
+pip install -r requirements-painel.txt
+streamlit run painel/app.py      # ou o atalho abrir_painel.cmd
+```
+
+O painel lê o banco do `DATABASE_URL`: com o SQLite, vê as vagas das buscas feitas no PC; com o
+Supabase (Session pooler) no `.env`, vê as mesmas vagas da mensagem diária.
 
 ## Configuração em produção
 
