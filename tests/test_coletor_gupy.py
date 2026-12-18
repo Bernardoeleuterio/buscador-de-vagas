@@ -54,6 +54,7 @@ def _portal_simulado(pedidos: list[str] | None = None, falhar_em: str | None = N
 def _coletor(horas=24 * 7, termos=("desenvolvedor",), **kwargs) -> ColetorGupy:
     kwargs.setdefault("cliente", _portal_simulado())
     kwargs.setdefault("dormir", lambda s: None)
+    kwargs.setdefault("usar_servidor", False)  # estes testes são da página de busca (a reserva)
     return ColetorGupy(termos=termos, estados=("Santa Catarina",), horas=horas, agora=AGORA, **kwargs)
 
 
@@ -216,3 +217,113 @@ def test_pagina_mudou_de_formato_interrompe_a_coleta():
     cliente = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="<html></html>")))
     with pytest.raises(ColetaFalhou, match="mudou de formato"):
         _coletor(cliente=cliente).buscar()
+
+
+# --- servidor MCP oficial da Gupy (Etapa 22) --------------------------------------------
+
+from buscador.coletores.gupy import SERVIDOR, ServidorGupy, _data  # noqa: E402
+
+
+def _sse(mensagem: dict) -> httpx.Response:
+    return httpx.Response(200, text=f"event: message\ndata: {json.dumps(mensagem)}\n\n", headers={"content-type": "text/event-stream"})
+
+
+def _servidor_simulado(chamadas: list | None = None, falhar: str | None = None, texto_da_ferramenta: str | None = None):
+    """Responde como o servidor oficial; tools/call devolve as vagas da fixture (remotas ou de SC)."""
+
+    def responder(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "portal.gupy.io":  # reserva: a página de busca
+            return httpx.Response(200, text=_html(_pagina_para(request.url)))
+        corpo = json.loads(request.content)
+        if chamadas is not None:
+            chamadas.append(corpo)
+        if falhar == "http":
+            return httpx.Response(503, text="fora do ar")
+        if "id" not in corpo:
+            return httpx.Response(202)
+        if corpo["method"] == "initialize":
+            return _sse({"jsonrpc": "2.0", "id": corpo["id"], "result": {"serverInfo": {"name": "gupy-portal-mcp"}}})
+        argumentos = corpo["params"]["arguments"]
+        if texto_da_ferramenta is not None:
+            conteudo = texto_da_ferramenta
+        else:
+            if argumentos.get("isRemote"):
+                vagas = FIXTURE["remoto_p1"]["data"] + FIXTURE["remoto_p2"]["data"]
+            else:
+                vagas = FIXTURE["sc_p1"]["data"]
+            vagas = vagas[argumentos.get("offset", 0):][: argumentos["limit"]]
+            conteudo = json.dumps({"data": {"data": vagas, "pagination": {"total": 100}}})
+        return _sse({"jsonrpc": "2.0", "id": corpo["id"], "result": {"content": [{"type": "text", "text": conteudo}]}})
+
+    return httpx.Client(transport=httpx.MockTransport(responder))
+
+
+def _coletor_servidor(horas=24 * 7, **kwargs) -> ColetorGupy:
+    kwargs.setdefault("dormir", lambda s: None)
+    return ColetorGupy(termos=("desenvolvedor",), estados=("Santa Catarina",), horas=horas, agora=AGORA, **kwargs)
+
+
+def test_servidor_oficial_e_o_caminho_padrao():
+    chamadas: list = []
+    coletor = _coletor_servidor(cliente=_servidor_simulado(chamadas))
+    vagas = coletor.buscar()
+    assert coletor.canal == "servidor"
+    assert len(vagas) == 24  # o mesmo que a página de busca devolve para a mesma janela
+    assert [c["method"] for c in chamadas] == ["initialize", "notifications/initialized", "tools/call", "tools/call"]
+
+
+def test_argumentos_da_busca_no_servidor():
+    chamadas: list = []
+    _coletor_servidor(cliente=_servidor_simulado(chamadas)).buscar()
+    remota, estado = [c["params"]["arguments"] for c in chamadas if c["method"] == "tools/call"]
+    assert remota == {"term": "desenvolvedor", "sortBy": "publishedDate", "sortOrder": "desc", "limit": 100, "isRemote": True, "offset": 0}
+    assert estado["state"] == "Santa Catarina" and "isRemote" not in estado
+    assert all(c["params"]["name"] == "search_jobs" for c in chamadas if c["method"] == "tools/call")
+
+
+def test_servidor_fora_do_ar_volta_para_a_pagina():
+    coletor = _coletor_servidor(cliente=_servidor_simulado(falhar="http"))
+    vagas = coletor.buscar()
+    assert coletor.canal == "pagina"
+    assert len(vagas) == 24
+
+
+def test_erro_da_ferramenta_em_texto_volta_para_a_pagina():
+    coletor = _coletor_servidor(cliente=_servidor_simulado(texto_da_ferramenta="limit must be a number"))
+    assert len(coletor.buscar()) == 24 and coletor.canal == "pagina"
+
+
+def test_servidor_entende_resposta_json_e_sse():
+    def responder(request):
+        corpo = json.loads(request.content)
+        if "id" not in corpo:
+            return httpx.Response(202)
+        mensagem = {"jsonrpc": "2.0", "id": corpo["id"], "result": {"content": [{"text": json.dumps({"data": {"data": [{"id": 1}]}})}]}}
+        return httpx.Response(200, json=mensagem)  # JSON puro, sem SSE
+
+    servidor = ServidorGupy(httpx.Client(transport=httpx.MockTransport(responder)))
+    assert servidor.buscar_vagas(term="x", limit=1) == [{"id": 1}]
+
+
+def test_servidor_com_erro_jsonrpc_vira_coleta_falhou():
+    def responder(request):
+        corpo = json.loads(request.content)
+        return httpx.Response(200, json={"jsonrpc": "2.0", "id": corpo.get("id"), "error": {"code": -32602, "message": "Invalid params"}})
+
+    with pytest.raises(ColetaFalhou, match="recusou initialize"):
+        ServidorGupy(httpx.Client(transport=httpx.MockTransport(responder))).buscar_vagas(term="x")
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        ("2026-12-07", datetime(2026, 12, 7, tzinfo=UTC)),  # caso real do servidor oficial: só o dia
+        ("2026-12-17T21:09:00.000Z", datetime(2026, 12, 17, 21, 9, tzinfo=UTC)),
+    ],
+)
+def test_datas_do_servidor_e_da_pagina(texto, esperado):
+    assert _data(texto) == esperado
+
+
+def test_endereco_do_servidor_oficial():
+    assert SERVIDOR == "https://candidates.mcp.api.gupy.io/mcp"

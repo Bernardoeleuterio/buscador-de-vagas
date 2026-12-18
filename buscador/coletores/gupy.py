@@ -1,13 +1,14 @@
 """Coletor do portal de vagas da Gupy (portal.gupy.io), a fonte principal.
 
-A Gupy não tem API pública documentada. O endpoint JSON antigo
-(`portal.api.gupy.io/api/v1/jobs`) saiu do ar, e o único outro endereço que aparece
-no site se chama `private-api` — não é para uso de terceiros. Por isso o coletor lê a
-**página pública de busca**, que já vem com as vagas no bloco `__NEXT_DATA__`
-(JSON que o Next.js embute no HTML). O robots.txt do portal libera tudo.
+Desde a Etapa 22, o caminho principal é o **servidor MCP oficial da Gupy para
+candidatos** (`candidates.mcp.api.gupy.io/mcp`), publicado pela própria Gupy no
+repositório `gupy-io/gupy-skills-candidato`: público, sem login, só dados públicos.
+A ferramenta `search_jobs` devolve 100 vagas por chamada, ordenadas por data, com os
+mesmos campos que a página de busca.
 
-Se a Gupy mudar a página, o coletor lança `ColetaFalhou` com uma mensagem clara
-e as outras fontes continuam funcionando.
+Reserva: se o servidor não responder, o coletor volta para a **página pública de busca**
+(`portal.gupy.io/job-search/...`, bloco `__NEXT_DATA__`), como fazia antes. O endpoint
+JSON antigo saiu do ar e o endereço `private-api` do site não é usado.
 """
 
 import html
@@ -29,6 +30,9 @@ from buscador.normalizar import ESTADOS, normalizar_texto
 log = logging.getLogger(__name__)
 
 PORTAL = "https://portal.gupy.io/job-search/"
+SERVIDOR = "https://candidates.mcp.api.gupy.io/mcp"
+POR_CHAMADA = 100  # vagas por chamada ao servidor oficial
+MAX_CHAMADAS = 3  # por busca: 300 vagas, bem mais que uma semana
 MAX_PAGINAS = 5  # 12 vagas por página; a própria Gupy corta a busca em 100 resultados
 PAUSA_SEGUNDOS = 1.0  # entre requisições, para não sobrecarregar o portal
 
@@ -73,12 +77,87 @@ def ler_pagina(html: str) -> tuple[list[dict], dict]:
         ) from None
 
 
+class ServidorGupy:
+    """Cliente mínimo do servidor MCP oficial (JSON-RPC sobre HTTP, resposta em SSE)."""
+
+    def __init__(self, cliente: httpx.Client):
+        self._cliente = cliente
+        self._iniciado = False
+        self._sessao: str | None = None
+        self._id = 0
+
+    def _cabecalhos(self) -> dict[str, str]:
+        cabecalhos = {
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json, text/event-stream",
+            "Content-Type": "application/json",
+        }
+        if self._sessao:
+            cabecalhos["mcp-session-id"] = self._sessao
+        return cabecalhos
+
+    def _enviar(self, metodo: str, params: dict | None = None, notificacao: bool = False) -> dict | None:
+        corpo: dict = {"jsonrpc": "2.0", "method": metodo}
+        if params is not None:
+            corpo["params"] = params
+        if not notificacao:
+            self._id += 1
+            corpo["id"] = self._id
+        resposta = self._cliente.post(SERVIDOR, json=corpo, headers=self._cabecalhos())
+        resposta.raise_for_status()
+        self._sessao = resposta.headers.get("mcp-session-id", self._sessao)
+        if notificacao:
+            return None
+        texto = resposta.text
+        if "text/event-stream" in resposta.headers.get("content-type", ""):
+            linhas = [l[5:].strip() for l in texto.splitlines() if l.startswith("data:")]
+            texto = linhas[-1] if linhas else ""
+        try:
+            mensagem = json.loads(texto)
+        except json.JSONDecodeError:
+            raise ColetaFalhou("o servidor da Gupy respondeu algo que não é JSON") from None
+        if "error" in mensagem:
+            raise ColetaFalhou(f"o servidor da Gupy recusou {metodo}: {mensagem['error']}")
+        return mensagem.get("result") or {}
+
+    def _iniciar(self) -> None:
+        self._enviar(
+            "initialize",
+            {
+                "protocolVersion": "2025-06-18",
+                "capabilities": {},
+                "clientInfo": {"name": "buscador-de-vagas", "version": "1.0"},
+            },
+        )
+        self._enviar("notifications/initialized", notificacao=True)
+        self._iniciado = True
+
+    def buscar_vagas(self, **argumentos) -> list[dict]:
+        if not self._iniciado:
+            self._iniciar()
+        resultado = self._enviar("tools/call", {"name": "search_jobs", "arguments": argumentos})
+        conteudo = (resultado.get("content") or [{}])[0].get("text", "")
+        try:
+            dados = json.loads(conteudo)
+        except json.JSONDecodeError:
+            # Erro de ferramenta vem como texto ("limit must be a number...").
+            raise ColetaFalhou(f"search_jobs falhou: {conteudo[:200]}") from None
+        if resultado.get("isError"):
+            raise ColetaFalhou(f"search_jobs falhou: {str(dados)[:200]}")
+        try:
+            return dados["data"]["data"]
+        except (KeyError, TypeError):
+            raise ColetaFalhou("o servidor da Gupy mudou o formato da resposta") from None
+
+
 def _uf(estado: str | None) -> str | None:
     return ESTADOS.get(normalizar_texto(estado)) if estado else None
 
 
 def _data(texto: str) -> datetime:
-    return datetime.fromisoformat(texto.replace("Z", "+00:00"))
+    data = datetime.fromisoformat(texto.replace("Z", "+00:00"))
+    # O servidor oficial às vezes manda só o dia ("2026-12-07"), sem hora nem fuso.
+    return data if data.tzinfo else data.replace(tzinfo=UTC)
 
 
 def vaga_da_gupy(dados: dict) -> Vaga | None:
@@ -126,9 +205,12 @@ class ColetorGupy(Coletor):
         cliente: httpx.Client | None = None,
         agora: datetime | None = None,
         dormir: Callable[[float], None] = time.sleep,
+        usar_servidor: bool = True,
     ):
         if not termos:
             raise ValueError("informe pelo menos um termo de busca")
+        self.usar_servidor = usar_servidor
+        self.canal = "servidor" if usar_servidor else "pagina"  # o que foi usado de fato
         self.termos = tuple(dict.fromkeys(t.strip() for t in termos if t.strip()))
         self.estados = tuple(estados)
         self.horas = horas
@@ -154,6 +236,24 @@ class ColetorGupy(Coletor):
         resposta.raise_for_status()
         return ler_pagina(resposta.text)
 
+    def _uma_busca_no_servidor(self, servidor: ServidorGupy, busca: dict, desde: datetime) -> list[dict]:
+        argumentos: dict = {"term": busca["termo"], "sortBy": "publishedDate", "sortOrder": "desc", "limit": POR_CHAMADA}
+        if busca.get("remoto"):
+            argumentos["isRemote"] = True
+        if busca.get("estado"):
+            argumentos["state"] = busca["estado"]
+        itens: list[dict] = []
+        for chamada in range(MAX_CHAMADAS):
+            if self._requisicoes:
+                self._dormir(self.pausa)
+            self._requisicoes += 1
+            vagas = servidor.buscar_vagas(**argumentos, offset=chamada * POR_CHAMADA)
+            itens.extend(vagas)
+            # Mais novas primeiro: chamada incompleta ou que já termina em vaga antiga encerra.
+            if len(vagas) < POR_CHAMADA or _data(vagas[-1]["publishedDate"]) < desde:
+                break
+        return itens
+
     def _uma_busca(self, busca: dict, desde: datetime) -> list[dict]:
         itens: list[dict] = []
         for numero in range(1, self.max_paginas + 1):
@@ -170,12 +270,32 @@ class ColetorGupy(Coletor):
                 break
         return itens
 
+    def _buscar_no_servidor(self, buscas: list[dict], desde: datetime) -> list[list[dict]]:
+        servidor = ServidorGupy(self._cliente)
+        return [self._uma_busca_no_servidor(servidor, busca, desde) for busca in buscas]
+
     def buscar(self) -> list[Vaga]:
         desde = (self._agora or datetime.now(UTC)) - timedelta(hours=self.horas)
         self._requisicoes = 0
         por_id: dict[str, Vaga] = {}
         buscas = self._buscas()
         falhas: list[str] = []
+
+        resultados: list[list[dict]] | None = None
+        self.canal = "pagina"
+        if self.usar_servidor:
+            try:
+                resultados = self._buscar_no_servidor(buscas, desde)
+                self.canal = "servidor"
+            except (ColetaFalhou, httpx.HTTPError) as erro:
+                # Reserva: a página pública de busca, como antes da Etapa 22.
+                log.warning("servidor oficial da Gupy falhou (%s); usando a página de busca", erro)
+                self._requisicoes = 0
+        if resultados is not None:
+            for itens in resultados:
+                self._guardar(itens, desde, por_id)
+            return list(por_id.values())
+
         for busca in buscas:
             try:
                 itens = self._uma_busca(busca, desde)
@@ -185,16 +305,20 @@ class ColetorGupy(Coletor):
                 log.warning("falha na busca %s: %s", busca, erro)
                 falhas.append(f"{busca}: {erro}")
                 continue
-            for item in itens:
-                # A mesma vaga aparece em buscas diferentes (remota de SC, termos parecidos).
-                if str(item.get("id")) in por_id or _data(item["publishedDate"]) < desde:
-                    continue
-                vaga = vaga_da_gupy(item)
-                if vaga:
-                    por_id[str(item.get("id"))] = vaga
+            self._guardar(itens, desde, por_id)
         if falhas and len(falhas) == len(buscas):
             raise ColetaFalhou("nenhuma busca na Gupy respondeu: " + "; ".join(falhas))
         return list(por_id.values())
+
+    @staticmethod
+    def _guardar(itens: list[dict], desde: datetime, por_id: dict[str, Vaga]) -> None:
+        for item in itens:
+            # A mesma vaga aparece em buscas diferentes (remota de SC, termos parecidos).
+            if str(item.get("id")) in por_id or _data(item["publishedDate"]) < desde:
+                continue
+            vaga = vaga_da_gupy(item)
+            if vaga:
+                por_id[str(item.get("id"))] = vaga
 
 
 if __name__ == "__main__":
@@ -214,5 +338,5 @@ if __name__ == "__main__":
         print(f"- {v.titulo} — {v.empresa} [{onde}]\n  {v.link}")
     print(
         f"\n{len(vagas)} vaga(s) dos últimos {HORAS_PADRAO // 24} dias na Gupy "
-        f"({coletor._requisicoes} páginas lidas)."
+        f"({coletor._requisicoes} chamadas, via {coletor.canal})."
     )

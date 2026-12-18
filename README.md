@@ -76,7 +76,7 @@ flowchart LR
 
 | Fonte | Como | Observação |
 | :--- | :--- | :--- |
-| **Gupy** | Página pública de busca do portal, lendo o JSON `__NEXT_DATA__` | Cada termo é buscado duas vezes: remoto (Brasil todo) e no estado do perfil |
+| **Gupy** | **Servidor MCP oficial da Gupy para candidatos** (`search_jobs`), com a página pública de busca como reserva | Cada termo é buscado duas vezes: remoto (Brasil todo) e no estado do perfil; 100 vagas por chamada |
 | **Remotar** | API JSON do site, categorias Programação e Data Science (conforme os cargos do perfil) | ~200 vagas remotas por semana; as republicadas da Gupy são ignoradas |
 | **GitHub** | API do GitHub, issues abertas de `backend-br`, `frontendbr` e `react-brasil` | Lê `[Local] Cargo na Empresa` e as etiquetas de nível e contrato |
 
@@ -85,9 +85,10 @@ o bloqueio foi respeitado; a Remotive e a Trampos têm pouca vaga relevante para
 
 ## Decisões técnicas
 
-- **Gupy pela página pública, não por API privada.** O endpoint JSON antigo saiu do ar, e o
-  único outro endereço que o site usa se chama `private-api`, então não é usado. O coletor lê a
-  mesma página que qualquer pessoa abre no navegador (o `robots.txt` libera), com 1 s de pausa.
+- **Gupy pelo canal oficial, não por API privada.** A própria Gupy publica um servidor MCP para
+  candidatos (`gupy-io/gupy-skills-candidato`), público e sem login: é o caminho principal. Se ele
+  falhar, o coletor volta para a página pública de busca (o `robots.txt` libera). O endereço
+  `private-api` do site nunca é usado.
 - **Filtro por regras, sem LLM.** É barato, previsível e testável, e cada eliminação tem motivo.
   A nota com LLM foi estudada (custo de US$ 0,20 a US$ 6 por mês, conforme o modelo) e ficou para depois.
 - **Cargo por famílias de título, não por frase exata.** "Desenvolvedor back-end" ao pé da letra
