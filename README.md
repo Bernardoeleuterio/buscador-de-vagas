@@ -21,6 +21,9 @@ de 0 a 100 para cada vaga e manda as 10 melhores no Telegram às 8h, sem o PC li
 - **Grava a nota do dia no Obsidian** (`Vagas/AAAA-MM-DD.md`), em checklist.
 - **Toda segunda, um resumo da semana:** candidaturas e tecnologias mais pedidas.
 - **Painel de pesquisa no navegador** para eu mesmo filtrar as vagas guardadas ou buscar na hora.
+- **Alerta às 14h e às 19h** se aparecer vaga nova com nota 70 ou mais (sem vaga assim, silêncio).
+- **Vagas quase iguais juntadas** (mesma vaga escrita de outro jeito em outra fonte, ou republicada)
+  e **sinais de vaga-fantasma** na nota: "banco de talentos" e anúncio com mais de 30 dias descontam.
 
 ```
 Resumo da coleta:

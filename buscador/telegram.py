@@ -62,7 +62,7 @@ def botoes_da_vaga(item: VagaComNota, numero: int) -> list[dict] | None:
 
 
 def montar_mensagens(
-    top: Sequence[VagaComNota], dia: date, total_aprovadas: int | None = None
+    top: Sequence[VagaComNota], dia: date, total_aprovadas: int | None = None, alerta: bool = False
 ) -> list[Mensagem]:
     """Mensagem(ns) do dia, em HTML do Telegram, divididas no limite de tamanho.
 
@@ -70,6 +70,11 @@ def montar_mensagens(
     mensagem em que a vaga está.
     """
     titulo = f"🔎 <b>Vagas do dia — {dia:%d/%m}</b>"
+    if alerta:
+        # Alerta (Etapa 24): só vagas novas com nota alta, fora da mensagem das 8h.
+        titulo = f"⚡ <b>Vaga nova com nota alta — {dia:%d/%m}</b>"
+        if not top:
+            return []
     if not top:
         return [Mensagem(f"{titulo}\nNenhuma vaga nova hoje.")]
 

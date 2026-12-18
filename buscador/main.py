@@ -181,6 +181,8 @@ def resumo(
         partes = [f"Novas: {len(gravacao.novas)}", f"já vistas antes: {gravacao.ja_vistas}"]
         if gravacao.repetidas:
             partes.append(f"repetidas entre fontes: {gravacao.repetidas}")
+        if gravacao.quase_iguais:
+            partes.append(f"quase iguais a outra: {gravacao.quase_iguais}")
         linhas.append("  " + " · ".join(partes))
     if filtro is not None:
         na_fila = len(filtro.aprovadas) + len(filtro.eliminadas)
@@ -201,6 +203,7 @@ def resumo(
 
 
 TOP = 10
+NOTA_DO_ALERTA = 70  # --alerta: só vagas novas a partir desta nota
 # Só entram na fila as vagas coletadas nos últimos 7 dias: as eliminadas pelo filtro
 # nunca saem da fila, e sem limite ela cresceria (e seria filtrada) para sempre.
 JANELA_DA_FILA = timedelta(days=7)
@@ -260,6 +263,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="com --enviar, manda também o resumo da semana (sem isso, ele vai só às segundas)",
     )
     parser.add_argument(
+        "--alerta",
+        action="store_true",
+        help=f"com --enviar, manda só as vagas NOVAS desta busca com nota a partir de {NOTA_DO_ALERTA} "
+        "(sem mensagem se não houver nenhuma) e sem o resumo da semana",
+    )
+    parser.add_argument(
         "--obsidian",
         metavar="PASTA_DO_COFRE",
         help="grava a nota do dia em PASTA_DO_COFRE/Vagas/AAAA-MM-DD.md com as vagas novas que passaram no filtro",
@@ -316,6 +325,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     with sessao:
         resultado = coletar(montar_coletores(perfil, empresas_inhire_conhecidas(sessao)))
         gravacao = salvar_novas(sessao, resultado.vagas)
+        ids_novos = {v.id for v in gravacao.novas}
         # O banco guarda tudo o que foi coletado; o filtro roda sobre a fila de envio.
         # Assim, mudar o perfil vale também para as vagas que já estavam guardadas.
         fila = vagas_nao_enviadas(sessao, coletadas_desde=datetime.now(UTC) - JANELA_DA_FILA)
@@ -330,10 +340,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         print("\n" + _top(ordenadas))
 
         if telegram is not None:
-            top = ordenadas[:TOP]
             dia = datetime.now(BRASILIA).date()
+            if args.alerta:
+                top = [c for c in ordenadas if c.vaga.id in ids_novos and c.nota.total >= NOTA_DO_ALERTA][:TOP]
+                mensagens = montar_mensagens(top, dia, alerta=True)
+            else:
+                top = ordenadas[:TOP]
+                mensagens = montar_mensagens(top, dia, total_aprovadas=len(ordenadas))
             try:
-                for mensagem in montar_mensagens(top, dia, total_aprovadas=len(ordenadas)):
+                for mensagem in mensagens:
                     telegram.enviar(mensagem.texto, mensagem.teclado)
             except ErroTelegram as erro:
                 # Nada é marcado como enviado: as vagas continuam na fila para amanhã.
@@ -342,8 +357,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 registrar_envio(sessao, [c.vaga for c in top])
                 print(f"\n📨 Enviado no Telegram: {len(top)} vaga(s)")
-                # Segunda-feira (ou --resumo): o resumo da semana vai junto.
-                if args.resumo or dia.weekday() == 0:
+                # Segunda-feira (ou --resumo): o resumo da semana vai junto. No alerta, nunca.
+                if not args.alerta and (args.resumo or dia.weekday() == 0):
                     try:
                         telegram.enviar(montar_resumo_semanal(sessao, perfil, datetime.now(UTC)))
                         print("📊 Resumo da semana enviado")

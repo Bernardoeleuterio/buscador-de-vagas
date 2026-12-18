@@ -5,6 +5,9 @@ on:
     # Todo dia às 8h de Brasília. O cron do GitHub Actions é em UTC (8h BRT = 11h UTC)
     # e pode atrasar alguns minutos em horário de pico.
     - cron: "0 11 * * *"
+    # Alertas (Etapa 24): às 14h e às 19h, busca de novo e só avisa se aparecer vaga NOVA
+    # com nota alta. Sem vaga assim, não manda mensagem nenhuma.
+    - cron: "0 17,22 * * *"
   workflow_dispatch: # botão "Run workflow" no site do GitHub, para rodar na hora
   push:
     branches: [main] # a cada push, só os testes
@@ -109,7 +112,10 @@ jobs:
           path: cofre
 
       - name: Buscar vagas e mandar no Telegram
-        run: python -m buscador --enviar ${{ env.VAULT_TOKEN != '' && '--obsidian cofre' || '' }}
+        run: >-
+          python -m buscador --enviar
+          ${{ github.event.schedule == '0 17,22 * * *' && '--alerta' || '' }}
+          ${{ env.VAULT_TOKEN != '' && '--obsidian cofre' || '' }}
 
       - name: Gravar a nota do dia no cofre
         # Mesmo se o Telegram falhar, a nota que já foi escrita é gravada.

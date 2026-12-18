@@ -8,12 +8,16 @@ Por regras, sem LLM. Três partes:
   um pouco; descrição que fala em sênior/pleno sem falar em júnior desconta.
 - Local (até 15): vaga na cidade principal do perfil vale mais; região e remoto, um pouco menos.
 
+E sinais de vaga-fantasma (Etapa 24), que descontam: "banco de talentos"/"cadastro reserva"
+(não há vaga aberta de verdade) e anúncio publicado há mais de 30 dias.
+
 A nota é calculada na hora, não guardada: mudar o perfil reordena tudo, inclusive vagas antigas.
 """
 
 import html
 import re
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Protocol, Sequence
 
 from buscador.filtros import NIVEIS_DAS_ETIQUETAS, contem_termo, limpar
@@ -33,6 +37,14 @@ PONTOS_CIDADE_PRINCIPAL = 15
 PONTOS_REGIAO = 12
 PONTOS_REMOTO = 12
 PONTOS_LOCAL_NAO_INFORMADO = 5
+
+DESCONTO_BANCO_DE_TALENTOS = 20
+DESCONTO_ANUNCIO_ANTIGO = 10
+DIAS_ANUNCIO_ANTIGO = 30
+_BANCO_DE_TALENTOS = [
+    "banco de talentos", "cadastro reserva", "talent pool", "banco de curriculos",
+    "oportunidades futuras", "vagas futuras", "talentos para futuras",
+]
 
 # Outros nomes pelos quais as tecnologias aparecem nos anúncios.
 SINONIMOS = {
@@ -95,7 +107,7 @@ def _contem(texto: str, tecnologia: str) -> bool:
 
 
 class CalculadoraDeNota:
-    def __init__(self, perfil: Perfil):
+    def __init__(self, perfil: Perfil, agora: datetime | None = None):
         self.tecnologias = perfil.tecnologias
         self.niveis = set(perfil.niveis)
         meus = {texto_tecnico(t) for t in perfil.tecnologias}
@@ -104,6 +116,24 @@ class CalculadoraDeNota:
         f = perfil.filtros
         self.cidade_principal = {limpar(c) for c in f.cidades[:1]}
         self.regiao = {limpar(c) for c in f.todas_cidades} - self.cidade_principal
+        self._agora = agora
+
+    def _fantasma(self, vaga: VagaPontuavel) -> tuple[int, list[str]]:
+        pontos, detalhes = 0, []
+        texto = limpar(f"{vaga.titulo} {vaga.descricao}")
+        achado = next((t for t in _BANCO_DE_TALENTOS if contem_termo(texto, t)), None)
+        if achado:
+            pontos -= DESCONTO_BANCO_DE_TALENTOS
+            detalhes.append(f"-{DESCONTO_BANCO_DE_TALENTOS} parece banco de talentos (\"{achado}\")")
+        publicada = getattr(vaga, "publicada_em", None)
+        if publicada is not None:
+            if publicada.tzinfo is None:
+                publicada = publicada.replace(tzinfo=UTC)
+            dias = ((self._agora or datetime.now(UTC)) - publicada).days
+            if dias > DIAS_ANUNCIO_ANTIGO:
+                pontos -= DESCONTO_ANUNCIO_ANTIGO
+                detalhes.append(f"-{DESCONTO_ANUNCIO_ANTIGO} anúncio antigo ({dias} dias)")
+        return pontos, detalhes
 
     def _tecnologias(self, destaque: str, descricao: str) -> tuple[int, list[str]]:
         no_destaque = [t for t in self.tecnologias if _contem(destaque, t)]
@@ -164,6 +194,7 @@ class CalculadoraDeNota:
             self._tecnologias(destaque, descricao),
             self._nivel(destaque, vaga.tags, descricao),
             self._local(vaga),
+            self._fantasma(vaga),
         ):
             total += pontos
             detalhes += textos
