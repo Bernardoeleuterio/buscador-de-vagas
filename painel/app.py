@@ -4,7 +4,8 @@
 
 Duas abas:
 - Vagas guardadas: pesquisa com filtros nas vagas que o app já coletou (o banco do DATABASE_URL)
-  e muda o status (✅ 👀 ❌), igual aos botões do Telegram.
+  e muda o status (✅ 👀 ❌), igual aos botões do Telegram: a caixa "Me candidatei" marca na hora.
+- Minhas candidaturas: as vagas marcadas "me candidatei", com a data.
 - Buscar agora: consulta Gupy, Remotar e GitHub na hora, com o termo e os filtros escolhidos.
   Nada é gravado: a mensagem diária não muda.
 """
@@ -34,7 +35,8 @@ from buscador.painel_dados import (  # noqa: E402
     FiltrosDoPainel,
     buscar_agora,
     fontes_guardadas,
-    mudar_status,
+    marcar,
+    minhas_candidaturas,
     vagas_guardadas,
 )
 from buscador.perfil import PerfilInvalido, carregar_perfil  # noqa: E402
@@ -58,12 +60,17 @@ def _nome_do_filtro(nome: str) -> str:
     }.get(nome, nome.replace("+", " + ").replace("-regiao", " e região").title())
 
 
-def _tabela(linhas, mostrar_motivo: bool) -> pd.DataFrame:
+def _dia(data) -> str:
+    return data.astimezone(BRASILIA).strftime("%d/%m") if data else ""
+
+
+def _tabela(linhas, mostrar_motivo: bool, mostrar_data_da_candidatura: bool = False) -> pd.DataFrame:
     dados = []
     for l in linhas:
-        publicada = l.vaga.publicada_em.astimezone(BRASILIA).strftime("%d/%m") if l.vaga.publicada_em else ""
+        publicada = _dia(l.vaga.publicada_em)
         item = {
             "id": l.id,
+            "Me candidatei": l.status == "candidatada",
             "Nota": l.nota,
             "Vaga": l.vaga.titulo,
             "Empresa": l.vaga.empresa,
@@ -73,17 +80,19 @@ def _tabela(linhas, mostrar_motivo: bool) -> pd.DataFrame:
             "Status": NOMES_DOS_STATUS.get(l.status, l.status) if l.ja_guardada else "—",
             "Link": l.vaga.link,
         }
+        if mostrar_data_da_candidatura:
+            item["Candidatei em"] = _dia(l.status_em)
         if mostrar_motivo:
             item["Fora do perfil?"] = l.motivo or ""
         dados.append(item)
     return pd.DataFrame(dados)
 
 
-def _mostrar(linhas, chave: str, sessao, mostrar_motivo: bool) -> None:
+def _mostrar(linhas, chave: str, sessao, mostrar_motivo: bool, candidaturas: bool = False) -> None:
     if not linhas:
         st.info("Nenhuma vaga com esses filtros.")
         return
-    tabela = _tabela(linhas, mostrar_motivo)
+    tabela = _tabela(linhas, mostrar_motivo, mostrar_data_da_candidatura=candidaturas)
     editada = st.data_editor(
         tabela,
         key=f"tabela-{chave}",
@@ -91,24 +100,42 @@ def _mostrar(linhas, chave: str, sessao, mostrar_motivo: bool) -> None:
         width="stretch",
         height=min(38 * (len(tabela) + 1), 640),
         column_order=[c for c in tabela.columns if c != "id"],
-        disabled=[c for c in tabela.columns if c != "Status"],
+        disabled=[c for c in tabela.columns if c not in ("Status", "Me candidatei")],
         column_config={
+            "Me candidatei": st.column_config.CheckboxColumn(
+                "✅ Me candidatei", help="Marque quando se candidatar; desmarque para voltar a nova", width="medium"
+            ),
             "Nota": st.column_config.ProgressColumn("Nota", min_value=0, max_value=100, format="%d"),
             "Link": st.column_config.LinkColumn("Link", display_text="abrir ↗"),
             "Status": st.column_config.SelectboxColumn(
-                "Status", options=[*NOMES_DOS_STATUS.values(), "—"], help="Mude aqui como no Telegram"
+                "Status", options=[*NOMES_DOS_STATUS.values(), "—"],
+                help="🆕 nova · 👀 tenho interesse · ✅ me candidatei · ❌ descartei (some da lista)",
             ),
         },
     )
-    # Status mudado na tabela -> grava no banco (só para vagas que estão no banco).
+    # Mudança na tabela -> grava no banco. A caixa "Me candidatei" vale mais que a coluna Status.
     valores = {v: k for k, v in NOMES_DOS_STATUS.items()}
-    mudou = False
-    for antes, depois in zip(tabela.itertuples(), editada.itertuples()):
-        if antes.Status != depois.Status and depois.Status in valores and antes.id is not None and not pd.isna(antes.id):
-            mudar_status(sessao, int(antes.id), valores[depois.Status])
-            mudou = True
-    if mudou:
-        st.toast("Status salvo ✅")
+    avisos = []
+    for linha, antes, depois in zip(linhas, tabela.to_dict("records"), editada.to_dict("records")):
+        if antes["Me candidatei"] != depois["Me candidatei"]:
+            novo = "candidatada" if depois["Me candidatei"] else "nova"
+        elif antes["Status"] != depois["Status"] and depois["Status"] in valores:
+            novo = valores[depois["Status"]]
+        else:
+            continue
+        try:
+            marcar(sessao, linha, novo)
+            avisos.append(f"{NOMES_DOS_STATUS[novo]}: {linha.vaga.titulo}")
+        except ValueError as erro:
+            st.warning(str(erro))
+    if avisos:
+        for aviso in avisos:
+            st.toast(aviso)
+        # As edições da tabela ficam guardadas por número de linha: depois de salvar, a lista
+        # muda (a vaga sai das candidaturas, por exemplo) e a edição antiga cairia em outra vaga.
+        for tabela_aberta in ("tabela-guardadas", "tabela-candidaturas", "tabela-vivo"):
+            st.session_state.pop(tabela_aberta, None)
+        st.rerun()  # atualiza a lista, a contagem e a aba de candidaturas
 
     with st.expander("Ver a nota explicada e a descrição de uma vaga"):
         escolha = st.selectbox(
@@ -166,7 +193,10 @@ filtros = FiltrosDoPainel(
     regras_do_perfil=regras,
 )
 
-aba_guardadas, aba_agora = st.tabs(["📚 Vagas guardadas", "🔎 Buscar agora"])
+candidaturas = minhas_candidaturas(sessao, perfil)
+aba_guardadas, aba_candidaturas, aba_agora = st.tabs(
+    ["📚 Vagas guardadas", f"✅ Minhas candidaturas ({len(candidaturas)})", "🔎 Buscar agora"]
+)
 
 # --- aba: vagas guardadas -------------------------------------------------------------
 
@@ -186,6 +216,15 @@ with aba_guardadas:
     linhas = vagas_guardadas(sessao, perfil, filtros)
     st.metric("Vagas encontradas", len(linhas))
     _mostrar(linhas, "guardadas", sessao, mostrar_motivo=not regras)
+
+# --- aba: minhas candidaturas ---------------------------------------------------------
+
+with aba_candidaturas:
+    st.write(
+        "Todas as vagas marcadas **✅ me candidatei**, da mais recente para a mais antiga, "
+        "sem os filtros da barra lateral. Desmarque a caixa para tirar uma vaga daqui."
+    )
+    _mostrar(candidaturas, "candidaturas", sessao, mostrar_motivo=False, candidaturas=True)
 
 # --- aba: buscar agora ----------------------------------------------------------------
 

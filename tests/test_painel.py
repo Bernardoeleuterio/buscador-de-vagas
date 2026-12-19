@@ -201,5 +201,36 @@ def test_tela_abre_e_mostra_as_vagas(monkeypatch, tmp_path):
     app.run()
     assert not app.exception
     assert app.title[0].value == "🔎 Buscador de Vagas"
-    assert [t.label for t in app.tabs] == ["📚 Vagas guardadas", "🔎 Buscar agora"]
+    assert [t.label for t in app.tabs] == ["📚 Vagas guardadas", "✅ Minhas candidaturas (0)", "🔎 Buscar agora"]
     assert app.metric[0].value == "0"
+
+
+# --- marcar candidatura no painel -------------------------------------------------------
+
+from buscador.painel_dados import Linha, marcar, minhas_candidaturas  # noqa: E402
+
+
+def test_marcar_vaga_guardada_e_listar_candidaturas(sessao):
+    novas = salvar_novas(sessao, VAGAS[:3]).novas
+    linhas = vagas_guardadas(sessao, PERFIL, FiltrosDoPainel(dias=3650, regras_do_perfil=False))
+    alvo = next(l for l in linhas if l.id == novas[1].id)
+    marcar(sessao, alvo, "candidatada")
+    [candidatura] = minhas_candidaturas(sessao, PERFIL)
+    assert candidatura.id == novas[1].id and candidatura.status_em is not None
+    marcar(sessao, candidatura, "nova")  # desmarcar a caixa
+    assert minhas_candidaturas(sessao, PERFIL) == []
+
+
+def test_marcar_vaga_do_buscar_agora_guarda_antes(sessao):
+    linha = Linha(vaga=VAGAS[0], nota=50, detalhes="")
+    assert linha.id is None
+    marcar(sessao, linha, "candidatada")
+    assert linha.ja_guardada and linha.id is not None
+    sessao.expire_all()
+    assert sessao.get(VagaDB, linha.id).status == "candidatada"
+    assert [l.vaga.titulo for l in minhas_candidaturas(sessao, PERFIL)] == [VAGAS[0].titulo]
+
+
+def test_marcar_status_inventado_falha(sessao):
+    with pytest.raises(ValueError, match="status desconhecido"):
+        marcar(sessao, Linha(vaga=VAGAS[0], nota=0, detalhes=""), "contratado")

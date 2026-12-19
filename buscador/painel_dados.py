@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from buscador.coletores.base import Coletor
 from buscador.filtros import FiltroDeRegras, filtros_de_local, limpar
-from buscador.historico import calcular_id_hash
+from buscador.historico import calcular_id_hash, salvar_novas
 from buscador.main import ResultadoColeta, categorias_da_remotar, coletar
 from buscador.modelos import Vaga
 from buscador.nota import CalculadoraDeNota
@@ -27,7 +27,12 @@ NOMES_DAS_MODALIDADES = {
     "presencial": "📍 presencial",
     "nao_informado": "⚠️ não informada",
 }
-NOMES_DOS_STATUS = {"nova": "nova", "vista": "👀 vista", "candidatada": "✅ candidatei", "descartada": "❌ descartada"}
+NOMES_DOS_STATUS = {
+    "nova": "🆕 nova",
+    "vista": "👀 tenho interesse",
+    "candidatada": "✅ me candidatei",
+    "descartada": "❌ descartei",
+}
 
 
 @dataclass
@@ -57,6 +62,10 @@ class Linha:
     @property
     def status(self) -> str:
         return getattr(self.vaga, "status", "nova")
+
+    @property
+    def status_em(self) -> datetime | None:
+        return getattr(self.vaga, "status_em", None)
 
     @property
     def fonte(self) -> str:
@@ -138,6 +147,30 @@ def mudar_status(sessao: Session, vaga_id: int, status: str) -> None:
     vaga.status = status
     vaga.status_em = datetime.now(UTC)
     sessao.commit()
+
+
+def marcar(sessao: Session, linha: "Linha", status: str) -> VagaDB:
+    """Muda o status de uma linha do painel. Vaga do "Buscar agora" que ainda não está no banco
+    é guardada antes: marcar "me candidatei" nela não pode se perder."""
+    if status not in STATUS:
+        raise ValueError(f"status desconhecido: {status!r}")
+    if linha.id is None:
+        id_hash = calcular_id_hash(linha.vaga)
+        salvar_novas(sessao, [linha.vaga])
+        guardada = sessao.scalar(select(VagaDB).where(VagaDB.id_hash == id_hash))
+        if guardada is None:  # parecida demais com outra já guardada: marca aquela
+            raise ValueError("essa vaga é quase igual a outra já guardada; marque a outra")
+        linha.vaga, linha.ja_guardada = guardada, True
+    mudar_status(sessao, linha.id, status)
+    return linha.vaga
+
+
+def minhas_candidaturas(sessao: Session, perfil: Perfil) -> list[Linha]:
+    """Todas as vagas marcadas "me candidatei", de qualquer data e local, da mais recente para a mais antiga."""
+    filtros = FiltrosDoPainel(status={"candidatada"}, dias=3650, regras_do_perfil=False, filtro_local="todas")
+    linhas = vagas_guardadas(sessao, perfil, filtros)
+    nunca = datetime.min.replace(tzinfo=UTC)
+    return sorted(linhas, key=lambda l: l.status_em or nunca, reverse=True)
 
 
 # --- buscar agora ---------------------------------------------------------------------
