@@ -172,7 +172,10 @@ aba_guardadas, aba_agora = st.tabs(["📚 Vagas guardadas", "🔎 Buscar agora"]
 
 with aba_guardadas:
     c1, c2, c3 = st.columns([2, 2, 1])
-    filtros.dias = c1.slider("Coletadas nos últimos (dias)", 1, 60, 14, key="dias-guardadas")
+    filtros.dias = c1.slider(
+        "Publicadas nos últimos (dias)", 1, 60, 14, key="dias-guardadas",
+        help="Pela data em que a vaga foi publicada (sem essa data, a data em que o buscador a encontrou).",
+    )
     disponiveis = fontes_guardadas(sessao) or list(FONTES)
     filtros.fontes = set(c2.multiselect("Fontes", disponiveis, default=disponiveis, key="fontes-guardadas"))
     status = c3.multiselect(

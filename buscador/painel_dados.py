@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.orm import Session
 
 from buscador.coletores.base import Coletor
@@ -112,8 +112,10 @@ def vagas_guardadas(
     sessao: Session, perfil: Perfil, filtros: FiltrosDoPainel, agora: datetime | None = None
 ) -> list[Linha]:
     agora = agora or datetime.now(UTC)
+    # Pela data de PUBLICAÇÃO (o que a pessoa espera de "vagas dos últimos 4 dias"); sem data
+    # publicada, vale a data em que o buscador achou a vaga.
     consulta = select(VagaDB).where(
-        VagaDB.coletada_em >= agora - timedelta(days=filtros.dias),
+        func.coalesce(VagaDB.publicada_em, VagaDB.coletada_em) >= agora - timedelta(days=filtros.dias),
         VagaDB.status.in_(sorted(filtros.status)),
     )
     linhas = filtrar_e_pontuar(list(sessao.scalars(consulta)), perfil, filtros)

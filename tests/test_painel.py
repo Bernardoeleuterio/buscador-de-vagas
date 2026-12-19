@@ -106,7 +106,7 @@ def test_linha_mostra_local_e_fonte_curta():
 
 def test_vagas_guardadas_respeita_dias_e_status(sessao):
     novas = salvar_novas(sessao, VAGAS[:3]).novas
-    novas[0].coletada_em = AGORA - timedelta(days=20)
+    novas[0].publicada_em = AGORA - timedelta(days=20)
     novas[1].status = "descartada"
     sessao.commit()
     linhas = vagas_guardadas(sessao, PERFIL, FiltrosDoPainel(dias=7), agora=AGORA)
@@ -114,6 +114,22 @@ def test_vagas_guardadas_respeita_dias_e_status(sessao):
     assert linhas[0].ja_guardada and linhas[0].id is not None
     com_descartadas = FiltrosDoPainel(dias=30, status={"nova", "descartada"})
     assert len(vagas_guardadas(sessao, PERFIL, com_descartadas, agora=AGORA)) == 3
+
+
+def test_dias_contam_pela_publicacao_e_sem_ela_pela_coleta(sessao):
+    # Caso real: tudo coletado no mesmo dia, publicado em dias diferentes. Antes, mudar os dias
+    # do painel não mudava nada, porque o filtro olhava a data da coleta.
+    novas = salvar_novas(sessao, VAGAS[:3]).novas
+    novas[0].publicada_em = AGORA - timedelta(days=2)
+    novas[1].publicada_em = AGORA - timedelta(days=6)
+    novas[2].publicada_em = None
+    for v in novas:
+        v.coletada_em = AGORA - timedelta(hours=1)
+    sessao.commit()
+    contar = lambda d: len(vagas_guardadas(sessao, PERFIL, FiltrosDoPainel(dias=d, regras_do_perfil=False), agora=AGORA))
+    assert contar(1) == 1  # só a sem data de publicação (achada há 1 hora)
+    assert contar(4) == 2
+    assert contar(7) == 3
 
 
 def test_fontes_guardadas(sessao):
